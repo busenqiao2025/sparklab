@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.6.7]</title>
+<title>SparkMinds Lab [v2.6.8]</title>
 <style>
   /* ============================================================
      v2.6.7 互動演示模式（香港比賽）
@@ -38,6 +38,61 @@
     #demoBanner .db-btn{padding:3px 7px;font-size:10.5px}
     #demoBanner .db-btn[data-demo-act="reset"]{display:none}
     #demoBanner .db-tag{font-size:10px}
+  }
+  #demoBanner .db-clock{font-variant-numeric:tabular-nums;opacity:.9;flex-shrink:0;font-size:11px}
+
+  /* ============================================================
+     v2.6.8 智能導覽 · 解說卡（僅演示模式 + 導覽進行中才出現）
+     ============================================================ */
+  #demoTourCard{display:none}
+  html.demo-mode.tour-on #demoTourCard{
+    display:block;position:fixed;right:22px;bottom:22px;width:356px;max-width:calc(100vw - 32px);
+    z-index:80;background:#fff;color:#0f172a;border:1px solid #e6e8ee;border-radius:14px;
+    box-shadow:0 18px 44px -12px rgba(15,23,42,.30);font-family:inherit;overflow:hidden;
+    animation:demoCardIn .28s ease-out;
+  }
+  #demoTourCard.dtc-min{width:auto;bottom:18px;right:18px}
+  #demoTourCard.dtc-min .dtc-body,#demoTourCard.dtc-min .dtc-dots,#demoTourCard.dtc-min .dtc-bar{display:none}
+  #demoTourCard .dtc-head{display:flex;align-items:center;gap:7px;padding:9px 11px 8px;
+    background:linear-gradient(90deg,#0f766e,#0369a1 60%,#4338ca);color:#fff}
+  #demoTourCard .dtc-step{font-size:10.5px;font-weight:700;letter-spacing:.4px;opacity:.95;white-space:nowrap}
+  #demoTourCard .dtc-title{font-size:14px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #demoTourCard .dtc-mini{border:none;background:rgba(255,255,255,.18);color:#fff;border-radius:5px;
+    width:23px;height:23px;line-height:1;font-size:12px;cursor:pointer;flex:none;padding:0}
+  #demoTourCard .dtc-mini:hover{background:rgba(255,255,255,.36)}
+  #demoTourCard .dtc-mini.on{background:#fde68a;color:#78350f}
+  #demoTourCard .dtc-body{padding:11px 13px 10px}
+  #demoTourCard .dtc-desc{font-size:12.5px;line-height:1.75;color:#334155;margin:0 0 9px}
+  #demoTourCard .dtc-why{font-size:11.5px;line-height:1.65;color:#0f766e;background:#f0fdfa;
+    border-left:3px solid #14b8a6;border-radius:0 6px 6px 0;padding:6px 9px;margin:0 0 9px}
+  #demoTourCard .dtc-points{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+  #demoTourCard .dtc-points span{font-size:10.5px;font-weight:600;color:#4338ca;background:#eef2ff;
+    border:1px solid #e0e7ff;border-radius:20px;padding:2px 8px}
+  #demoTourCard .dtc-ctrl{display:flex;align-items:center;gap:5px}
+  #demoTourCard .dtc-btn{border:1px solid #e2e8f0;background:#f8fafc;color:#334155;border-radius:7px;
+    padding:5px 9px;font-size:11px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  #demoTourCard .dtc-btn:hover{background:#eef2ff;border-color:#c7d2fe;color:#4338ca}
+  #demoTourCard .dtc-btn.primary{background:#4f46e5;border-color:#4f46e5;color:#fff;font-weight:700}
+  #demoTourCard .dtc-btn.primary:hover{background:#4338ca}
+  #demoTourCard .dtc-btn.on{background:#fef3c7;border-color:#fcd34d;color:#92400e}
+  #demoTourCard .dtc-clock{margin-left:auto;font-size:11px;color:#64748b;font-variant-numeric:tabular-nums;white-space:nowrap}
+  #demoTourCard .dtc-dots{display:flex;gap:4px;padding:0 13px 9px;flex-wrap:wrap}
+  #demoTourCard .dtc-dot{width:20px;height:6px;border-radius:4px;background:#e2e8f0;border:none;padding:0;cursor:pointer}
+  #demoTourCard .dtc-dot:hover{background:#c7d2fe}
+  #demoTourCard .dtc-dot.past{background:#a5b4fc}
+  #demoTourCard .dtc-dot.cur{background:#4f46e5;width:28px}
+  #demoTourCard .dtc-bar{height:3px;background:#eef2ff}
+  #demoTourCard .dtc-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0f766e,#4f46e5)}
+  .demo-focus{outline:3px solid rgba(79,70,229,.75)!important;outline-offset:3px;border-radius:8px;
+    animation:demoPulse 1.7s ease-in-out infinite}
+  @keyframes demoPulse{0%,100%{outline-color:rgba(79,70,229,.75)}50%{outline-color:rgba(14,165,233,.30)}}
+  @keyframes demoCardIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @media(max-width:768px){
+    html.demo-mode.tour-on #demoTourCard{right:8px;left:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));width:auto;max-width:none}
+    #demoTourCard .dtc-desc{font-size:12px;line-height:1.62}
+    #demoTourCard .dtc-why{font-size:11px;line-height:1.55}
+    #demoTourCard .dtc-dots{display:none}
+    #demoBanner .db-clock{display:none}
   }
 </style>
 <script>
@@ -171,7 +226,7 @@
       posts: posts, transactions: txns,
       announcements: [
         { id: 1, title: '🎬 香港創科展 2026 · 互動演示模式', pinned: true, author: 'admin', updated: NOW - H,
-          content: '歡迎評審！本頁為「互動演示模式」：\n\n• 介面預設為繁體中文\n• 感測器讀數、庫存、討論區、站內信全部是本機模擬資料\n• 不會連線正式伺服器，也不會寫入任何真實資料\n• 可以直接發帖、按讚、留言、調整庫存，立即看到效果\n\n建議按下頂部「自動導覽」，讓系統輪播各個功能頁面。' },
+          content: '歡迎評審！本頁為「互動演示模式」：\n\n• 介面預設為繁體中文\n• 感測器讀數、庫存、討論區、站內信全部是本機模擬資料\n• 不會連線正式伺服器，也不會寫入任何真實資料\n• 可以直接發帖、按讚、留言、調整庫存，立即看到效果\n\n建議按下頂部「開始導覽」：系統會輪播 8 個功能頁面，每一頁都附上文字解說、重點提示與進度條；也能用鍵盤 ← → 或翻頁筆控制，語音朗讀可自行開啟。' },
         { id: 2, title: '📌 實驗室開放日安排', author: 'admin', updated: NOW - 2 * DAY,
           content: '本週六 09:00–17:00 開放 A、B 兩個實驗空間，現場設有物聯網感測器即時展示與 3D 列印體驗，歡迎師生到場參觀。' }
       ],
@@ -203,7 +258,9 @@
 
   var D = seed();
   var nativeFetch = window.fetch.bind(window);
-  var apiCalls = 0, apiWrites = 0, tourTimer = null, tourIdx = 0;
+  var apiCalls = 0, apiWrites = 0, tourTimer = null, tourIdx = 0,
+      tourOn = false, tourPaused = false, tourElapsed = 0, tourDwell = 9000,
+      tourVoice = false, demoStartAt = Date.now();
 
   function clone(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return o; } }
   function jsonResp(obj) {
@@ -381,12 +438,50 @@
     return Promise.resolve(jsonResp(res));
   };
 
-  /* ---------------------- 演示控制台 ---------------------- */
+  /* ---------------------- 演示控制台 · 智能導覽 (v2.6.8) ----------------------
+     每一步都帶解說文案：標題 / 這頁在做什麼 / 為什麼值得看 / 重點標籤 / 畫面高亮位置
+     -------------------------------------------------------------------------- */
   var TOUR = [
-    ['lab', 'dashboard', '📊 儀表盤總覽'], ['lab', 'lab', '🏠 實驗室監控'],
-    ['inventory', 'print3d', '🧵 3D 耗材'], ['inventory', 'warehouse', '📦 元件倉庫'],
-    ['user', 'forum', '📝 討論區'], ['user', 'messages', '💬 站內信'],
-    ['admin', 'users', '👥 用戶管理'], ['admin', 'transactions', '📋 操作流水']
+    { cat:'lab', panel:'dashboard', icon:'📊', title:'儀表盤總覽',
+      desc:'把 7 間實驗室的環境數據匯整成 7 張圖表：溫度、濕度、光照與空氣品質的走勢、分類佔比，一眼看出哪一區需要留意。',
+      why:'為什麼先看這頁：進場 10 秒就讓評審知道整套系統在監控什麼。',
+      points:['7 張即時圖表','趨勢與佔比','異常快速定位'],
+      focus:['#dashboardChartsTop .term-box','#panel-dashboard .panel-title'] },
+    { cat:'lab', panel:'lab', icon:'🏠', title:'實驗室監控',
+      desc:'7 間實驗室以平面圖呈現，每間房間直接顯示溫濕度與四項空氣指標；讀數每 2.5 秒更新，超過門檻會自動轉橙、轉紅告警。',
+      why:'手機開啟時會自動改成卡片式排列，底部也有快速導覽列，這是針對不同裝置做的雙佈局設計。',
+      points:['溫濕度大字分層','超標自動告警','電腦／手機雙佈局'],
+      focus:['.room-term','#panel-lab .panel-title'] },
+    { cat:'inventory', panel:'print3d', icon:'🧵', title:'3D 耗材管理',
+      desc:'3D 列印線材依顏色與材質分堆管理，每卷剩餘量、領用紀錄一目了然，增減庫存會即時更新畫面與操作流水。',
+      why:'比賽現場可以直接點「領用」，評審會看到數字立刻變動，證明這不是靜態截圖。',
+      points:['線材分堆管理','庫存即時增減','領用留下紀錄'],
+      focus:['#panel-print3d .card-stack','#panel-print3d .panel-title'] },
+    { cat:'inventory', panel:'warehouse', icon:'📦', title:'元件倉庫',
+      desc:'電阻、感測器、開發板等元件依分類存放，支援搜尋與低庫存標記；補貨或領用後，總覽數字與儀表盤圖表會跟著一起變。',
+      why:'庫存不是獨立表格：它和首頁圖表、操作流水是同一份資料，這正是物聯網管理平台的核心。',
+      points:['分類搜尋','低庫存提醒','與圖表連動'],
+      focus:['#panel-warehouse .summary-card','#panel-warehouse .panel-title'] },
+    { cat:'user', panel:'forum', icon:'📝', title:'討論區',
+      desc:'團隊可以發帖記錄實驗心得、提問與回覆，支援按讚、留言與管理員公告。現在看到的帖子都是本機模擬資料，可以放心試發一篇。',
+      why:'請直接發帖或按讚 —— 畫面會立刻更新，這是「可互動演示」和播放影片最大的差別。',
+      points:['發帖／按讚／留言','管理員公告','即時互動'],
+      focus:['#panel-forum .forum-card','#panel-forum .panel-title'] },
+    { cat:'user', panel:'messages', icon:'💬', title:'站內信',
+      desc:'成員之間的私訊與群組訊息集中在此，未讀數量會同步顯示在側邊欄，以及手機底部導覽列的紅色小圓點上。',
+      why:'未讀徽標是跨頁面連動的小細節：訊息一到，不管人在哪一頁都看得到。',
+      points:['私訊與群組','未讀徽標','跨頁同步'],
+      focus:['#panel-messages .panel-title'] },
+    { cat:'admin', panel:'users', icon:'👥', title:'用戶與權限',
+      desc:'管理員可以檢視所有帳號、審核新成員、調整角色。不同角色看到的側邊欄功能不同，權限是分層管理的。',
+      why:'展示帳號具管理員視角，才能一次看完整套功能；一般成員只會看到自己被授權的頁面。',
+      points:['帳號總覽','註冊審批','角色權限分層'],
+      focus:['#panel-users .panel-title'] },
+    { cat:'admin', panel:'transactions', icon:'📋', title:'操作流水',
+      desc:'誰在什麼時間領用了什麼、改了哪筆庫存，全部留下可追溯紀錄，方便事後查核與統計。',
+      why:'最後用這頁收尾：從監控、庫存到權限，每一步都有紀錄，整套系統是閉環的。',
+      points:['完整稽核軌跡','時間／人員／項目','可追溯'],
+      focus:['#panel-transactions .panel-title'] }
   ];
   function go(cat, panel) {
     try {
@@ -394,34 +489,153 @@
       else {
         var c = document.querySelector('.trae-cat[data-cat="' + cat + '"]'); if (c) c.click();
         setTimeout(function () {
-          var el = document.querySelector('.trae-sidebar-item[data-panel="' + panel + '"]');
-          if (el) el.click();
+          var elx = document.querySelector('.trae-sidebar-item[data-panel="' + panel + '"]');
+          if (elx) elx.click();
         }, 40);
       }
       document.body.classList.remove('m-drawer-open');
     } catch (e) {}
   }
-  function stopTour() {
-    if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmtClock(ms) { var s = Math.floor(ms / 1000); return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60); }
+  function mkEl(tag, cls) { var d = document.createElement(tag); if (cls) d.className = cls; return d; }
+  function clearFocus() {
+    var list = document.querySelectorAll('.demo-focus');
+    for (var i = 0; i < list.length; i++) list[i].classList.remove('demo-focus');
+  }
+  function focusStep(s) {
+    clearFocus();
+    if (!s.focus) return;
+    for (var i = 0; i < s.focus.length; i++) {
+      var f = document.querySelector(s.focus[i]);
+      if (f) { f.classList.add('demo-focus'); return; }
+    }
+  }
+  function buildTourCard() {
+    if (document.getElementById('demoTourCard')) return;
+    var c = mkEl('div'); c.id = 'demoTourCard';
+    c.innerHTML =
+      '<div class="dtc-head">' +
+        '<span class="dtc-step" id="dtcStep"></span>' +
+        '<span class="dtc-title" id="dtcTitle"></span>' +
+        '<button class="dtc-mini" data-tour-act="voice" title="語音朗讀解說">🔊</button>' +
+        '<button class="dtc-mini" data-tour-act="min" title="收起／展開">－</button>' +
+        '<button class="dtc-mini" data-tour-act="close" title="結束導覽">✕</button>' +
+      '</div>' +
+      '<div class="dtc-body">' +
+        '<p class="dtc-desc" id="dtcDesc"></p>' +
+        '<div class="dtc-why" id="dtcWhy"></div>' +
+        '<div class="dtc-points" id="dtcPoints"></div>' +
+        '<div class="dtc-ctrl">' +
+          '<button class="dtc-btn" data-tour-act="prev">‹ 上一頁</button>' +
+          '<button class="dtc-btn primary" data-tour-act="pause" id="dtcPause">⏸ 暫停</button>' +
+          '<button class="dtc-btn" data-tour-act="next">下一頁 ›</button>' +
+          '<span class="dtc-clock" id="dtcClock">⏱ 00:00</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="dtc-dots" id="dtcDots"></div>' +
+      '<div class="dtc-bar"><i id="dtcBarFill"></i></div>';
+    document.body.appendChild(c);
+  }
+  function tourStepRender() {
+    var n = TOUR.length, i = ((tourIdx % n) + n) % n, s = TOUR[i], cur = i + 1;
+    var card = document.getElementById('demoTourCard');
+    if (!card) return;
+    clearToast();
+    setText('dtcStep', pad2(cur) + ' / ' + pad2(n));
+    setText('dtcTitle', s.icon + ' ' + s.title);
+    setText('dtcDesc', s.desc);
+    setText('dtcWhy', '💡 ' + s.why);
+    var pts = document.getElementById('dtcPoints');
+    if (pts) { pts.innerHTML = ''; s.points.forEach(function (p) { var sp = mkEl('span'); sp.textContent = p; pts.appendChild(sp); }); }
+    var dots = document.getElementById('dtcDots');
+    if (dots) {
+      dots.innerHTML = '';
+      TOUR.forEach(function (item, k) {
+        var b = mkEl('button', 'dtc-dot' + (k < i ? ' past' : '') + (k === i ? ' cur' : ''));
+        b.setAttribute('data-tour-step', k); b.title = item.title; dots.appendChild(b);
+      });
+    }
+    go(s.cat, s.panel);
+    setTimeout(function () {
+      focusStep(s);
+      var ct = document.querySelector('.trae-content'); if (ct) ct.scrollTop = 0;
+    }, 180);
+    setText('demoTourLabel', '導覽 ' + cur + '/' + n + ' · ' + s.title);
+    if (tourVoice) speak(s);
+  }
+  function setText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+  /* 導覽進行中不要讓「發布成功」之類的浮動提示壓住解說卡 */
+  function clearToast() {
+    var t = document.getElementById('toast');
+    if (t) { t.classList.remove('show'); t.textContent = ''; }
+  }
+  function tourGo(d) {
+    var n = TOUR.length;
+    tourIdx = ((tourIdx + d) % n + n) % n;
+    tourElapsed = 0;
+    var f = document.getElementById('dtcBarFill'); if (f) f.style.width = '0%';
+    tourStepRender();
+  }
+  function updatePauseBtn() {
+    var b = document.getElementById('dtcPause');
+    if (b) { b.textContent = tourPaused ? '▶ 繼續' : '⏸ 暫停'; b.classList.toggle('on', tourPaused); }
+  }
+  function setPaused(v) {
+    tourPaused = v;
     var btn = document.getElementById('demoTourBtn');
-    if (btn) { btn.classList.remove('on'); btn.textContent = '▶ 自動導覽'; }
-    var lab = document.getElementById('demoTourLabel');
-    if (lab) lab.textContent = '';
+    if (btn) { btn.textContent = v ? '▶ 繼續導覽' : '⏸ 暫停導覽'; btn.classList.toggle('on', !v); }
+    updatePauseBtn();
+  }
+  function tourTick() {
+    if (!tourOn || tourPaused) return;
+    tourElapsed += 100;
+    var f = document.getElementById('dtcBarFill');
+    if (f) f.style.width = Math.min(100, tourElapsed / tourDwell * 100) + '%';
+    setText('dtcClock', '⏱ ' + fmtClock(Date.now() - demoStartAt));
+    if (tourElapsed >= tourDwell) tourGo(1);
+  }
+  function stopSpeak() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
+  function speak(s) {
+    try {
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return;
+      stopSpeak();
+      var u = new SpeechSynthesisUtterance(s.title + '。' + s.desc);
+      u.lang = 'zh-TW'; u.rate = 0.95; u.pitch = 1;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function toggleVoice() {
+    tourVoice = !tourVoice;
+    var b = document.querySelector('#demoTourCard [data-tour-act="voice"]');
+    if (b) b.classList.toggle('on', tourVoice);
+    if (tourVoice) speak(TOUR[((tourIdx % TOUR.length) + TOUR.length) % TOUR.length]); else stopSpeak();
+  }
+  function stopTour() {
+    tourOn = false; tourPaused = false; tourElapsed = 0;
+    if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+    stopSpeak(); clearFocus();
+    document.documentElement.classList.remove('tour-on');
+    var card = document.getElementById('demoTourCard'); if (card && card.parentNode) card.parentNode.removeChild(card);
+    var btn = document.getElementById('demoTourBtn');
+    if (btn) { btn.classList.remove('on'); btn.textContent = '▶ 開始導覽'; }
+    setText('demoTourLabel', '');
   }
   function startTour() {
-    if (tourTimer) { stopTour(); return; }
-    tourIdx = 0;
-    var step = function () {
-      var s = TOUR[tourIdx % TOUR.length];
-      go(s[0], s[1]);
-      var lab = document.getElementById('demoTourLabel');
-      if (lab) lab.textContent = s[2];
-      tourIdx++;
-    };
-    step();
-    tourTimer = setInterval(step, 6000);
+    if (tourOn) return;
+    tourOn = true; tourPaused = false; tourElapsed = 0; tourIdx = 0;
+    buildTourCard();
+    document.documentElement.classList.add('tour-on');
+    tourStepRender();
+    if (tourTimer) clearInterval(tourTimer);
+    tourTimer = setInterval(tourTick, 100);
     var btn = document.getElementById('demoTourBtn');
-    if (btn) { btn.classList.add('on'); btn.textContent = '⏸ 停止導覽'; }
+    if (btn) { btn.classList.add('on'); btn.textContent = '⏸ 暫停導覽'; }
+    updatePauseBtn();
+  }
+  function toggleTour() {
+    if (!tourOn) { startTour(); return; }
+    setPaused(!tourPaused);
   }
   function exitDemo() {
     stopTour();
@@ -446,6 +660,13 @@
 
   window.__DEMO__ = {
     db: D, guest: GUEST, go: go, startTour: startTour, stopTour: stopTour,
+    toggleTour: toggleTour, tourGo: tourGo, setPaused: setPaused, toggleVoice: toggleVoice,
+    TOUR: TOUR,
+    setDwell: function (ms) { if (ms >= 1000 && ms <= 60000) tourDwell = ms; return tourDwell; },
+    tour: function () {
+      return { on: tourOn, paused: tourPaused, idx: ((tourIdx % TOUR.length) + TOUR.length) % TOUR.length,
+               elapsed: tourElapsed, dwell: tourDwell, voice: tourVoice, steps: TOUR.length };
+    },
     reset: function () { location.reload(); },
     exit: exitDemo,
     stats: function () { return { calls: apiCalls, writes: apiWrites }; }
@@ -456,10 +677,41 @@
     var el = e.target && e.target.closest && e.target.closest('[data-demo-act]');
     if (!el) return;
     var act = el.getAttribute('data-demo-act');
-    if (act === 'tour') startTour();
+    if (act === 'tour') toggleTour();
     else if (act === 'reset') window.__DEMO__.reset();
     else if (act === 'exit') exitDemo();
     else if (act === 'panel') go(el.getAttribute('data-demo-cat'), el.getAttribute('data-demo-panel'));
+  });
+
+  /* v2.6.8 解說卡控制：上一頁 / 下一頁 / 暫停 / 收起 / 結束 / 語音 / 大綱跳步 */
+  document.addEventListener('click', function (e) {
+    var node = e.target && e.target.closest ? e.target.closest('[data-tour-step]') : null;
+    if (node) {
+      var k = parseInt(node.getAttribute('data-tour-step'), 10);
+      if (!isNaN(k)) { tourIdx = k; tourElapsed = 0; var fill = document.getElementById('dtcBarFill'); if (fill) fill.style.width = '0%'; tourStepRender(); }
+      return;
+    }
+    var t = e.target && e.target.closest ? e.target.closest('[data-tour-act]') : null;
+    if (!t) return;
+    var a = t.getAttribute('data-tour-act');
+    if (a === 'prev') tourGo(-1);
+    else if (a === 'next') tourGo(1);
+    else if (a === 'pause') setPaused(!tourPaused);
+    else if (a === 'close') stopTour();
+    else if (a === 'voice') toggleVoice();
+    else if (a === 'min') { var c = document.getElementById('demoTourCard'); if (c) c.classList.toggle('dtc-min'); }
+  });
+
+  /* v2.6.8 鍵盤／翻頁筆控制：→ 下一頁、← 上一頁、空白鍵 暫停／繼續、Esc 結束導覽 */
+  document.addEventListener('keydown', function (e) {
+    if (!document.documentElement.classList.contains('demo-mode')) return;
+    var tag = (e.target && e.target.tagName || '').toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
+    var k = e.key;
+    if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); if (!tourOn) startTour(); else tourGo(1); }
+    else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (!tourOn) startTour(); else tourGo(-1); }
+    else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); toggleTour(); }
+    else if (k === 'Escape' && tourOn) { stopTour(); }
   });
 
   /* 狀態列即時更新 + 離線圖表保險 + 連線狀態標記 */
@@ -467,6 +719,8 @@
     var update = function () {
       var s = document.getElementById('demoStat');
       if (s) s.textContent = '已模擬 ' + apiCalls + ' 次請求 · 0 次連線正式後端';
+      var ck = document.getElementById('demoClock');
+      if (ck) ck.textContent = '⏱ ' + fmtClock(Date.now() - demoStartAt);
     };
     update(); setInterval(update, 1200);
     var conn = document.getElementById('connStatus');
@@ -2143,7 +2397,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.6.7]';
+    document.title = t('app_name') + ' [v2.6.8]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -2226,9 +2480,10 @@ function applyI18n() {
     <span class="db-sep"></span>
     <span class="db-note">所有資料均為本機模擬，不會連線或寫入正式系統 — 歡迎隨意點擊操作</span>
     <span class="db-stat" id="demoStat">已模擬 0 次請求</span>
+    <span class="db-clock" id="demoClock">⏱ 00:00</span>
     <span class="db-tour" id="demoTourLabel"></span>
     <span class="db-actions">
-      <button class="db-btn" id="demoTourBtn" data-demo-act="tour">▶ 自動導覽</button>
+      <button class="db-btn" id="demoTourBtn" data-demo-act="tour">▶ 開始導覽</button>
       <button class="db-btn" data-demo-act="reset">↻ 重播數據</button>
       <button class="db-btn exit" data-demo-act="exit">✕ 結束演示</button>
     </span>
@@ -2238,7 +2493,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.7<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.8<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -2889,7 +3144,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.7</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.8</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -7015,7 +7270,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.7 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.8 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -8348,7 +8603,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.6.7 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.6.8 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -9757,7 +10012,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.6.7\n' +
+      '\n  🔬 SparkMinds Lab v2.6.8\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -9814,7 +10069,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.4', 'Lab: Floor Plan on Desktop, Cards on Mobile', '09-25', 'mobile'],
           ['v2.6.5', 'Lab Monitor: Clearer Metric Hierarchy', '09-25', 'design'],
           ['v2.6.6', 'Mobile: Bottom Tab Bar Navigation', '09-27', 'mobile'],
-          ['v2.6.7', 'Interactive Demo Mode · /demomode', '11-29', 'spark']
+          ['v2.6.7', 'Interactive Demo Mode · /demomode', '11-29', 'spark'],
+          ['v2.6.8', 'Smart Guided Tour · Narrated Steps', '11-29', 'spark']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -9838,7 +10094,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.4', '實驗室：電腦平板保留平面圖，手機用卡片', '09-25', 'mobile'],
           ['v2.6.5', '實驗室監控：主次指標分層更易讀', '09-25', 'design'],
           ['v2.6.6', '手機端：底部導航欄', '09-27', 'mobile'],
-          ['v2.6.7', '互動演示模式 · /demomode 路徑', '11-29', 'spark']
+          ['v2.6.7', '互動演示模式 · /demomode 路徑', '11-29', 'spark'],
+          ['v2.6.8', '智慧導覽 · 逐頁文字解說', '11-29', 'spark']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -9862,7 +10119,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.4', '实验室：电脑平板保留平面图，手机用卡片', '09-25', 'mobile'],
           ['v2.6.5', '实验室监控：主次指标分层更易读', '09-25', 'design'],
           ['v2.6.6', '手机端：底部导航栏', '09-27', 'mobile'],
-          ['v2.6.7', '互动演示模式 · /demomode 路径', '11-29', 'spark']
+          ['v2.6.7', '互动演示模式 · /demomode 路径', '11-29', 'spark'],
+          ['v2.6.8', '智能导览 · 逐页文字解说', '11-29', 'spark']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
