@@ -3,7 +3,479 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.6.6]</title>
+<title>SparkMinds Lab [v2.6.7]</title>
+<style>
+  /* ============================================================
+     v2.6.7 互動演示模式（香港比賽）
+     由 head 內的引導腳本在 /demomode 等路徑下啟用，正常模式完全不生效
+     ============================================================ */
+  #demoBanner{display:none}
+  html.demo-mode #demoBanner{
+    display:flex;align-items:center;gap:10px;flex-shrink:0;min-height:36px;padding:0 14px;
+    background:linear-gradient(90deg,#0f766e,#0369a1 55%,#4338ca);color:#fff;
+    font-size:12px;line-height:1.3;z-index:60;box-shadow:0 1px 8px rgba(2,20,50,.18);
+    font-family:inherit;white-space:nowrap;overflow:hidden;
+  }
+  #demoBanner .db-tag{display:inline-flex;align-items:center;gap:6px;font-weight:700;letter-spacing:.3px}
+  #demoBanner .db-tag b{font-size:14px}
+  #demoBanner .db-sep{width:1px;height:16px;background:rgba(255,255,255,.35);flex-shrink:0}
+  #demoBanner .db-note{opacity:.9;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+  #demoBanner .db-stat{font-variant-numeric:tabular-nums;opacity:.85;flex-shrink:0}
+  #demoBanner .db-actions{display:flex;align-items:center;gap:6px;flex-shrink:0;margin-left:auto}
+  #demoBanner .db-btn{
+    border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:#fff;
+    border-radius:6px;padding:4px 10px;font-size:11.5px;font-family:inherit;cursor:pointer;
+    white-space:nowrap;transition:background .18s ease;
+  }
+  #demoBanner .db-btn:hover{background:rgba(255,255,255,.26)}
+  #demoBanner .db-btn.on{background:#fff;color:#0f766e;border-color:#fff;font-weight:700}
+  #demoBanner .db-btn.exit{background:rgba(0,0,0,.18)}
+  #demoBanner .db-tour{font-size:11px;opacity:.9;min-width:96px;text-align:right}
+  @media(max-width:768px){
+    html.demo-mode #demoBanner{min-height:30px;padding:0 8px;gap:6px;font-size:10.5px}
+    #demoBanner .db-note,#demoBanner .db-stat,#demoBanner .db-sep,#demoBanner .db-tour{display:none}
+    #demoBanner .db-tag b{font-size:12px}
+    #demoBanner .db-btn{padding:3px 7px;font-size:10.5px}
+    #demoBanner .db-btn[data-demo-act="reset"]{display:none}
+    #demoBanner .db-tag{font-size:10px}
+  }
+</style>
+<script>
+/* ==========================================================================
+   SparkMinds Lab · 互動演示模式引導層 (v2.6.7)
+   --------------------------------------------------------------------------
+   在域名後加上 /demomode（/demo、/hkmode、任意 xxxmode 亦可）即可進入：
+     · 預設繁體中文、自動登入「演示嘉賓」展示帳號
+     · 全部 /api 請求由本機模擬資料回應，絕不連線正式後端、不寫入真實資料
+     · 論壇發帖 / 按讚 / 留言 / 庫存增減 / 站內信等均可即時互動
+     · 內建 Chart.js 離線副本，現場無網絡也能看到完整儀表盤
+     · 結束演示會還原瀏覽器原本的偏好設定
+   本腳本必須置於所有應用腳本之前。
+   ========================================================================== */
+(function () {
+  'use strict';
+  var rawPath = location.pathname.replace(/\/+$/, '').toLowerCase();
+  var ALIASES = ['/demo', '/demomode', '/hkmode', '/hkdemo', '/hk2026', '/expo',
+                 '/exhibition', '/presentation', '/show', '/showmode'];
+  var DEMO = ALIASES.indexOf(rawPath) !== -1 || /^\/[a-z0-9_-]{1,20}mode$/.test(rawPath);
+  window.__DEMO_MODE__ = DEMO;
+
+  /* 非演示模式：清掉上次演示殘留的 session，避免以演示帳號誤入正式系統 */
+  try {
+    var oldSess = sessionStorage.getItem('lab_session');
+    if (!DEMO && oldSess && /"uid"\s*:\s*"DEMO_/.test(oldSess)) {
+      sessionStorage.removeItem('lab_session');
+      sessionStorage.removeItem('lab_space');
+    }
+  } catch (e) {}
+
+  if (!DEMO) return;
+
+  /* 去掉尾斜槓：讓 logo 等相對資源與 /api 相對路徑以根目錄為基準 */
+  if (location.pathname !== rawPath) {
+    history.replaceState(null, '', rawPath + location.search + location.hash);
+  }
+  document.documentElement.lang = 'zh-TW';
+  document.documentElement.classList.add('demo-mode');
+  window.__DEMO_LANG__ = 'zh-TW';
+
+  /* 備份原本的 lab_* 偏好（同一標籤頁只備份一次，重新整理不會覆寫） */
+  try {
+    if (!sessionStorage.getItem('__demo_backup_done')) {
+      var snap = {}, keys = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('lab_') === 0) { snap[k] = localStorage.getItem(k); keys.push(k); }
+      }
+      sessionStorage.setItem('__demo_backup', JSON.stringify(snap));
+      sessionStorage.setItem('__demo_backup_keys', JSON.stringify(keys));
+      sessionStorage.setItem('__demo_backup_done', '1');
+    }
+  } catch (e) {}
+
+  /* 離線圖表：先同步載入本機副本，CDN 可用時會再覆蓋為同版本 */
+  try { document.write('<script src="/chart.umd.js"><\/script>'); } catch (e) {}
+
+  var NOW = Date.now(), H = 3600000, DAY = 86400000;
+  var GUEST = { name: 'demo_guest', uid: 'DEMO_GUEST', role: 'admin', space: '*',
+                nickname: '演示嘉賓', avatar: '🎬', friends: [], pass: 'demo', created: NOW - 30 * DAY };
+  try { sessionStorage.setItem('lab_session', JSON.stringify(GUEST)); } catch (e) {}
+
+  /* ---------------------- 模擬資料庫 ---------------------- */
+  function seed() {
+    var u = [
+      GUEST,
+      { name: 'chan_sir', uid: 'DEMO_T01', role: 'user', space: 'A', nickname: '陳老師', avatar: '👨‍🏫', friends: [], pass: 'demo', created: NOW - 120 * DAY },
+      { name: 'wong_ho', uid: 'DEMO_S01', role: 'user', space: 'A', nickname: '黃皓', avatar: '🧑‍🎓', friends: [], pass: 'demo', created: NOW - 60 * DAY },
+      { name: 'lam_yee', uid: 'DEMO_S02', role: 'user', space: 'A', nickname: '林怡', avatar: '👩‍🎓', friends: [], pass: 'demo', created: NOW - 55 * DAY },
+      { name: 'cheung_ming', uid: 'DEMO_S03', role: 'user', space: 'B', nickname: '張明', avatar: '🧑‍🔬', friends: [], pass: 'demo', created: NOW - 40 * DAY },
+      { name: 'au_yeung', uid: 'DEMO_S04', role: 'user', space: 'B', nickname: '歐陽晴', avatar: '👩‍💻', friends: [], pass: 'demo', created: NOW - 20 * DAY }
+    ];
+    var materials = [
+      { id: 'm1', name: 'PLA 白色 1kg', type: 'PLA 線材', remain: 86, total: 100, unit: '%', color: '#f8fafc', rfid: 'A1B2C3D4', tareWeight: 210, updated: NOW - 2 * H },
+      { id: 'm2', name: 'PLA 黑色 1kg', type: 'PLA 線材', remain: 42, total: 100, unit: '%', color: '#334155', rfid: 'A1B2C3D5', tareWeight: 208, updated: NOW - 5 * H },
+      { id: 'm3', name: 'PLA 藍色 1kg', type: 'PLA 線材', remain: 12, total: 100, unit: '%', color: '#2563eb', rfid: 'A1B2C3D6', tareWeight: 212, updated: NOW - 8 * H },
+      { id: 'm4', name: 'PETG 透明 1kg', type: 'PETG 線材', remain: 73, total: 100, unit: '%', color: '#e2e8f0', rfid: 'B1C2D3E4', tareWeight: 215, updated: NOW - 1 * DAY },
+      { id: 'm5', name: 'PETG 灰色 1kg', type: 'PETG 線材', remain: 8, total: 100, unit: '%', color: '#94a3b8', rfid: 'B1C2D3E5', tareWeight: 214, updated: NOW - 2 * DAY },
+      { id: 'm6', name: 'TPU 柔性 0.5kg', type: '特殊線材', remain: 55, total: 100, unit: '%', color: '#f59e0b', rfid: 'C1D2E3F5', tareWeight: 120, updated: NOW - 3 * DAY },
+      { id: 'm7', name: 'ABS 紅色 1kg', type: '特殊線材', remain: 31, total: 100, unit: '%', color: '#ef4444', rfid: 'C1D2E3F6', tareWeight: 209, updated: NOW - 4 * DAY }
+    ];
+    var components = [
+      { id: 'c1', name: 'ESP32 DevKit V1', category: '開發板', qty: 24, unit: '塊', location: 'A-01', updated: NOW - 3 * H },
+      { id: 'c2', name: 'DHT22 溫濕度模組', category: '感測器', qty: 18, unit: '個', location: 'A-02', updated: NOW - 6 * H },
+      { id: 'c3', name: 'MQ-135 空氣質感測器', category: '感測器', qty: 7, unit: '個', location: 'A-03', updated: NOW - 1 * DAY },
+      { id: 'c4', name: 'BH1750 光照感測器', category: '感測器', qty: 15, unit: '個', location: 'A-04', updated: NOW - 2 * DAY },
+      { id: 'c5', name: 'SG90 伺服馬達', category: '馬達', qty: 32, unit: '個', location: 'B-01', updated: NOW - 2 * DAY },
+      { id: 'c6', name: '繼電器模組 5V', category: '控制', qty: 11, unit: '個', location: 'B-02', updated: NOW - 5 * DAY }
+    ];
+    var boards = [
+      { id: 'b1', name: 'Arduino Uno R3', type: '主控板', qty: 12, unit: '塊', updated: NOW - 1 * DAY },
+      { id: 'b2', name: 'Raspberry Pi 4B', type: '主控板', qty: 5, unit: '塊', updated: NOW - 3 * DAY },
+      { id: 'b3', name: '麵包板 830 孔', type: '配件', qty: 28, unit: '塊', updated: NOW - 4 * DAY },
+      { id: 'b4', name: '降壓模組 LM2596', type: '電源', qty: 9, unit: '個', updated: NOW - 6 * DAY }
+    ];
+    var posts = [
+      { id: 'post_demo_1', author: '陳老師', authorUid: 'DEMO_T01', title: '🏫 歡迎來到 SparkMinds Lab 創科展演示',
+        content: '各位評審好！這是一個把物聯網感測器、實驗室管理與社群討論整合在一起的平台。\n\n左側可以切換「實驗室監控」「庫存」「討論區」等分類；右上方也能切換介面語言。\n\n本次展示使用演示模式，所有資料都是本機模擬，歡迎隨意點擊、發帖、增減庫存試試看。',
+        category: 'general', space: 'A', likes: ['DEMO_S01', 'DEMO_S02'], views: 128,
+        comments: [{ author: '黃皓', content: '期待稍後的感測器即時展示！', created: NOW - 5 * H }], created: NOW - 8 * H },
+      { id: 'post_demo_2', author: '黃皓', authorUid: 'DEMO_S01', title: '溫濕度感測器校正紀錄',
+        content: '今天把創造室的 DHT22 重新校正了一次，與標準溫度計比對後誤差約 ±0.3°C。\n\n順手整理了一份校正步驟，放在倉庫文件區，有需要的同學可以參考。',
+        category: 'tech', space: 'A', likes: ['DEMO_T01'], views: 76,
+        comments: [], created: NOW - 1 * DAY },
+      { id: 'post_demo_3', author: '林怡', authorUid: 'DEMO_S02', title: '3D 列印耗材剩餘量提醒',
+        content: '藍色 PLA 和灰色 PETG 都低於 15% 了，儀表盤的庫存預警已經標成橙色。\n\n建議下星期補貨，另外 TPU 開封後要注意防潮。',
+        category: 'project', space: 'A', likes: [], views: 54, comments: [], created: NOW - 2 * DAY },
+      { id: 'post_demo_4', author: '張明', authorUid: 'DEMO_S03', title: 'ESP32 批次回報間隔調整為 5 秒',
+        content: '把 MQTT 上報間隔從 10 秒改成 5 秒，儀表盤曲線明顯更平滑，KV 寫入量仍在免費額度內。',
+        category: 'tech', space: 'A', likes: ['DEMO_T01', 'DEMO_S01', 'DEMO_S02'], views: 91, comments: [], created: NOW - 3 * DAY },
+      { id: 'post_demo_5', author: '歐陽晴', authorUid: 'DEMO_S04', title: '問：如何在手機上查看即時讀數？',
+        content: '想在外面也能看到實驗室的狀態，請問手機版有沒有獨立的版面？',
+        category: 'qa', space: 'A', likes: [], views: 43,
+        comments: [{ author: '演示嘉賓', content: '有，手機會自動切換成卡片式佈局，底部也有快速導覽列。', created: NOW - 1 * DAY }], created: NOW - 4 * DAY }
+    ];
+    var txns = [];
+    var txnSeed = [
+      ['material', 'consume', 'PLA 白色 1kg', 1], ['component', 'add', 'ESP32 DevKit V1', 10],
+      ['material', 'add', 'PETG 透明 1kg', 6], ['board', 'consume', 'Arduino Uno R3', 2],
+      ['component', 'consume', 'DHT22 溫濕度模組', 1], ['material', 'edit', 'TPU 柔性 0.5kg', 0],
+      ['board', 'add', '麵包板 830 孔', 12], ['component', 'add', 'SG90 伺服馬達', 20],
+      ['material', 'consume', 'ABS 紅色 1kg', 1], ['component', 'create', '繼電器模組 5V', 5]
+    ];
+    txnSeed.forEach(function (x, i) {
+      txns.push({ id: 'txn_demo_' + i, category: x[0], action: x[1], itemName: x[2], qty: x[3],
+                  uid: 'DEMO_S0' + ((i % 4) + 1), user: '演示用戶 ', created: NOW - (i + 1) * 5 * H });
+    });
+    return {
+      users: u, materials: materials, components: components, boards: boards,
+      posts: posts, transactions: txns,
+      announcements: [
+        { id: 1, title: '🎬 香港創科展 2026 · 互動演示模式', pinned: true, author: 'admin', updated: NOW - H,
+          content: '歡迎評審！本頁為「互動演示模式」：\n\n• 介面預設為繁體中文\n• 感測器讀數、庫存、討論區、站內信全部是本機模擬資料\n• 不會連線正式伺服器，也不會寫入任何真實資料\n• 可以直接發帖、按讚、留言、調整庫存，立即看到效果\n\n建議按下頂部「自動導覽」，讓系統輪播各個功能頁面。' },
+        { id: 2, title: '📌 實驗室開放日安排', author: 'admin', updated: NOW - 2 * DAY,
+          content: '本週六 09:00–17:00 開放 A、B 兩個實驗空間，現場設有物聯網感測器即時展示與 3D 列印體驗，歡迎師生到場參觀。' }
+      ],
+      changelogs: [
+        { id: 1, title: 'v2.6.7 — 互動演示模式', author: 'admin', updated: NOW,
+          content: '新增 /demomode 路徑：一鍵進入繁體展示環境，自動登入演示帳號、本機模擬全部資料、可互動操作、結束後還原偏好。' },
+        { id: 2, title: 'v2.6.6 — 手機底部導覽列', author: 'admin', updated: NOW - 2 * DAY,
+          content: '手機新增固定底部導覽：實驗室 / 庫存 / 訊息 / 我的，管理員另加管理分頁，附未讀與待審批徽標。' },
+        { id: 3, title: 'v2.6.5 — 實驗室監控可讀性分層', author: 'admin', updated: NOW - 4 * DAY,
+          content: '溫濕度升級為主指標大字號，各項指標加上圖示，數值與單位分離排版，告警色貫通。' }
+      ],
+      requests: [
+        { id: 'req_demo_1', user: '黃皓', uid: 'DEMO_S01', type: 'material_edit', target: 'PLA 線材', detail: '申請補充藍色 PLA', status: 'pending', created: NOW - 3 * H },
+        { id: 'req_demo_2', user: '林怡', uid: 'DEMO_S02', type: 'component_edit', target: '感測器', detail: '申請領用 MQ-135 ×2', status: 'pending', created: NOW - 6 * H }
+      ],
+      contacts: [
+        { uid: 'DEMO_T01', name: 'chan_sir', nickname: '陳老師', avatar: '👨‍🏫', unread: 2, lastMsg: '別忘了準備演示資料', lastTime: NOW - 20 * 60000, online: true },
+        { uid: 'DEMO_S01', name: 'wong_ho', nickname: '黃皓', avatar: '🧑‍🎓', unread: 1, lastMsg: '感測器已經校正完成', lastTime: NOW - 2 * H, online: true },
+        { uid: 'DEMO_S02', name: 'lam_yee', nickname: '林怡', avatar: '👩‍🎓', unread: 0, lastMsg: '耗材清單我更新好了', lastTime: NOW - 1 * DAY, online: false }
+      ],
+      groups: [ { id: 'grp_demo_1', name: '創科展工作小組', creator: 'DEMO_GUEST', members: ['DEMO_GUEST', 'DEMO_T01', 'DEMO_S01'], created: NOW - 7 * DAY } ],
+      messages: [
+        { id: 'msg_demo_1', from: 'DEMO_T01', to: 'DEMO_GUEST', content: '別忘了準備演示資料', created: NOW - 20 * 60000 },
+        { id: 'msg_demo_2', from: 'DEMO_S01', to: 'DEMO_GUEST', content: '感測器已經校正完成', created: NOW - 2 * H }
+      ],
+      broadcasts: [], reports: [], appeals: [], punishments: [], backups: [], cameras: []
+    };
+  }
+
+  var D = seed();
+  var nativeFetch = window.fetch.bind(window);
+  var apiCalls = 0, apiWrites = 0, tourTimer = null, tourIdx = 0;
+
+  function clone(o) { try { return JSON.parse(JSON.stringify(o)); } catch (e) { return o; } }
+  function jsonResp(obj) {
+    return new Response(JSON.stringify(obj), { status: 200,
+      headers: { 'Content-Type': 'application/json; charset=utf-8', 'X-Demo-Mode': 'local-mock' } });
+  }
+  function readBody(init, input) {
+    try {
+      var b = (init && init.body) || (input && typeof input !== 'string' && input.body);
+      if (typeof b === 'string') return JSON.parse(b);
+    } catch (e) {}
+    return {};
+  }
+  function emptySet() {
+    return { ok: true, users: [], list: [], items: [], posts: [], messages: [], data: [],
+             groups: [], reports: [], appeals: [], punishments: [], backups: [], requests: [],
+             friends: [], contacts: [], broadcasts: [], transactions: [], count: 0, time: Date.now() };
+  }
+
+  function handle(path, method, q, body) {
+    var id, idx;
+    /* ---- 身份 / 使用者 ---- */
+    if (path === '/api/health') return { ok: true, time: Date.now(), version: 'v2.6.7 DEMO' };
+    if (path === '/api/login') return { ok: true, user: clone(GUEST) };
+    if (path === '/api/users') {
+      if (method === 'POST') {
+        if (!body.name) return { ok: false, msg: '缺少用戶名' };
+        var nu = { name: body.name, uid: 'DEMO_U' + Date.now(), role: body.role || 'user',
+                   space: body.space || 'A', nickname: body.name, avatar: '🙂', friends: [],
+                   pass: body.pass || 'demo', created: Date.now() };
+        D.users.push(nu); return { ok: true, user: clone(nu) };
+      }
+      if (method === 'DELETE') { D.users = D.users.filter(function (x) { return x.name !== q.get('name'); }); return { ok: true }; }
+      if (method === 'PUT') { return { ok: true }; }
+      return { ok: true, users: clone(D.users) };
+    }
+    if (path === '/api/profile') {
+      var pu = D.users.filter(function (x) { return x.uid === q.get('uid'); })[0] || GUEST;
+      return { ok: true, user: clone(pu) };
+    }
+    if (path === '/api/online') return { ok: true, online: true, lastSeen: Date.now() };
+    if (path === '/api/online-batch') return { ok: true, statuses: {} };
+    if (path === '/api/heartbeat') return { ok: true };
+
+    /* ---- 公告 / 更新日誌 ---- */
+    if (path === '/api/notice') {
+      if (method === 'PUT') {
+        if (body.type === 'announcement') D.announcements = body.list || D.announcements;
+        if (body.type === 'changelog') D.changelogs = body.list || D.changelogs;
+        return { ok: true, list: body.list || [] };
+      }
+      return { ok: true, announcements: clone(D.announcements), changelogs: clone(D.changelogs) };
+    }
+
+    /* ---- 庫存 / 流水 ---- */
+    if (path === '/api/inventory') {
+      if (method === 'PUT') {
+        if (body.type === 'materials') D.materials = body.data || [];
+        if (body.type === 'components') D.components = body.data || [];
+        if (body.type === 'boards') D.boards = body.data || [];
+        return { ok: true };
+      }
+      return { ok: true, materials: clone(D.materials), components: clone(D.components), boards: clone(D.boards) };
+    }
+    if (path === '/api/materials/tare') return { ok: true, tares: [] };
+    if (path === '/api/materials/scan') return { ok: true, scan: null };
+    if (path === '/api/materials/history') return { ok: true, history: [] };
+    if (path === '/api/transactions') {
+      if (method === 'POST') {
+        D.transactions.unshift(Object.assign({ id: 'txn_' + Date.now(), created: Date.now(), uid: 'DEMO_GUEST' }, body));
+        return { ok: true, transaction: clone(D.transactions[0]) };
+      }
+      return { ok: true, transactions: clone(D.transactions) };
+    }
+
+    /* ---- 討論區（可互動） ---- */
+    if (path === '/api/forum') {
+      if (method === 'POST') {
+        var np = { id: 'post_' + Date.now(), author: body.author || GUEST.nickname,
+                   authorUid: body.authorUid || GUEST.uid, title: body.title, content: body.content,
+                   category: body.category || 'general', space: body.space || 'A', likes: [], views: 0,
+                   comments: [], created: Date.now() };
+        D.posts.unshift(np); return { ok: true, post: clone(np) };
+      }
+      if (method === 'DELETE') { D.posts = D.posts.filter(function (p) { return p.id !== q.get('id'); }); return { ok: true }; }
+      var fp = D.posts.filter(function (p) { return !p.space || p.space === (q.get('space') || 'A'); });
+      return { ok: true, posts: clone(fp) };
+    }
+    if (path === '/api/forum/post') {
+      var one = D.posts.filter(function (p) { return p.id === q.get('id'); })[0];
+      return one ? { ok: true, post: clone(one) } : { ok: false, msg: '帖子不存在' };
+    }
+    if (path === '/api/forum/like') {
+      var lp = D.posts.filter(function (p) { return p.id === (body.postId || q.get('id')); })[0];
+      if (lp) {
+        var who = body.uid || body.author || GUEST.uid;
+        lp.likes = lp.likes || [];
+        idx = lp.likes.indexOf(who);
+        if (idx >= 0) lp.likes.splice(idx, 1); else lp.likes.push(who);
+        return { ok: true, likes: clone(lp.likes) };
+      }
+      return { ok: true, likes: [] };
+    }
+    if (path === '/api/forum/comment') {
+      var cp = D.posts.filter(function (p) { return p.id === body.postId; })[0];
+      var nc = { author: body.author || GUEST.nickname, content: body.content, created: Date.now() };
+      if (cp) { cp.comments = cp.comments || []; cp.comments.push(nc); }
+      return { ok: true, comment: nc };
+    }
+
+    /* ---- 站內信 / 群組 ---- */
+    if (path === '/api/messages/unread') return { ok: true, count: 3 };
+    if (path === '/api/messages') {
+      if (method === 'POST') {
+        var nm = { id: 'msg_' + Date.now(), from: body.from || GUEST.uid, to: body.to,
+                   content: body.content, created: Date.now() };
+        D.messages.push(nm); return { ok: true, message: nm };
+      }
+      return { ok: true, messages: clone(D.messages) };
+    }
+    if (path === '/api/messages/contacts') return { ok: true, contacts: clone(D.contacts) };
+    if (path === '/api/messages/broadcasts') return { ok: true, broadcasts: [] };
+    if (path === '/api/messages/broadcast') return { ok: true, count: 0 };
+    if (path === '/api/messages/search') return { ok: true, messages: [] };
+    if (path === '/api/groups') return { ok: true, groups: clone(D.groups) };
+    if (path === '/api/groups/messages') return { ok: true, messages: [] };
+    if (path === '/api/groups/search') return { ok: true, groups: clone(D.groups) };
+
+    /* ---- 審批 / 檢舉 / 備份 ---- */
+    if (path === '/api/requests/pending') {
+      return { ok: true, count: D.requests.filter(function (r) { return r.status === 'pending'; }).length };
+    }
+    if (path === '/api/requests') {
+      if (method === 'POST') {
+        D.requests.unshift(Object.assign({ id: 'req_' + Date.now(), status: 'pending', created: Date.now() }, body));
+        return { ok: true, request: clone(D.requests[0]) };
+      }
+      return { ok: true, requests: clone(D.requests) };
+    }
+    if (path === '/api/requests/approve' || path === '/api/requests/deny') {
+      var rr = D.requests.filter(function (r) { return r.id === (body.id || body.reqId); })[0];
+      if (rr) rr.status = path.indexOf('approve') > 0 ? 'approved' : 'denied';
+      return { ok: true, request: rr ? clone(rr) : null };
+    }
+    if (path === '/api/backup') return { ok: true, backups: [] };
+    if (path === '/api/cameras') return { ok: true, cameras: [] };
+    if (path === '/api/stream') return { ok: true, url: '' };
+    if (path === '/api/download') return { ok: true, data: '' };
+    if (path === '/api/report/chat-records') return { ok: true, messages: [] };
+
+    /* ---- 好友 ---- */
+    if (path === '/api/friends') return { ok: true, friends: [] };
+    if (path === '/api/friends/requests') return { ok: true, requests: [] };
+    if (path.indexOf('/api/friends/') === 0) return { ok: true };
+
+    /* ---- 其他：通用安全超集，保證任何面板都不會因缺欄位而報錯 ---- */
+    var generic = emptySet();
+    if (path.indexOf('/api/report') === 0) { generic.reports = []; generic.appeals = []; }
+    if (path.indexOf('/api/punishments') === 0) generic.punishments = [];
+    return generic;
+  }
+
+  /* ---------------------- 攔截所有 /api 請求 ---------------------- */
+  window.fetch = function (input, init) {
+    var urlStr = typeof input === 'string' ? input : (input && input.url) || '';
+    var u;
+    try { u = new URL(urlStr, location.href); } catch (e) { return nativeFetch(input, init); }
+    if (u.pathname.indexOf('/api/') !== 0) return nativeFetch(input, init);
+    var method = ((init && init.method) || (input && typeof input !== 'string' && input.method) || 'GET').toUpperCase();
+    apiCalls++;
+    if (method !== 'GET' && method !== 'HEAD') apiWrites++;
+    var res;
+    try { res = handle(u.pathname, method, u.searchParams, readBody(init, input)); }
+    catch (e) { res = emptySet(); }
+    return Promise.resolve(jsonResp(res));
+  };
+
+  /* ---------------------- 演示控制台 ---------------------- */
+  var TOUR = [
+    ['lab', 'dashboard', '📊 儀表盤總覽'], ['lab', 'lab', '🏠 實驗室監控'],
+    ['inventory', 'print3d', '🧵 3D 耗材'], ['inventory', 'warehouse', '📦 元件倉庫'],
+    ['user', 'forum', '📝 討論區'], ['user', 'messages', '💬 站內信'],
+    ['admin', 'users', '👥 用戶管理'], ['admin', 'transactions', '📋 操作流水']
+  ];
+  function go(cat, panel) {
+    try {
+      if (typeof window.__demoGo === 'function') window.__demoGo(cat, panel);
+      else {
+        var c = document.querySelector('.trae-cat[data-cat="' + cat + '"]'); if (c) c.click();
+        setTimeout(function () {
+          var el = document.querySelector('.trae-sidebar-item[data-panel="' + panel + '"]');
+          if (el) el.click();
+        }, 40);
+      }
+      document.body.classList.remove('m-drawer-open');
+    } catch (e) {}
+  }
+  function stopTour() {
+    if (tourTimer) { clearInterval(tourTimer); tourTimer = null; }
+    var btn = document.getElementById('demoTourBtn');
+    if (btn) { btn.classList.remove('on'); btn.textContent = '▶ 自動導覽'; }
+    var lab = document.getElementById('demoTourLabel');
+    if (lab) lab.textContent = '';
+  }
+  function startTour() {
+    if (tourTimer) { stopTour(); return; }
+    tourIdx = 0;
+    var step = function () {
+      var s = TOUR[tourIdx % TOUR.length];
+      go(s[0], s[1]);
+      var lab = document.getElementById('demoTourLabel');
+      if (lab) lab.textContent = s[2];
+      tourIdx++;
+    };
+    step();
+    tourTimer = setInterval(step, 6000);
+    var btn = document.getElementById('demoTourBtn');
+    if (btn) { btn.classList.add('on'); btn.textContent = '⏸ 停止導覽'; }
+  }
+  function exitDemo() {
+    stopTour();
+    try {
+      var keys = JSON.parse(sessionStorage.getItem('__demo_backup_keys') || '[]');
+      var snap = JSON.parse(sessionStorage.getItem('__demo_backup') || '{}');
+      var del = [];
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf('lab_') === 0) del.push(k);
+      }
+      del.forEach(function (k) { localStorage.removeItem(k); });
+      keys.forEach(function (k) { localStorage.setItem(k, snap[k]); });
+      sessionStorage.removeItem('lab_session');
+      sessionStorage.removeItem('lab_space');
+      sessionStorage.removeItem('__demo_backup_done');
+      sessionStorage.removeItem('__demo_backup');
+      sessionStorage.removeItem('__demo_backup_keys');
+    } catch (e) {}
+    location.href = '/';
+  }
+
+  window.__DEMO__ = {
+    db: D, guest: GUEST, go: go, startTour: startTour, stopTour: stopTour,
+    reset: function () { location.reload(); },
+    exit: exitDemo,
+    stats: function () { return { calls: apiCalls, writes: apiWrites }; }
+  };
+
+  /* 事件委派：DOM 尚未解析也能預先綁定 */
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest && e.target.closest('[data-demo-act]');
+    if (!el) return;
+    var act = el.getAttribute('data-demo-act');
+    if (act === 'tour') startTour();
+    else if (act === 'reset') window.__DEMO__.reset();
+    else if (act === 'exit') exitDemo();
+    else if (act === 'panel') go(el.getAttribute('data-demo-cat'), el.getAttribute('data-demo-panel'));
+  });
+
+  /* 狀態列即時更新 + 離線圖表保險 + 連線狀態標記 */
+  document.addEventListener('DOMContentLoaded', function () {
+    var update = function () {
+      var s = document.getElementById('demoStat');
+      if (s) s.textContent = '已模擬 ' + apiCalls + ' 次請求 · 0 次連線正式後端';
+    };
+    update(); setInterval(update, 1200);
+    var conn = document.getElementById('connStatus');
+    if (conn) { conn.textContent = '演示數據'; conn.classList.add('online'); }
+    var chk = document.getElementById('changelogNewDot');
+    if (chk) chk.style.display = 'none';
+  });
+})();
+</script>
 <style>
   /* ============================================================
      SparkMinds Lab — Design System
@@ -1080,6 +1552,8 @@
     .profile-page{grid-template-columns:1fr!important}
     /* ---- v2.6.6 底部导航：内容区留出高度，避免最后一条被遮住 ---- */
     .trae-content{padding-bottom:calc(62px + env(safe-area-inset-bottom,0px))}
+    /* ---- v2.6.7 提示条移到導覽列上方，避免遮住底部 Tab（演示模式進場歡迎訊息尤其明顯） ---- */
+    .term-toast{bottom:calc(74px + env(safe-area-inset-bottom,0px));left:12px;right:12px;max-width:none;text-align:center}
   }
 </style>
 <script>
@@ -1595,7 +2069,7 @@ const I18N = {
   }
 };
 
-let currentLang = localStorage.getItem('lab_lang') || 'zh-CN';
+let currentLang = window.__DEMO_MODE__ ? 'zh-TW' : (localStorage.getItem('lab_lang') || 'zh-CN'); // v2.6.7 演示模式預設繁體，且不讀取真實偏好
 function t(key, params) {
   let str = (I18N[currentLang] && I18N[currentLang][key]) || (I18N['zh-CN'][key]) || key;
   if (params) {
@@ -1607,7 +2081,8 @@ function t(key, params) {
 }
 function setLang(lang) {
   currentLang = lang;
-  localStorage.setItem('lab_lang', lang);
+  // v2.6.7 演示模式的語言偏好寫入獨立鍵，結束演示還原後不影響使用者設定
+  localStorage.setItem(window.__DEMO_MODE__ ? 'lab_lang_demo' : 'lab_lang', lang);
   applyI18n();
   if (typeof renderLoginNotice === 'function') renderLoginNotice();
   if (typeof renderNoticeAdmin === 'function') renderNoticeAdmin();
@@ -1668,7 +2143,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.6.6]';
+    document.title = t('app_name') + ' [v2.6.7]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -1745,12 +2220,25 @@ function applyI18n() {
 
 <!-- ========== MAIN SCREEN ========== -->
 <div id="mainScreen" class="screen">
+  <!-- v2.6.7 互動演示模式標識列：僅在 /demomode 等路徑下由引導腳本顯示 -->
+  <div id="demoBanner">
+    <span class="db-tag"><b>🎬</b> 互動演示模式 · 繁體</span>
+    <span class="db-sep"></span>
+    <span class="db-note">所有資料均為本機模擬，不會連線或寫入正式系統 — 歡迎隨意點擊操作</span>
+    <span class="db-stat" id="demoStat">已模擬 0 次請求</span>
+    <span class="db-tour" id="demoTourLabel"></span>
+    <span class="db-actions">
+      <button class="db-btn" id="demoTourBtn" data-demo-act="tour">▶ 自動導覽</button>
+      <button class="db-btn" data-demo-act="reset">↻ 重播數據</button>
+      <button class="db-btn exit" data-demo-act="exit">✕ 結束演示</button>
+    </span>
+  </div>
   <!-- Top Bar -->
   <div class="trae-topbar">
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.6<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.7<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -2401,7 +2889,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.6</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.7</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -2634,7 +3122,7 @@ function applyI18n() {
       const btn = $('#simBtn');
       btn.textContent = t('sim_on');
       btn.classList.add('sim-on');
-      toast(t('sim_on_toast'));
+      if (!window.__DEMO_MODE__) toast(t('sim_on_toast')); // v2.6.7 演示模式靜默啟動，避免進場提示蓋住畫面
       simInterval = setInterval(() => {
         const room = SIM_ROOMS[Math.floor(Math.random() * SIM_ROOMS.length)];
         updateSensor(room, 'temp', simRand(22, 32).toFixed(1));
@@ -2643,7 +3131,7 @@ function applyI18n() {
         updateSensor(room, 'aqi', simRandInt(0, 3));
         updateSensor(room, 'tvoc', simRandInt(50, 800));
         updateSensor(room, 'eco2', simRandInt(420, 900));
-      }, 4000);
+      }, window.__DEMO_MODE__ ? 2500 : 4000); // v2.6.7 演示模式讀數變化更快，展示效果更明顯
     }
   }
 
@@ -2851,6 +3339,7 @@ function applyI18n() {
   let mqttConnected = false;
 
   function initMQTT() {
+    if (window.__DEMO_MODE__) return; // v2.6.7 演示模式不連線真實 MQTT broker
     if (mqttClient) return;
     try {
       mqttClient = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
@@ -3328,6 +3817,20 @@ function applyI18n() {
       });
     }
     initRooms();
+    // v2.6.7 演示模式：先鋪滿一組擬真讀數，再啟動內建模擬器讓數值持續跳動
+    if (window.__DEMO_MODE__) {
+      try {
+        SIM_ROOMS.forEach(function (r, i) {
+          updateSensor(r, 'temp', (22.5 + i * 0.8).toFixed(1));
+          updateSensor(r, 'humi', (48 + i * 3).toFixed(1));
+          updateSensor(r, 'light', 320 + i * 180);
+          updateSensor(r, 'aqi', i % 4);
+          updateSensor(r, 'tvoc', 120 + i * 95);
+          updateSensor(r, 'eco2', 430 + i * 55);
+        });
+        if (!simInterval && typeof toggleSimulation === 'function') toggleSimulation();
+      } catch (e) { /* 演示資料初始化失敗不影響主流程 */ }
+    }
     initMQTT();
     initCameraUI();
     await loadUserGrants();
@@ -3359,7 +3862,8 @@ function applyI18n() {
     loadCameras();
     updateTraeUser();
     startPolling();
-    toast(`${t('t_welcome')}，${currentUser.nickname || currentUser.name} [${currentUser.role}]${currentUser.role !== 'admin' ? t('t_readonly') : ''}`);
+    // v2.6.7 演示模式已由頂部標識列說明進場狀態，不再彈出歡迎提示，保持展示畫面乾淨
+    if (!window.__DEMO_MODE__) toast(`${t('t_welcome')}，${currentUser.nickname || currentUser.name} [${currentUser.role}]${currentUser.role !== 'admin' ? t('t_readonly') : ''}`);
   }
 
   // 导出报告按钮
@@ -3480,6 +3984,8 @@ function applyI18n() {
     refreshOnlineStatus();
   }
 
+  // v2.6.7 演示模式導覽橋：引導腳本位於 head，透過此橋即可跨分類切換面板
+  window.__demoGo = function (cat, panel) { if (cat) switchCategory(cat); if (panel) switchPanel(panel); };
   function switchCategory(cat) {
     currentCat = cat;
     updateMobileTabsActive(); // v2.6.6 同步手机底部导航高亮
@@ -3938,6 +4444,7 @@ function applyI18n() {
 
   // ===================== MQTT =====================
   function initMQTT() {
+    if (window.__DEMO_MODE__) return; // v2.6.7 演示模式由內建模擬器產生讀數，不連線 broker
     client = mqtt.connect(BROKER, { clientId: CLIENT_ID, clean: true, reconnectPeriod: 3000 });
 
     client.on('connect', () => {
@@ -6508,7 +7015,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.6 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.7 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -7841,7 +8348,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.6.6 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.6.7 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -9250,7 +9757,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.6.6\n' +
+      '\n  🔬 SparkMinds Lab v2.6.7\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -9306,7 +9813,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.3', 'Lab Monitor: Card Grid', '09-25', 'design'],
           ['v2.6.4', 'Lab: Floor Plan on Desktop, Cards on Mobile', '09-25', 'mobile'],
           ['v2.6.5', 'Lab Monitor: Clearer Metric Hierarchy', '09-25', 'design'],
-          ['v2.6.6', 'Mobile: Bottom Tab Bar Navigation', '09-27', 'mobile']
+          ['v2.6.6', 'Mobile: Bottom Tab Bar Navigation', '09-27', 'mobile'],
+          ['v2.6.7', 'Interactive Demo Mode · /demomode', '11-29', 'spark']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -9329,7 +9837,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.3', '實驗室監控：全螢幕卡片流', '09-25', 'design'],
           ['v2.6.4', '實驗室：電腦平板保留平面圖，手機用卡片', '09-25', 'mobile'],
           ['v2.6.5', '實驗室監控：主次指標分層更易讀', '09-25', 'design'],
-          ['v2.6.6', '手機端：底部導航欄', '09-27', 'mobile']
+          ['v2.6.6', '手機端：底部導航欄', '09-27', 'mobile'],
+          ['v2.6.7', '互動演示模式 · /demomode 路徑', '11-29', 'spark']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -9352,7 +9861,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.3', '实验室监控：全屏卡片流', '09-25', 'design'],
           ['v2.6.4', '实验室：电脑平板保留平面图，手机用卡片', '09-25', 'mobile'],
           ['v2.6.5', '实验室监控：主次指标分层更易读', '09-25', 'design'],
-          ['v2.6.6', '手机端：底部导航栏', '09-27', 'mobile']
+          ['v2.6.6', '手机端：底部导航栏', '09-27', 'mobile'],
+          ['v2.6.7', '互动演示模式 · /demomode 路径', '11-29', 'spark']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
