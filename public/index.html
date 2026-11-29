@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.6.8]</title>
+<title>SparkMinds Lab [v2.6.9]</title>
 <style>
   /* ============================================================
      v2.6.7 互動演示模式（香港比賽）
@@ -94,6 +94,130 @@
     #demoTourCard .dtc-dots{display:none}
     #demoBanner .db-clock{display:none}
   }
+
+  /* ============================================================
+     v2.6.9 一頁式展示大屏（投屏 / 展台無人時循環播放）
+     只在 html.demo-mode.big-on 時出現，正常模式零殘留
+     ============================================================ */
+  #bigScreen{display:none}
+  html.demo-mode.big-on #bigScreen{
+    display:flex;flex-direction:column;position:fixed;inset:0;z-index:200;
+    background:radial-gradient(1200px 620px at 18% -12%,#132b55 0%,transparent 62%),
+               radial-gradient(980px 520px at 100% 100%,#1d1747 0%,transparent 58%),#060b18;
+    color:#e8f0ff;font-family:inherit;overflow:hidden;
+  }
+  html.demo-mode.big-on{overflow:hidden}
+  .bs-head{display:flex;align-items:center;gap:14px;padding:13px 22px 11px;
+    border-bottom:1px solid rgba(120,170,255,.16);flex:none}
+  .bs-head .bs-logo{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .bs-head .bs-logo i{font-style:normal;font-size:25px}
+  .bs-head .bs-sub{font-size:11.5px;color:#8fa8cf;letter-spacing:.7px;white-space:nowrap}
+  .bs-head .bs-date{font-size:12px;color:#8fa8cf;white-space:nowrap;margin-left:12px}
+  .bs-head .bs-clock{margin-left:auto;font-variant-numeric:tabular-nums;font-size:20px;font-weight:800;color:#7dd3fc;white-space:nowrap}
+  .bs-head .bs-btns{display:flex;gap:6px;margin-left:10px}
+  .bs-btn{background:rgba(120,170,255,.10);border:1px solid rgba(120,170,255,.28);color:#dceaff;
+    border-radius:8px;padding:6px 11px;font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+  .bs-btn:hover{background:rgba(120,170,255,.24)}
+  .bs-btn.on{background:#22d3ee;color:#06202b;border-color:#22d3ee;font-weight:800}
+  .bs-kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:12px 22px;flex:none}
+  .bs-kpi{background:linear-gradient(160deg,rgba(28,48,88,.72),rgba(14,26,52,.72));
+    border:1px solid rgba(120,170,255,.18);border-radius:12px;padding:10px 14px;position:relative;overflow:hidden}
+  .bs-kpi:before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:#22d3ee}
+  .bs-kpi.warn:before{background:#f59e0b}
+  .bs-kpi.danger:before{background:#ef4444}
+  .bs-kpi .k-label{font-size:11px;color:#8fa8cf;letter-spacing:.6px}
+  .bs-kpi .k-val{font-size:27px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.28;color:#f2f7ff}
+  .bs-kpi .k-val small{font-size:12px;font-weight:600;color:#8fa8cf;margin-left:3px}
+  .bs-kpi.danger .k-val{color:#fca5a5}
+  .bs-kpi.warn .k-val{color:#fcd34d}
+  .bs-alert{display:flex;align-items:center;gap:10px;margin:0 22px 10px;padding:8px 12px;border-radius:9px;
+    background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.28);flex:none;overflow:hidden}
+  .bs-alert.ok{background:rgba(16,185,129,.09);border-color:rgba(16,185,129,.28)}
+  .bs-alert .a-tag{font-size:11px;font-weight:800;letter-spacing:.8px;color:#fca5a5;flex:none;white-space:nowrap}
+  .bs-alert.ok .a-tag{color:#6ee7b7}
+  .bs-alert .a-scroll{flex:1;overflow:hidden;white-space:nowrap;font-size:12.5px;color:#e8f0ff;min-width:0}
+  .bs-alert .a-scroll span{display:inline-block;padding-left:100%;animation:bsMarquee 30s linear infinite}
+  @keyframes bsMarquee{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+  .bs-main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:0 22px 12px;flex:1;min-height:0}
+  .bs-rooms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;min-height:0}
+  .bs-room{background:linear-gradient(165deg,rgba(24,42,78,.80),rgba(11,21,42,.88));
+    border:1px solid rgba(120,170,255,.18);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;
+    min-height:0;cursor:pointer;transition:border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+  .bs-room:hover{border-color:rgba(125,211,252,.55)}
+  .bs-room.bs-focus{border-color:#22d3ee;box-shadow:0 0 0 2px rgba(34,211,238,.35),0 0 28px rgba(34,211,238,.16) inset}
+  .bs-room.has-danger{border-color:rgba(239,68,68,.55)}
+  .bs-room.has-warn{border-color:rgba(245,158,11,.50)}
+  .bs-room .r-top{display:flex;align-items:center;gap:7px;margin-bottom:7px}
+  .bs-room .r-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.18);flex:none}
+  .bs-room .r-name{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bs-room .r-chip{margin-left:auto;font-size:9.5px;color:#7dd3fc;background:rgba(34,211,238,.10);
+    border:1px solid rgba(34,211,238,.24);border-radius:20px;padding:1px 6px;flex:none}
+  .bs-room .r-primary{display:flex;gap:10px;align-items:flex-end;margin-bottom:6px}
+  .bs-room .r-temp{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:#f2f7ff}
+  .bs-room .r-temp small{font-size:12px;color:#8fa8cf;margin-left:2px}
+  .bs-room .r-temp.warn{color:#fcd34d}
+  .bs-room .r-temp.danger{color:#f87171}
+  .bs-room .r-humi{font-size:14px;font-weight:700;color:#7dd3fc;font-variant-numeric:tabular-nums;margin-bottom:2px}
+  .bs-room .r-humi small{font-size:10px;color:#8fa8cf}
+  .bs-room .r-metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:3px 8px;margin-bottom:5px}
+  .bs-room .r-metric{display:flex;justify-content:space-between;font-size:10.5px;color:#93a9cc;gap:4px}
+  .bs-room .r-metric b{color:#dceaff;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .bs-room .r-metric b.warn{color:#fcd34d}
+  .bs-room .r-metric b.danger{color:#f87171}
+  .bs-room .r-spark{flex:1;min-height:40px;margin:6px 0 12px}
+  .bs-room .r-spark svg{width:100%;height:100%;display:block;overflow:visible}
+  .bs-room:last-child{grid-column:span 2}
+  .bs-room .r-status{position:absolute;right:10px;bottom:7px;font-size:9.5px;color:#5f769c;letter-spacing:.4px}
+  .bs-panel{background:linear-gradient(165deg,rgba(30,52,96,.84),rgba(12,24,48,.92));
+    border:1px solid rgba(34,211,238,.28);border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+  .bs-panel .p-cap{font-size:10.5px;letter-spacing:1px;color:#22d3ee;font-weight:800}
+  .bs-panel .p-title{font-size:20px;font-weight:800;margin:4px 0 2px}
+  .bs-panel .p-desc{font-size:11.5px;line-height:1.65;color:#a8bddd;margin:0 0 9px;min-height:38px}
+  .bs-panel .p-big{display:flex;gap:10px;margin-bottom:9px}
+  .bs-panel .p-big div{flex:1;background:rgba(8,18,38,.6);border:1px solid rgba(120,170,255,.16);border-radius:9px;padding:7px 10px}
+  .bs-panel .p-big .lbl{font-size:10px;color:#8fa8cf}
+  .bs-panel .p-big .num{font-size:23px;font-weight:800;font-variant-numeric:tabular-nums;color:#f2f7ff}
+  .bs-panel .p-big .num small{font-size:11px;color:#8fa8cf}
+  .bs-panel .p-chart{flex:1;min-height:64px;background:rgba(8,18,38,.5);border-radius:9px;
+    border:1px solid rgba(120,170,255,.12);padding:6px;margin-bottom:9px}
+  .bs-panel .p-chart svg{width:100%;height:100%;display:block}
+  .bs-panel .p-dots{display:flex;gap:5px;justify-content:center;margin-bottom:9px}
+  .bs-panel .p-dot{width:8px;height:8px;border-radius:50%;background:rgba(120,170,255,.28);border:none;padding:0;cursor:pointer}
+  .bs-panel .p-dot.cur{background:#22d3ee;box-shadow:0 0 0 3px rgba(34,211,238,.20)}
+  .bs-panel .p-ctrl{display:flex;gap:6px}
+  .bs-panel .p-ctrl .bs-btn{flex:1;text-align:center}
+  .bs-foot{display:flex;align-items:center;gap:18px;padding:9px 22px;border-top:1px solid rgba(120,170,255,.14);
+    font-size:11px;color:#7f96bb;flex:none;letter-spacing:.3px}
+  .bs-foot .f-live{display:flex;align-items:center;gap:6px;color:#6ee7b7}
+  .bs-foot .f-live i{width:7px;height:7px;border-radius:50%;background:#10b981;animation:bsBlink 1.6s infinite}
+  @keyframes bsBlink{0%,100%{opacity:1}50%{opacity:.28}}
+  .bs-foot .f-right{margin-left:auto}
+  @media(max-width:1200px){
+    .bs-main{grid-template-columns:minmax(0,1fr) 290px}
+    .bs-kpis{grid-template-columns:repeat(3,1fr)}
+    .bs-rooms{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+    .bs-head .bs-sub{display:none}
+  }
+  @media(max-width:768px){
+    html.demo-mode.big-on #bigScreen{overflow-y:auto}
+    .bs-head{flex-wrap:wrap;padding:10px 12px;gap:8px}
+    .bs-head .bs-logo{font-size:17px}
+    .bs-head .bs-date{display:none}
+    .bs-head .bs-clock{font-size:15px;margin-left:auto}
+    .bs-head .bs-btns{margin-left:0;flex-wrap:wrap}
+    .bs-btn{padding:5px 8px;font-size:11px}
+    .bs-kpis{grid-template-columns:repeat(3,1fr);padding:8px 12px;gap:6px}
+    .bs-kpi{padding:7px 9px}
+    .bs-kpi .k-val{font-size:19px}
+    .bs-kpi .k-label{font-size:9.5px}
+    .bs-alert{margin:0 12px 8px}
+    .bs-main{display:flex;flex-direction:column;flex:none;min-height:auto;padding:0 12px 10px;gap:10px}
+    .bs-rooms{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;flex:none}
+    .bs-room{min-height:148px}
+    .bs-room:last-child{grid-column:auto}
+    .bs-panel{min-height:225px;flex:none}
+    .bs-foot{padding:8px 12px;gap:10px;flex-wrap:wrap}
+  }
 </style>
 <script>
 /* ==========================================================================
@@ -112,8 +236,12 @@
   var rawPath = location.pathname.replace(/\/+$/, '').toLowerCase();
   var ALIASES = ['/demo', '/demomode', '/hkmode', '/hkdemo', '/hk2026', '/expo',
                  '/exhibition', '/presentation', '/show', '/showmode'];
-  var DEMO = ALIASES.indexOf(rawPath) !== -1 || /^\/[a-z0-9_-]{1,20}mode$/.test(rawPath);
+  /* v2.6.9 一頁式展示大屏：/bigscreen 等路徑同樣走演示模式（本機模擬、零正式連線） */
+  var BIG_ALIASES = ['/bigscreen', '/screen', '/wall', '/display', '/tv', '/big', '/exposcreen'];
+  var BIGSCREEN = BIG_ALIASES.indexOf(rawPath) !== -1 || /^\/[a-z0-9_-]{1,20}screen$/.test(rawPath);
+  var DEMO = BIGSCREEN || ALIASES.indexOf(rawPath) !== -1 || /^\/[a-z0-9_-]{1,20}mode$/.test(rawPath);
   window.__DEMO_MODE__ = DEMO;
+  window.__DEMO_BIGSCREEN__ = BIGSCREEN;
 
   /* 非演示模式：清掉上次演示殘留的 session，避免以演示帳號誤入正式系統 */
   try {
@@ -639,6 +767,11 @@
   }
   function exitDemo() {
     stopTour();
+    /* v2.6.9 大屏計時器一併清掉，避免跳轉後仍背景執行 */
+    if (document.documentElement.classList.contains('big-on')) {
+      document.documentElement.classList.remove('big-on');
+      [bsState.timer, bsState.tick, bsState.clock].forEach(function (x) { if (x) clearInterval(x); });
+    }
     try {
       var keys = JSON.parse(sessionStorage.getItem('__demo_backup_keys') || '[]');
       var snap = JSON.parse(sessionStorage.getItem('__demo_backup') || '{}');
@@ -658,6 +791,193 @@
     location.href = '/';
   }
 
+  /* ---------------------- v2.6.9 一頁式展示大屏 ----------------------
+     自包含的模擬讀數（不連正式後端、不依賴主應用 DOM），每 2.5 秒波動、
+     每 6 秒自動輪播聚焦房間，適合展台無人時投放。
+     ------------------------------------------------------------------ */
+  var BS_DEFS = [
+    { id:'chuangzao', name:'創造課室', chip:'ESP32C3', desc:'創客課程的主要教室，配置 1 組照明與溫濕度感測器，負責監控學生實作區的環境。' },
+    { id:'chuangxin', name:'創新課室', chip:'ESP32C3', desc:'專題討論與原型驗證區，2 組照明可依使用情況調整，並持續記錄空氣品質。' },
+    { id:'chuangzhi', name:'創智課室', chip:'ESP32C3', desc:'物聯網與程式設計教室，感測器資料直接匯入儀表盤，作為課程分析的真實素材。' },
+    { id:'chuangyi', name:'創意課室', chip:'ESP32C3', desc:'設計與手作空間，光照度較高，系統會依自然光變化自動判斷是否開燈。' },
+    { id:'xiuxi', name:'休息區', chip:'ESP32C3', desc:'師生休息與交流區，4 組照明；目前 TVOC 讀數偏高，已列為待處理告警。' },
+    { id:'bangong', name:'辦公區', chip:'ESP32C3', desc:'教師備課與行政區，環境最穩定，常用來當作感測器校正的基準點。' },
+    { id:'3d', name:'3D 列印區', chip:'ESP32', desc:'3D 列印、操作與倉庫共用空間，列印時懸浮微粒與 eCO₂ 會上升，需要特別留意通風。' }
+  ];
+  var BS_BASE = [
+    [24.6,58,78,1,210,520], [25.2,55,82,1,180,480], [23.9,61,74,2,260,610],
+    [24.1,57,88,1,190,500], [26.3,63,65,2,1650,880], [24.8,54,91,1,230,540],
+    [27.4,60,70,4,720,1450]
+  ];
+  var BS_AQI = ['優','良','一般','差','很差','嚴重污染'];
+  var bsState = { rooms:[], focus:0, rotate:true, timer:null, tick:null, clock:null, touchAt:0 };
+
+  function bsInitRooms(){
+    bsState.rooms = BS_DEFS.map(function(d,i){
+      var b = BS_BASE[i];
+      var r = { id:d.id, name:d.name, chip:d.chip, desc:d.desc,
+        base:{temp:b[0],humi:b[1],light:b[2],aqi:b[3],tvoc:b[4],eco2:b[5]},
+        temp:b[0],humi:b[1],light:b[2],aqi:b[3],tvoc:b[4],eco2:b[5], hist:[] };
+      for(var k=0;k<18;k++) r.hist.push(b[0] + Math.sin(k*0.55+i)*0.7 + (Math.random()-.5)*0.35);
+      return r;
+    });
+  }
+  function bsLevel(r){
+    if(r.temp>=40||r.humi>=90||r.humi<=10||r.tvoc>=1500||r.eco2>=2000||r.aqi>=5) return 2;
+    if(r.temp>=35||r.humi>=80||r.humi<=20||r.tvoc>=500||r.eco2>=1000||r.aqi>=3) return 1;
+    return 0;
+  }
+  function bsMetricCls(v,warn,danger){ return v>=danger?'danger':(v>=warn?'warn':''); }
+  function bsSpark(arr,color,h,lo,hi){
+    var min=(lo==null)?Math.min.apply(null,arr):lo;
+    var max=(hi==null)?Math.max.apply(null,arr):hi;
+    var span=(max-min)||1;
+    var pts=arr.map(function(v,i){
+      return (i/(arr.length-1)*100).toFixed(1)+','+(h-2-((v-min)/span)*(h-6)).toFixed(1);
+    }).join(' ');
+    return '<svg viewBox="0 0 100 '+h+'" preserveAspectRatio="none">'+
+      '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="1.8" '+
+      'vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  }
+  function bsAlerts(){
+    var out=[];
+    bsState.rooms.forEach(function(r){
+      if(r.tvoc>=1500) out.push(r.name+' TVOC '+Math.round(r.tvoc)+' ppb 超標');
+      else if(r.tvoc>=500) out.push(r.name+' TVOC 偏高');
+      if(r.temp>=40) out.push(r.name+' 溫度 '+r.temp.toFixed(1)+'°C 過高');
+      else if(r.temp>=35) out.push(r.name+' 溫度偏高');
+      if(r.eco2>=2000) out.push(r.name+' eCO₂ '+Math.round(r.eco2)+' ppm 過高');
+      else if(r.eco2>=1000) out.push(r.name+' eCO₂ 偏高');
+      if(r.aqi>=4) out.push(r.name+' 空氣品質「'+BS_AQI[r.aqi]+'」');
+      else if(r.aqi===3) out.push(r.name+' 空氣品質「差」');
+      if(r.humi>=90||r.humi<=10) out.push(r.name+' 濕度異常');
+    });
+    return out;
+  }
+  function bsRender(){
+    var rooms=bsState.rooms; if(!rooms.length) return;
+    var alerts=bsAlerts(), danger=alerts.length;
+    var avgT=rooms.reduce(function(a,r){return a+r.temp;},0)/rooms.length;
+    var avgH=rooms.reduce(function(a,r){return a+r.humi;},0)/rooms.length;
+    var kpis=[
+      ['監控房間', rooms.length, '間', ''],
+      ['線上設備', rooms.length+'/'+rooms.length, '台', ''],
+      ['異常指標', danger, '項', danger>0?'warn':''],
+      ['平均溫度', avgT.toFixed(1), '°C', ''],
+      ['平均濕度', Math.round(avgH), '%', ''],
+      ['演示時長', fmtClock(Date.now()-demoStartAt), '', '']
+    ];
+    var kh='';
+    kpis.forEach(function(k){
+      kh+='<div class="bs-kpi '+k[3]+'"><div class="k-label">'+k[0]+'</div>'+
+          '<div class="k-val">'+k[1]+(k[2]?'<small>'+k[2]+'</small>':'')+'</div></div>';
+    });
+    var kp=document.getElementById('bsKpis'); if(kp) kp.innerHTML=kh;
+    var al=document.getElementById('bsAlert'), at=document.getElementById('bsAlertText');
+    if(al&&at){
+      if(alerts.length){ al.classList.remove('ok'); at.textContent=alerts.join('　·　')+'　·　'+alerts.join('　·　'); }
+      else { al.classList.add('ok'); at.textContent='✓ 目前所有指標正常，7 間實驗室環境穩定　·　資料每 2.5 秒更新'; }
+    }
+    var rh='';
+    rooms.forEach(function(r,i){
+      var lv=bsLevel(r);
+      rh+='<div class="bs-room'+(i===bsState.focus?' bs-focus':'')+
+          (lv===2?' has-danger':(lv===1?' has-warn':''))+'" data-bs-room="'+i+'">'+
+        '<div class="r-top"><span class="r-dot"></span><span class="r-name">'+r.name+'</span><span class="r-chip">'+r.chip+'</span></div>'+
+        '<div class="r-primary"><div class="r-temp '+bsMetricCls(r.temp,35,40)+'">'+r.temp.toFixed(1)+'<small>°C</small></div>'+
+          '<div class="r-humi">'+Math.round(r.humi)+'<small>% 濕度</small></div></div>'+
+        '<div class="r-metrics">'+
+          '<div class="r-metric"><span>💡 光照</span><b>'+Math.round(r.light)+' %</b></div>'+
+          '<div class="r-metric"><span>🍃 空氣</span><b class="'+(r.aqi>=4?'danger':(r.aqi>=3?'warn':''))+'">'+BS_AQI[r.aqi]+'</b></div>'+
+          '<div class="r-metric"><span>☁️ TVOC</span><b class="'+bsMetricCls(r.tvoc,500,1500)+'">'+Math.round(r.tvoc)+'</b></div>'+
+          '<div class="r-metric"><span>🏭 eCO₂</span><b class="'+bsMetricCls(r.eco2,1000,2000)+'">'+Math.round(r.eco2)+'</b></div>'+
+        '</div>'+
+        '<div class="r-spark">'+bsSpark(r.hist, lv===2?'#f87171':(lv===1?'#fcd34d':'#22d3ee'),60, r.base.temp-2, r.base.temp+2)+'</div>'+
+        '<span class="r-status">'+(lv===2?'⚠ 告警':(lv===1?'● 注意':'✓ 正常'))+'</span>'+
+      '</div>';
+    });
+    var rc=document.getElementById('bsRooms'); if(rc) rc.innerHTML=rh;
+    var f=rooms[bsState.focus], flv=bsLevel(f);
+    var note=flv===2?'⚠ 這間房間目前有指標超標，系統已自動標紅並列入告警。':
+             (flv===1?'● 部分指標接近門檻，建議持續觀察。':'✓ 各項指標都在正常範圍。');
+    var ph='<div class="p-cap">聚 焦 房 間 · 自動輪播 '+(bsState.focus+1)+'/'+rooms.length+'</div>'+
+      '<div class="p-title">🏠 '+f.name+'</div>'+
+      '<div class="p-desc">'+f.desc+'<br>'+note+'</div>'+
+      '<div class="p-big"><div><div class="lbl">🌡 溫度</div><div class="num">'+f.temp.toFixed(1)+'<small> °C</small></div></div>'+
+        '<div><div class="lbl">💧 濕度</div><div class="num">'+Math.round(f.humi)+'<small> %</small></div></div></div>'+
+      '<div class="p-chart">'+bsSpark(f.hist, flv===2?'#f87171':'#22d3ee',60, f.base.temp-2, f.base.temp+2)+'</div>'+
+      '<div class="p-dots">'+rooms.map(function(_,i){
+        return '<button class="p-dot'+(i===bsState.focus?' cur':'')+'" data-bs-act="dot" data-bs-idx="'+i+'" title="'+rooms[i].name+'"></button>';
+      }).join('')+'</div>'+
+      '<div class="p-ctrl"><button class="bs-btn" data-bs-act="prev">‹ 上一間</button>'+
+        '<button class="bs-btn" data-bs-act="next">下一間 ›</button></div>';
+    var pc=document.getElementById('bsPanel'); if(pc) pc.innerHTML=ph;
+    setText('bsFootRight','SparkMinds Lab '+(String(document.title).match(/v\d+\.\d+\.\d+/)||[''])[0]+' · 香港比賽展示');
+  }
+  function bsFluctuate(){
+    bsState.rooms.forEach(function(r){
+      var j=function(v,base,amp,lo,hi){ return Math.max(lo,Math.min(hi, v+(base-v)*0.28+(Math.random()-.5)*amp)); };
+      r.temp=j(r.temp,r.base.temp,0.5,16,42);
+      r.humi=j(r.humi,r.base.humi,1.4,20,92);
+      r.light=j(r.light,r.base.light,3,20,99);
+      r.tvoc=j(r.tvoc,r.base.tvoc,45,60,1900);
+      r.eco2=j(r.eco2,r.base.eco2,55,350,2200);
+      r.hist.push(r.temp); if(r.hist.length>18) r.hist.shift();
+    });
+    bsRender();
+  }
+  function bsClock(){
+    var d=new Date(), wk=['週日','週一','週二','週三','週四','週五','週六'][d.getDay()];
+    setText('bsDate', d.getFullYear()+'/'+pad2(d.getMonth()+1)+'/'+pad2(d.getDate())+' '+wk);
+    setText('bsClock', pad2(d.getHours())+':'+pad2(d.getMinutes())+':'+pad2(d.getSeconds()));
+    var k=document.querySelectorAll('#bsKpis .bs-kpi .k-val')[5];
+    if(k) k.textContent=fmtClock(Date.now()-demoStartAt);
+  }
+  function bsStep(d){
+    var n=bsState.rooms.length; if(!n) return;
+    bsState.focus=(bsState.focus+d+n)%n; bsState.touchAt=Date.now(); bsRender();
+  }
+  function bsRotateTick(){
+    if(!bsState.rotate) return;
+    if(Date.now()-bsState.touchAt<12000) return;
+    bsState.focus=(bsState.focus+1)%bsState.rooms.length;
+    bsRender();
+  }
+  function bsToggleRotate(){
+    bsState.rotate=!bsState.rotate;
+    var b=document.querySelector('[data-bs-act="rotate"]');
+    if(b){ b.textContent=bsState.rotate?'⏸ 暫停輪播':'▶ 繼續輪播'; b.classList.toggle('on',!bsState.rotate); }
+    setText('bsRotateInfo', bsState.rotate?'自動輪播中 · 每 6 秒切換':'輪播已暫停 · 可用 ← → 切換');
+  }
+  function bsToggleFull(){
+    try{
+      if(document.fullscreenElement) document.exitFullscreen();
+      else document.documentElement.requestFullscreen();
+    }catch(e){}
+  }
+  function openBigScreen(){
+    if(!document.documentElement.classList.contains('demo-mode')) return;
+    if(tourOn) stopTour();
+    bsState.focus=0; bsState.rotate=true; bsState.touchAt=0;
+    bsInitRooms();
+    document.documentElement.classList.add('big-on');
+    bsRender(); bsClock();
+    if(bsState.timer)clearInterval(bsState.timer);
+    if(bsState.tick)clearInterval(bsState.tick);
+    if(bsState.clock)clearInterval(bsState.clock);
+    bsState.timer=setInterval(bsFluctuate,2500);
+    bsState.tick=setInterval(bsRotateTick,6000);
+    bsState.clock=setInterval(bsClock,1000);
+    try{ history.replaceState(null,'','/bigscreen'+location.search); }catch(e){}
+  }
+  function closeBigScreen(){
+    document.documentElement.classList.remove('big-on');
+    [bsState.timer,bsState.tick,bsState.clock].forEach(function(x){ if(x)clearInterval(x); });
+    bsState.timer=bsState.tick=bsState.clock=null;
+    try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
+    try{ history.replaceState(null,'','/demomode'+location.search); }catch(e){}
+  }
+
   window.__DEMO__ = {
     db: D, guest: GUEST, go: go, startTour: startTour, stopTour: stopTour,
     toggleTour: toggleTour, tourGo: tourGo, setPaused: setPaused, toggleVoice: toggleVoice,
@@ -666,6 +986,14 @@
     tour: function () {
       return { on: tourOn, paused: tourPaused, idx: ((tourIdx % TOUR.length) + TOUR.length) % TOUR.length,
                elapsed: tourElapsed, dwell: tourDwell, voice: tourVoice, steps: TOUR.length };
+    },
+    bigscreen: {
+      open: openBigScreen, close: closeBigScreen, step: bsStep, render: bsRender,
+      state: function () { return {
+        on: document.documentElement.classList.contains('big-on'),
+        focus: bsState.focus, rotate: bsState.rotate,
+        rooms: bsState.rooms.length, alerts: bsAlerts().length
+      }; }
     },
     reset: function () { location.reload(); },
     exit: exitDemo,
@@ -680,7 +1008,35 @@
     if (act === 'tour') toggleTour();
     else if (act === 'reset') window.__DEMO__.reset();
     else if (act === 'exit') exitDemo();
+    else if (act === 'bigscreen') openBigScreen();
     else if (act === 'panel') go(el.getAttribute('data-demo-cat'), el.getAttribute('data-demo-panel'));
+  });
+
+  /* v2.6.9 大屏控制：房間卡片點擊 / 輪播 / 上一間下一間 / 全螢幕 / 返回 / 結束 */
+  document.addEventListener('click', function (e) {
+    var room = e.target && e.target.closest ? e.target.closest('[data-bs-room]') : null;
+    if (room) {
+      var i = parseInt(room.getAttribute('data-bs-room'), 10);
+      if (!isNaN(i)) { bsState.focus = i; bsState.touchAt = Date.now(); bsRender(); }
+      return;
+    }
+    var b = e.target && e.target.closest ? e.target.closest('[data-bs-act]') : null;
+    if (!b) return;
+    var a = b.getAttribute('data-bs-act');
+    if (a === 'back') closeBigScreen();
+    else if (a === 'exit') exitDemo();
+    else if (a === 'full') bsToggleFull();
+    else if (a === 'rotate') bsToggleRotate();
+    else if (a === 'prev') bsStep(-1);
+    else if (a === 'next') bsStep(1);
+    else if (a === 'dot') {
+      var k = parseInt(b.getAttribute('data-bs-idx'), 10);
+      if (!isNaN(k)) { bsState.focus = k; bsState.touchAt = Date.now(); bsRender(); }
+    }
+  });
+  document.addEventListener('fullscreenchange', function () {
+    var b = document.querySelector('[data-bs-act="full"]');
+    if (b) b.textContent = document.fullscreenElement ? '⛶ 退出全螢幕' : '⛶ 全螢幕';
   });
 
   /* v2.6.8 解說卡控制：上一頁 / 下一頁 / 暫停 / 收起 / 結束 / 語音 / 大綱跳步 */
@@ -705,6 +1061,7 @@
   /* v2.6.8 鍵盤／翻頁筆控制：→ 下一頁、← 上一頁、空白鍵 暫停／繼續、Esc 結束導覽 */
   document.addEventListener('keydown', function (e) {
     if (!document.documentElement.classList.contains('demo-mode')) return;
+    if (document.documentElement.classList.contains('big-on')) return; // v2.6.9 大屏有自己的鍵盤控制
     var tag = (e.target && e.target.tagName || '').toLowerCase();
     if (tag === 'input' || tag === 'textarea' || (e.target && e.target.isContentEditable)) return;
     var k = e.key;
@@ -712,6 +1069,16 @@
     else if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); if (!tourOn) startTour(); else tourGo(-1); }
     else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); toggleTour(); }
     else if (k === 'Escape' && tourOn) { stopTour(); }
+  });
+
+  /* v2.6.9 大屏鍵盤：← → 切換聚焦房間、空格 暫停輪播、Esc 返回演示 */
+  document.addEventListener('keydown', function (e) {
+    if (!document.documentElement.classList.contains('big-on')) return;
+    var k = e.key;
+    if (k === 'ArrowRight') { e.preventDefault(); bsStep(1); }
+    else if (k === 'ArrowLeft') { e.preventDefault(); bsStep(-1); }
+    else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); bsToggleRotate(); }
+    else if (k === 'Escape') { if (document.fullscreenElement) return; closeBigScreen(); }
   });
 
   /* 狀態列即時更新 + 離線圖表保險 + 連線狀態標記 */
@@ -723,6 +1090,8 @@
       if (ck) ck.textContent = '⏱ ' + fmtClock(Date.now() - demoStartAt);
     };
     update(); setInterval(update, 1200);
+    /* v2.6.9 以 /bigscreen 等路徑直接進場時，自動打開展示大屏 */
+    if (BIGSCREEN) setTimeout(openBigScreen, 700);
     var conn = document.getElementById('connStatus');
     if (conn) { conn.textContent = '演示數據'; conn.classList.add('online'); }
     var chk = document.getElementById('changelogNewDot');
@@ -2397,7 +2766,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.6.8]';
+    document.title = t('app_name') + ' [v2.6.9]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -2485,6 +2854,7 @@ function applyI18n() {
     <span class="db-actions">
       <button class="db-btn" id="demoTourBtn" data-demo-act="tour">▶ 開始導覽</button>
       <button class="db-btn" data-demo-act="reset">↻ 重播數據</button>
+      <button class="db-btn" data-demo-act="bigscreen">🖥️ 大屏</button>
       <button class="db-btn exit" data-demo-act="exit">✕ 結束演示</button>
     </span>
   </div>
@@ -2493,7 +2863,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.8<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.6.9<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -3144,7 +3514,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.8</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.6.9</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -7270,7 +7640,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.8 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.6.9 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -8603,7 +8973,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.6.8 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.6.9 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -10012,7 +10382,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.6.8\n' +
+      '\n  🔬 SparkMinds Lab v2.6.9\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -10070,7 +10440,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.5', 'Lab Monitor: Clearer Metric Hierarchy', '09-25', 'design'],
           ['v2.6.6', 'Mobile: Bottom Tab Bar Navigation', '09-27', 'mobile'],
           ['v2.6.7', 'Interactive Demo Mode · /demomode', '11-29', 'spark'],
-          ['v2.6.8', 'Smart Guided Tour · Narrated Steps', '11-29', 'spark']
+          ['v2.6.8', 'Smart Guided Tour · Narrated Steps', '11-29', 'spark'],
+          ['v2.6.9', 'One-Page Exhibition Big Screen', '11-29', 'design']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -10095,7 +10466,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.5', '實驗室監控：主次指標分層更易讀', '09-25', 'design'],
           ['v2.6.6', '手機端：底部導航欄', '09-27', 'mobile'],
           ['v2.6.7', '互動演示模式 · /demomode 路徑', '11-29', 'spark'],
-          ['v2.6.8', '智慧導覽 · 逐頁文字解說', '11-29', 'spark']
+          ['v2.6.8', '智慧導覽 · 逐頁文字解說', '11-29', 'spark'],
+          ['v2.6.9', '一頁式展示大屏 · 展台輪播', '11-29', 'design']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -10120,7 +10492,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.5', '实验室监控：主次指标分层更易读', '09-25', 'design'],
           ['v2.6.6', '手机端：底部导航栏', '09-27', 'mobile'],
           ['v2.6.7', '互动演示模式 · /demomode 路径', '11-29', 'spark'],
-          ['v2.6.8', '智能导览 · 逐页文字解说', '11-29', 'spark']
+          ['v2.6.8', '智能导览 · 逐页文字解说', '11-29', 'spark'],
+          ['v2.6.9', '一页式展示大屏 · 展台轮播', '11-29', 'design']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
@@ -10242,5 +10615,36 @@ tr:hover{background:#f5f5ff}
   })();
 })();
 </script>
+
+<!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
+<div id="bigScreen">
+  <div class="bs-head">
+    <div class="bs-logo"><i>🔬</i> SparkMinds Lab</div>
+    <div class="bs-sub">實驗室即時監控大屏 · INTERACTIVE DEMO</div>
+    <div class="bs-date" id="bsDate"></div>
+    <div class="bs-clock" id="bsClock">--:--:--</div>
+    <div class="bs-btns">
+      <button class="bs-btn" data-bs-act="rotate">⏸ 暫停輪播</button>
+      <button class="bs-btn" data-bs-act="full">⛶ 全螢幕</button>
+      <button class="bs-btn" data-bs-act="back">↩ 返回演示</button>
+      <button class="bs-btn" data-bs-act="exit">✕ 結束演示</button>
+    </div>
+  </div>
+  <div class="bs-kpis" id="bsKpis"></div>
+  <div class="bs-alert" id="bsAlert">
+    <span class="a-tag">⚠ 即時告警</span>
+    <div class="a-scroll"><span id="bsAlertText"></span></div>
+  </div>
+  <div class="bs-main">
+    <div class="bs-rooms" id="bsRooms"></div>
+    <div class="bs-panel" id="bsPanel"></div>
+  </div>
+  <div class="bs-foot">
+    <span class="f-live"><i></i> 本機模擬數據 · 每 2.5 秒更新</span>
+    <span>0 次連線正式後端 · 不會寫入任何真實資料</span>
+    <span id="bsRotateInfo">自動輪播中 · 每 6 秒切換</span>
+    <span class="f-right" id="bsFootRight">SparkMinds Lab · 香港比賽展示</span>
+  </div>
+</div>
 </body>
 </html>
