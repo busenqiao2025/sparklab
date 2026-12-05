@@ -1344,7 +1344,7 @@
     var db=document.getElementById('bsDataBar'); if(db) db.innerHTML=bh;
     var al=document.getElementById('bsAlert'), at=document.getElementById('bsAlertText');
     if(al&&at){
-      if(alerts.length){ al.classList.remove('ok'); at.textContent=alerts.join('　·　')+'　·　'+alerts.join('　·　'); }
+      if(alerts.length){ al.classList.remove('ok'); at.textContent=alerts.join('　·　'); }
       else { al.classList.add('ok'); at.textContent='✓ 目前所有指標正常，7 間實驗室環境穩定　·　資料每 2.5 秒更新'; }
     }
     var rh='';
