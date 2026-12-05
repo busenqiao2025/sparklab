@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.7]</title>
+<title>SparkMinds Lab [v2.8]</title>
 <style>
   /* ============================================================
      v2.7 互動演示模式 · 視覺層
@@ -420,6 +420,9 @@
     font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--fg-light);
   }
   .bs-dtable table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+  /* v2.8 表格放進可捲動容器，剩餘高度歸表格，統計卡不再被拉成 180px 高的空盒子 */
+  .bs-dtable .dt-tablewrap{flex:1;min-height:0;overflow:auto}
+  .bs-dtable .dt-tablewrap table{height:100%}
   .bs-dtable th{
     position:sticky;top:0;z-index:1;background:var(--bg-soft);color:var(--fg-light);
     font-size:9.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;
@@ -439,9 +442,9 @@
   .bs-dtable .t-name{font-weight:700;color:var(--fg)}
   .bs-dtable .t-chip{font-family:var(--mono);font-size:9px;color:var(--fg-light);margin-left:5px}
   .bs-dtable .dt-sum{
-    flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);
-    grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;
-    padding:12px 14px 14px;border-top:1px solid var(--border);
+    flex:none;display:grid;grid-template-columns:repeat(7,1fr);
+    grid-template-rows:repeat(2,minmax(46px,70px));gap:8px;
+    align-content:start;padding:12px 14px 14px;border-top:1px solid var(--border);
   }
   .bs-dtable .dt-sum .s-item{
     min-width:0;display:flex;flex-direction:column;justify-content:center;
@@ -495,6 +498,275 @@
   }
   .bs-trend .t-rank b{color:var(--fg)}
   .bs-trend .t-rank .rk-cur{color:var(--accent)}
+
+  /* ============================================================
+     v2.8 新增：視圖切換按鈕組 / 樓層平面 / 排行對比 / 動效
+     ============================================================ */
+  /* ---- 視圖切換（分段控制，與主站的分段按鈕同一套） ---- */
+  .bs-views{
+    display:flex;gap:3px;padding:3px;background:var(--bg-soft);
+    border:1px solid var(--border);border-radius:var(--radius-sm);
+  }
+  .bs-views .bs-btn{
+    background:transparent;border:none;padding:4px 10px;
+    border-radius:var(--radius-xs);color:var(--fg-dim);
+  }
+  .bs-views .bs-btn:hover{background:var(--accent-soft);border:none;color:var(--accent)}
+  .bs-views .bs-btn.on{background:var(--accent);color:#fff}
+  .bs-views .bs-btn.on:hover{background:var(--accent);color:#fff}
+
+  /* ---- 動效：數值淡入、告警脈動、入場。只動顏色與透明度 ---- */
+  @keyframes bsTick{from{opacity:.28}to{opacity:1}}
+  .bs-room .tick{animation:bsTick .62s ease-out}
+  .bs-room.has-warn .r-dot{background:var(--warning)}
+  .bs-room.has-danger .r-dot{
+    background:var(--danger);animation:bsDotPulse 1.9s ease-out infinite;
+  }
+  @keyframes bsDotPulse{
+    0%{box-shadow:0 0 0 0 rgba(248,113,113,.45)}
+    70%,100%{box-shadow:0 0 0 5px rgba(248,113,113,0)}
+  }
+  @keyframes bsIn{from{opacity:.15}to{opacity:1}}
+  .bs-rooms.bs-enter .bs-room{animation:bsIn .36s ease-out both}
+  .bs-map.bs-enter .pl-room,.bs-rank.bs-enter .bs-rk,.bs-rank.bs-enter .bs-rcard{
+    animation:bsIn .36s ease-out both;
+  }
+
+  /* ---- 樓層平面視圖 ---- */
+  .bs-map{display:none;min-height:0;grid-column:1 / -1}
+  html.demo-mode.big-on.bs-map-on .bs-rooms,
+  html.demo-mode.big-on.bs-map-on .bs-panel{display:none}
+  html.demo-mode.big-on.bs-map-on .bs-main{grid-template-columns:minmax(0,1fr)}
+  html.demo-mode.big-on.bs-map-on .bs-map{
+    display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;min-height:0;
+  }
+  .bs-plan{
+    display:flex;flex-direction:column;min-height:0;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;box-shadow:var(--shadow-xs);
+  }
+  .pl-cap{
+    display:flex;align-items:center;gap:9px;flex:none;margin-bottom:10px;
+    font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--fg-light);
+  }
+  .pl-cap::before{content:'';width:3px;height:11px;border-radius:2px;background:var(--accent);flex:none}
+  .pl-legend{margin-left:auto;display:flex;gap:14px;letter-spacing:0;text-transform:none;font-weight:600}
+  .pl-legend span{display:flex;align-items:center;gap:5px}
+  .pl-legend i{width:8px;height:8px;border-radius:2px;display:block}
+  .pl-legend .lg-ok{background:var(--success)}
+  .pl-legend .lg-warn{background:var(--warning)}
+  .pl-legend .lg-danger{background:var(--danger)}
+  .pl-legend .lg-off{border:1px dashed var(--border-strong)}
+  .pl-canvas{
+    position:relative;flex:1;min-height:0;background:var(--bg-soft);
+    border:1px solid var(--border-light);border-radius:var(--radius-sm);overflow:hidden;
+  }
+  /* 平面本體：桌面鋪滿容器，手機端固定最小寬度、允許橫向滑動，避免房間被壓成 88px */
+  .pl-floor{position:relative;width:100%;height:100%;min-height:0}
+  .pl-corridor{
+    position:absolute;left:0;right:0;top:36%;height:10%;
+    display:flex;align-items:center;justify-content:center;gap:16px;
+    font-size:9.5px;letter-spacing:.22em;color:var(--fg-light);
+    border-top:1px dashed var(--border-strong);border-bottom:1px dashed var(--border-strong);
+  }
+  .pl-corridor::before{
+    content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.022) 18px 36px);
+  }
+  .pl-corridor em{
+    font-style:normal;position:relative;display:flex;align-items:center;gap:8px;
+  }
+  .pl-room{
+    position:absolute;display:flex;flex-direction:column;gap:2px;overflow:hidden;
+    padding:8px 10px;border:1px solid var(--border-strong);border-radius:var(--radius-sm);
+    background:var(--bg2);color:var(--fg);cursor:pointer;
+    transition:border-color .16s ease,background .16s ease,box-shadow .16s ease;
+  }
+  .pl-room:hover{border-color:var(--accent-light)}
+  .pl-room.cur{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent),var(--shadow-md)}
+  .pl-room.warn{background:var(--warning-soft);border-color:rgba(251,191,36,.40)}
+  .pl-room.cur.warn{border-color:var(--accent)}
+  .pl-room.danger{background:var(--danger-soft);border-color:rgba(248,113,113,.44)}
+  .pl-room.cur.danger{border-color:var(--accent)}
+  .pl-room.ghost{
+    background:repeating-linear-gradient(45deg,var(--bg-soft) 0 7px,var(--bg2) 7px 14px);
+    border-style:dashed;border-color:var(--border);cursor:default;
+    align-items:center;justify-content:center;gap:3px;text-align:center;
+  }
+  .pl-room .pl-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .pl-room .pl-dot{width:6px;height:6px;border-radius:50%;background:var(--success);flex:none}
+  .pl-room.warn .pl-dot{background:var(--warning)}
+  .pl-room.danger .pl-dot{background:var(--danger);animation:bsDotPulse 1.9s ease-out infinite}
+  .pl-room .pl-name{
+    font-size:12px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .pl-room .pl-badge{
+    margin-left:auto;flex:none;font-size:9.5px;font-weight:700;line-height:1.5;
+    color:var(--warning);background:var(--warning-soft);
+    border:1px solid rgba(251,191,36,.34);border-radius:20px;padding:0 6px;
+  }
+  .pl-room.danger .pl-badge{
+    color:var(--danger);background:var(--danger-soft);border-color:rgba(248,113,113,.34);
+  }
+  .pl-room .pl-temp{
+    font-size:26px;font-weight:800;line-height:1.1;letter-spacing:-1px;
+    font-variant-numeric:tabular-nums;
+  }
+  .pl-room .pl-temp small{font-size:10px;font-weight:600;color:var(--fg-light);margin-left:2px;letter-spacing:0}
+  .pl-room .pl-temp.warn{color:var(--warning)}
+  .pl-room .pl-temp.danger{color:var(--danger)}
+  .pl-room .pl-sub{
+    display:flex;gap:9px;font-size:10px;color:var(--fg-dim);
+    font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;
+  }
+  .pl-room .pl-sub b{color:var(--fg-light);font-weight:600}
+  .pl-room .pl-sub .warn{color:var(--warning)}
+  .pl-room .pl-sub .danger{color:var(--danger)}
+  .pl-room .pl-spark{margin-top:4px;flex:1;min-height:18px;opacity:.92}
+  .pl-room .pl-spark svg{width:100%;height:100%;display:block}
+  .pl-room.ghost .pl-name{font-size:11.5px;color:var(--fg-light)}
+  .pl-room.ghost .pl-note{font-size:9.5px;color:var(--muted);letter-spacing:.4px}
+  .bs-mpanel{
+    display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;box-shadow:var(--shadow-xs);
+  }
+  .mp-cap{
+    display:flex;align-items:center;gap:7px;font-size:10px;font-weight:700;
+    letter-spacing:.8px;text-transform:uppercase;color:var(--fg-light);
+  }
+  .mp-cap::before{content:'';width:3px;height:11px;border-radius:2px;background:var(--accent);flex:none}
+  .mp-title{font-size:19px;font-weight:800;letter-spacing:-.4px;color:var(--fg)}
+  .mp-desc{
+    font-size:11.5px;line-height:1.65;color:var(--fg-dim);
+    display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .mp-big{display:flex;gap:8px}
+  .mp-big div{
+    flex:1;min-width:0;background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:var(--radius-sm);padding:7px 10px;
+  }
+  .mp-big .lbl{font-size:10px;color:var(--fg-light)}
+  .mp-big .num{
+    font-size:21px;font-weight:800;letter-spacing:-.8px;color:var(--fg);
+    font-variant-numeric:tabular-nums;
+  }
+  .mp-big .num small{font-size:10px;font-weight:600;color:var(--fg-light);letter-spacing:0}
+  .mp-rows{display:flex;flex-direction:column;gap:5px}
+  .mp-rows .mp-r{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    font-size:11px;color:var(--fg-dim);background:var(--bg-soft);
+    border:1px solid var(--border);border-radius:var(--radius-xs);padding:5px 9px;
+  }
+  .mp-rows .mp-r b{font-size:12.5px;font-weight:700;color:var(--fg);font-variant-numeric:tabular-nums}
+  .mp-rows .mp-r b.warn{color:var(--warning)}
+  .mp-rows .mp-r b.danger{color:var(--danger)}
+  .mp-chart{
+    flex:1;min-height:0;padding:6px;
+    background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius-sm);
+  }
+  .mp-chart svg{width:100%;height:100%;display:block}
+  .mp-note{
+    flex:none;font-size:10.5px;line-height:1.6;color:var(--fg-light);
+    border-top:1px solid var(--border);padding-top:8px;
+  }
+  .mp-note b{color:var(--accent-light);font-weight:600}
+
+  /* ---- 排行對比視圖 ---- */
+  .bs-rank{display:none;min-height:0;grid-column:1 / -1}
+  html.demo-mode.big-on.bs-rank-on .bs-rooms,
+  html.demo-mode.big-on.bs-rank-on .bs-panel{display:none}
+  html.demo-mode.big-on.bs-rank-on .bs-main{grid-template-columns:minmax(0,1fr)}
+  html.demo-mode.big-on.bs-rank-on .bs-rank{
+    display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;min-height:0;
+  }
+  .bs-rk{
+    display:flex;flex-direction:column;min-height:0;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:14px 16px;box-shadow:var(--shadow-xs);
+  }
+  .rk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 12px}
+  .rk-tabs .rk-tab{
+    background:var(--bg-soft);border:1px solid var(--border);color:var(--fg-dim);
+    border-radius:var(--radius-xs);padding:5px 2px;font-size:10.5px;font-weight:600;
+    font-family:inherit;cursor:pointer;white-space:nowrap;transition:var(--transition);
+  }
+  .rk-tabs .rk-tab:hover{color:var(--accent);border-color:var(--accent-light)}
+  .rk-tabs .rk-tab.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rk-list{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;justify-content:space-evenly}
+  .rk-row{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;align-items:center;gap:10px}
+  .rk-row .rk-n{
+    font-size:12.5px;font-weight:700;color:var(--fg);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;
+  }
+  .rk-row .rk-n em{
+    font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;
+    color:var(--fg-light);margin-right:6px;
+  }
+  .rk-row.cur .rk-n{color:var(--accent)}
+  .rk-row .rk-b{
+    height:12px;background:var(--bg-soft);border:1px solid var(--border-light);
+    border-radius:99px;overflow:hidden;
+  }
+  .rk-row .rk-f{
+    display:block;height:100%;border-radius:99px;background:var(--accent);
+    transition:width .45s cubic-bezier(.4,0,.2,1);
+  }
+  .rk-row .rk-f.warn{background:var(--warning)}
+  .rk-row .rk-f.danger{background:var(--danger)}
+  .rk-row .rk-v{
+    font-size:13px;font-weight:800;text-align:right;color:var(--fg);
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .rk-row .rk-v small{font-size:10px;font-weight:600;color:var(--fg-light);margin-left:3px}
+  .rk-row .rk-v.warn{color:var(--warning)}
+  .rk-row .rk-v.danger{color:var(--danger)}
+  .bs-rside{display:grid;grid-template-rows:minmax(0,1.4fr) minmax(0,1fr);gap:14px;min-height:0}
+  .bs-rcard{
+    display:flex;flex-direction:column;min-height:0;overflow:hidden;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:13px 15px;box-shadow:var(--shadow-xs);
+  }
+  .bs-rcard.tr,.bs-rcard.hot{min-height:0}
+  .rc-leg{display:flex;gap:14px;font-size:10px;color:var(--fg-light);margin:2px 0 7px}
+  .rc-leg span{display:flex;align-items:center;gap:5px}
+  .rc-leg i{width:10px;height:2px;border-radius:2px;display:block}
+  .rc-chart{
+    flex:1;min-height:74px;padding:6px;
+    background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius-sm);
+  }
+  .rc-chart svg{width:100%;height:100%;display:block}
+  .rc-rows{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;justify-content:center}
+  .rc-row{
+    display:grid;grid-template-columns:16px minmax(0,1.05fr) minmax(0,1fr) 46px;
+    align-items:center;gap:8px;font-size:11.5px;color:var(--fg-dim);
+    padding:3px 4px;border-radius:var(--radius-xs);cursor:pointer;
+  }
+  .rc-row:hover{background:var(--bg-soft)}
+  .rc-row.cur .rcn{color:var(--accent)}
+  .rc-row.zero{opacity:.45}
+  .rc-row.zero .rcv{color:var(--fg-light);font-weight:600}
+  .rc-row .rci{
+    font-family:var(--mono);font-size:10px;font-weight:700;color:var(--fg-light);text-align:center;
+  }
+  .rc-row .rcn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+  .rc-row .rcbar{display:block;height:7px;background:var(--bg-soft);border-radius:99px;overflow:hidden}
+  .rc-row .rcbar i{display:block;height:100%;border-radius:99px;background:var(--danger);min-width:2px}
+  .rc-row .rcv{
+    font-size:11px;font-weight:700;color:var(--fg);text-align:right;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .rc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;flex:none}
+  .rc-stat{
+    background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:var(--radius-sm);padding:5px 8px 6px;
+  }
+  .rc-stat .l{font-size:9.5px;color:var(--fg-light);white-space:nowrap}
+  .rc-stat .v{
+    font-size:15px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums;
+  }
+  .rc-empty{font-size:11px;color:var(--fg-light);text-align:center;padding:10px 0}
 
   @media(max-width:1200px){
     .bs-main{grid-template-columns:minmax(0,1fr) 300px}
@@ -561,6 +833,7 @@
     .bs-dtable table{font-size:14px}
     .bs-dtable th{font-size:10.5px;padding:9px 7px}
     .bs-dtable td{padding:8px 7px}
+    .bs-dtable .dt-sum{grid-template-rows:repeat(2,minmax(54px,80px))}
     .bs-dtable .dt-sum .s-h{font-size:11px}
     .bs-dtable .dt-sum .s-v{font-size:19px}
     .bs-dtable .dt-sum .s-d{font-size:10.5px}
@@ -569,6 +842,21 @@
     .bs-trend .t-stats .t-stat .l{font-size:10px}
     .bs-trend .t-stat .v{font-size:16px}
     .bs-trend .t-rank{font-size:11.5px}
+    /* v2.8 新視圖在展台尺寸同樣放大一檔 */
+    .pl-room .pl-name{font-size:14px}
+    .pl-room .pl-temp{font-size:32px}
+    .pl-room .pl-temp small{font-size:12px}
+    .pl-room .pl-sub{font-size:12px}
+    .pl-room .pl-spark{height:30px}
+    .mp-title{font-size:22px}
+    .mp-desc{font-size:13px}
+    .mp-big .num{font-size:26px}
+    .rk-tabs .rk-tab{font-size:12px;padding:6px 2px}
+    .rk-row{grid-template-columns:140px minmax(0,1fr) 100px}
+    .rk-row .rk-n{font-size:14px}
+    .rk-row .rk-v{font-size:15px}
+    .rc-row{font-size:13px}
+    .rc-row .rcv{font-size:13px}
   }
 
   @media(max-width:768px){
@@ -602,9 +890,27 @@
     html.demo-mode.big-on.bs-detail-on .bs-detail{display:flex;flex-direction:column;gap:12px;flex:none;min-height:auto}
     .bs-dtable{min-height:330px;flex:none}
     .bs-dtable table{font-size:11.5px}
-    .bs-dtable .dt-sum{grid-template-columns:repeat(2,1fr);gap:6px;padding:8px;align-content:start}
+    .bs-dtable .dt-sum{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:minmax(44px,auto);gap:6px;padding:8px;align-content:start}
     .bs-dtable .dt-sum .s-d{font-size:9px}
     .bs-trend{min-height:300px;flex:none}
+    html.demo-mode.big-on.bs-map-on .bs-map,
+    html.demo-mode.big-on.bs-rank-on .bs-rank{
+      display:flex;flex-direction:column;gap:12px;flex:none;min-height:auto;
+    }
+    .bs-plan{min-height:430px;flex:none;padding:11px}
+    .pl-canvas{overflow-x:auto;overflow-y:hidden}
+    .pl-floor{width:660px}
+    .pl-room{padding:6px 8px}
+    .pl-room .pl-temp{font-size:21px}
+    .pl-room .pl-sub{font-size:9px;gap:6px}
+    .bs-mpanel{flex:none}
+    .bs-rk{min-height:420px;flex:none;padding:11px}
+    .rk-tabs{grid-template-columns:repeat(3,1fr)}
+    .rk-row{grid-template-columns:96px minmax(0,1fr) 74px}
+    .bs-rside{flex:none}
+    .bs-rcard{min-height:190px;flex:none}
+    .bs-views{flex-wrap:wrap;gap:2px}
+    .bs-views .bs-btn{padding:4px 7px;font-size:10px}
     .bs-foot{padding:9px 12px;gap:10px;flex-wrap:wrap;font-size:10.5px}
   }
 </style></style>
@@ -1184,21 +1490,40 @@
      自包含的模擬讀數（不連正式後端、不依賴主應用 DOM），每 2.5 秒波動、
      每 6 秒自動輪播聚焦房間，適合展台無人時投放。
      ------------------------------------------------------------------ */
+  /* plan:[x,y,w,h] 為樓層平面圖上的百分比座標，與 BS_DEFS 一一對應 */
   var BS_DEFS = [
-    { id:'chuangzao', name:'創造課室', chip:'ESP32C3', desc:'創客課程的主要教室，配置 1 組照明與溫濕度感測器，負責監控學生實作區的環境。' },
-    { id:'chuangxin', name:'創新課室', chip:'ESP32C3', desc:'專題討論與原型驗證區，2 組照明可依使用情況調整，並持續記錄空氣品質。' },
-    { id:'chuangzhi', name:'創智課室', chip:'ESP32C3', desc:'物聯網與程式設計教室，感測器資料直接匯入儀表盤，作為課程分析的真實素材。' },
-    { id:'chuangyi', name:'創意課室', chip:'ESP32C3', desc:'設計與手作空間，光照度較高，系統會依自然光變化自動判斷是否開燈。' },
-    { id:'xiuxi', name:'休息區', chip:'ESP32C3', desc:'師生休息與交流區，4 組照明；目前 TVOC 讀數偏高，已列為待處理告警。' },
-    { id:'bangong', name:'辦公區', chip:'ESP32C3', desc:'教師備課與行政區，環境最穩定，常用來當作感測器校正的基準點。' },
-    { id:'3d', name:'3D 列印區', chip:'ESP32', desc:'3D 列印、操作與倉庫共用空間，列印時懸浮微粒與 eCO₂ 會上升，需要特別留意通風。' }
+    { id:'chuangzao', name:'創造課室', chip:'ESP32C3', short:'創造', plan:[0,0,25,36],
+      desc:'創客課程的主要教室，配置 1 組照明與溫濕度感測器，負責監控學生實作區的環境。' },
+    { id:'chuangxin', name:'創新課室', chip:'ESP32C3', short:'創新', plan:[25,0,25,36],
+      desc:'專題討論與原型驗證區，2 組照明可依使用情況調整，並持續記錄空氣品質。' },
+    { id:'chuangzhi', name:'創智課室', chip:'ESP32C3', short:'創智', plan:[50,0,25,36],
+      desc:'物聯網與程式設計教室，感測器資料直接匯入儀表盤，作為課程分析的真實素材。' },
+    { id:'3d', name:'3D 列印區', chip:'ESP32', short:'3D 列印', plan:[75,0,25,36],
+      desc:'3D 列印、操作與倉庫共用空間，列印時懸浮微粒與 eCO₂ 會上升，需要特別留意通風。' },
+    { id:'chuangyi', name:'創意課室', chip:'ESP32C3', short:'創意', plan:[0,46,22,54],
+      desc:'設計與手作空間，光照度較高，系統會依自然光變化自動判斷是否開燈。' },
+    { id:'xiuxi', name:'休息區', chip:'ESP32C3', short:'休息', plan:[22,46,26,54],
+      desc:'師生休息與交流區，4 組照明；目前 TVOC 讀數偏高，已列為待處理告警。' },
+    { id:'bangong', name:'辦公區', chip:'ESP32C3', short:'辦公', plan:[48,46,27,54],
+      desc:'教師備課與行政區，環境最穩定，常用來當作感測器校正的基準點。' }
   ];
-  /* v2.6.10 每房 10 項指標：temp,humi,light,aqi,tvoc,eco2,noise,pm25,pressure,power */
+  /* 樓層平面上的非監控區塊：照實畫出來，但不假造讀數 */
+  var BS_PLAN_EXTRA = [
+    { name:'元器件倉庫', note:'未部署感測器', plan:[75,46,25,54] }
+  ];
+  /* v2.8 每房 14 項指標：
+     temp,humi,light,aqi,tvoc,eco2,noise,pm25,hcho,pm10,pressure,flow,power,people
+     新增甲醛 / PM10 / 風速 / 在場人數 —— 讓「通風不足導致微粒累積」這條
+     因果鏈在資料上真的看得出來（3D 列印區：風速 0.14、PM10 88、甲醛 220）。 */
+  /* 順序必須與 BS_DEFS 完全一致（創造 / 創新 / 創智 / 3D / 創意 / 休息 / 辦公） */
   var BS_BASE = [
-    [24.6,58,78,1,210,520,42,12,1013,180], [25.2,55,82,1,180,480,45,10,1012,210],
-    [23.9,61,74,2,260,610,48,15,1014,260], [24.1,57,88,1,190,500,41,9,1013,230],
-    [26.3,63,65,2,1650,880,52,28,1011,150], [24.8,54,91,1,230,540,38,8,1015,190],
-    [27.4,60,70,4,720,1450,72,58,1010,520]
+    [24.6,58,78,1,210,520,42,12,32,18,1013,0.42,180,18],
+    [25.2,55,82,1,180,480,45,10,28,15,1012,0.46,210,12],
+    [23.9,61,74,2,260,610,48,15,45,24,1014,0.39,260,22],
+    [27.4,60,70,4,720,1450,72,58,220,88,1010,0.14,520,3],
+    [24.1,57,88,1,190,500,41,9,35,20,1013,0.44,230,16],
+    [26.3,63,65,2,1650,880,52,28,130,46,1011,0.24,150,9],
+    [24.8,54,91,1,230,540,38,8,26,14,1015,0.52,190,6]
   ];
   var BS_METRICS = [
     { key:'temp', label:'溫度', unit:'°C', icon:'🌡', warn:35, danger:40, dec:1 },
@@ -1209,40 +1534,61 @@
     { key:'eco2', label:'eCO₂', unit:'ppm', icon:'🏭', warn:1000, danger:2000, dec:0 },
     { key:'noise', label:'噪音', unit:'dB', icon:'🔊', warn:65, danger:80, dec:0 },
     { key:'pm25', label:'PM2.5', unit:'µg', icon:'🌫', warn:35, danger:75, dec:0 },
+    { key:'hcho', label:'甲醛', unit:'µg', icon:'🧪', warn:100, danger:200, dec:0 },
+    { key:'pm10', label:'PM10', unit:'µg', icon:'🌪', warn:100, danger:150, dec:0 },
     { key:'pressure', label:'氣壓', unit:'hPa', icon:'🧭', warn:1025, danger:1035, dec:0 },
-    { key:'power', label:'功率', unit:'W', icon:'⚡', warn:500, danger:800, dec:0 }
+    /* 風速是「越低越差」，用 low 門檻，不套用一般上限規則 */
+    { key:'flow', label:'風速', unit:'m/s', icon:'🌀', low:0.20, dec:2 },
+    { key:'power', label:'功率', unit:'W', icon:'⚡', warn:500, danger:800, dec:0 },
+    { key:'people', label:'人數', unit:'人', icon:'👥', warn:null, danger:null, dec:0 }
   ];
   var BS_TREND = ['temp','humi','tvoc','eco2','noise','pm25'];
+  /* v2.8 排行視圖可切換的 8 項（含新增的甲醛 / PM10 / 風速） */
+  var BS_RANK_METRICS = ['temp','humi','tvoc','eco2','pm25','hcho','pm10','flow'];
   var BS_AQI = ['優','良','一般','差','很差','嚴重污染'];
   var bsState = { rooms:[], focus:0, rotate:true, timer:null, tick:null, clock:null, touchAt:0,
-                  view:'overview', metric:'temp', updates:0 };
+                  view:'overview', metric:'temp', rankMetric:'temp', updates:0, prev:{} };
 
   function bsInitRooms(){
     bsState.updates = 0;
     bsState.rooms = BS_DEFS.map(function(d,i){
       var b = BS_BASE[i];
       var base = { temp:b[0],humi:b[1],light:b[2],aqi:b[3],tvoc:b[4],eco2:b[5],
-                   noise:b[6],pm25:b[7],pressure:b[8],power:b[9] };
-      var r = { id:d.id, name:d.name, chip:d.chip, desc:d.desc, base:base, hist:[], h:{} };
+                   noise:b[6],pm25:b[7],hcho:b[8],pm10:b[9],pressure:b[10],
+                   flow:b[11],power:b[12],people:b[13] };
+      var r = { id:d.id, name:d.name, chip:d.chip, desc:d.desc, short:d.short, plan:d.plan,
+                base:base, hist:[], h:{} };
       BS_METRICS.forEach(function(m){ r[m.key] = base[m.key]; });
-      for(var k=0;k<24;k++) r.hist.push(base.temp + Math.sin(k*0.42+i)*0.6 + (Math.random()-.5)*0.3);
-      var amp = [0.7,2.2,55,90,3,4];
-      BS_TREND.forEach(function(key,ki){
-        r.h[key] = [];
-        for(var j=0;j<24;j++) r.h[key].push(base[key] + Math.sin(j*0.42+i+ki*0.7)*amp[ki]*0.6 + (Math.random()-.5)*amp[ki]*0.35);
+      /* v2.8 每項指標都留 24 筆歷史，排行視圖才能畫「平均 / 最高 / 最低」三線 */
+      var amp = { temp:0.7,humi:2.2,light:4,aqi:0.3,tvoc:55,eco2:90,noise:3,pm25:4,
+                  hcho:6,pm10:4,pressure:0.8,flow:0.03,power:20,people:1.6 };
+      BS_METRICS.forEach(function(m,mi){
+        var A=amp[m.key]||1, a=[];
+        for(var k=0;k<24;k++){
+          a.push(base[m.key] + Math.sin(k*0.42+i+mi*0.7)*A*0.6 + (Math.random()-.5)*A*0.35);
+        }
+        r.h[m.key]=a;
       });
-      r.h.temp = r.hist;
+      r.hist = r.h.temp;   /* 房間卡與聚焦面板沿用溫度序列 */
       return r;
     });
   }
   function bsLevel(r){
     if(r.temp>=40||r.humi>=90||r.humi<=10||r.tvoc>=1500||r.eco2>=2000||r.aqi>=5||
-       r.noise>=80||r.pm25>=75||r.power>=800||r.pressure>=1035) return 2;
+       r.noise>=80||r.pm25>=75||r.power>=800||r.pressure>=1035||
+       r.hcho>=200||r.pm10>=150||r.flow<=0.17) return 2;
     if(r.temp>=35||r.humi>=80||r.humi<=20||r.tvoc>=500||r.eco2>=1000||r.aqi>=3||
-       r.noise>=65||r.pm25>=35||r.power>=500) return 1;
+       r.noise>=65||r.pm25>=35||r.power>=500||r.hcho>=100||r.pm10>=100||r.flow<=0.20) return 1;
     return 0;
   }
   function bsMetricCls(v,warn,danger){ return v>=danger?'danger':(v>=warn?'warn':''); }
+  /* v2.8 數值變化標記：只在讀數真的改變時讓它淡入一次，避免整屏一起閃 */
+  function bsMark(key,v){
+    var p=bsState.prev[key];
+    bsState.prev[key]=v;
+    if(p==null) return '';
+    return Math.abs(v-p)<0.0001?'':' tick';
+  }
   function bsMetric(key){
     var out=null; BS_METRICS.forEach(function(m){ if(m.key===key) out=m; }); return out;
   }
@@ -1252,7 +1598,10 @@
     return v.toFixed(m.dec||0);
   }
   function bsCls(key,v){
-    var m=bsMetric(key); if(!m||m.warn==null) return '';
+    var m=bsMetric(key); if(!m) return '';
+    /* 風速這類「越低越差」的指標走 low 門檻 */
+    if(m.low!=null) return v<=m.low*0.85?'danger':(v<=m.low?'warn':'');
+    if(m.warn==null) return '';
     return v>=m.danger?'danger':(v>=m.warn?'warn':'');
   }
   function bsSpark(arr,color,h,lo,hi){
@@ -1298,6 +1647,15 @@
       if(r.pm25>=75) out.push(r.name+' PM2.5 '+Math.round(r.pm25)+' µg/m³ 超標');
       else if(r.pm25>=35) out.push(r.name+' PM2.5 偏高');
       if(r.power>=800) out.push(r.name+' 用電功率異常');
+      if(r.hcho>=200) out.push(r.name+' 甲醛 '+Math.round(r.hcho)+' µg/m³ 超標');
+      else if(r.hcho>=100) out.push(r.name+' 甲醛偏高');
+      if(r.pm10>=150) out.push(r.name+' PM10 '+Math.round(r.pm10)+' µg/m³ 超標');
+      else if(r.pm10>=100) out.push(r.name+' PM10 偏高');
+      if(r.flow<=0.17) out.push(r.name+' 風速 '+r.flow.toFixed(2)+' m/s 通風嚴重不足');
+      else if(r.flow<=0.20) out.push(r.name+' 通風不足');
+      /* v2.8 跨指標關聯：微粒高 + 風速低 → 指出可能成因，而不是只報單點超標 */
+      if(r.pm25>=35 && r.flow<=0.25 && r.hcho>=100)
+        out.push('關聯分析：'+r.name+' 微粒與甲醛同時偏高、風速僅 '+r.flow.toFixed(2)+' m/s，疑為通風不足');
     });
     return out;
   }
@@ -1327,15 +1685,21 @@
     var totalPower=Math.round(rooms.reduce(function(a,r){return a+r.power;},0));
     var avgAqi=(rooms.reduce(function(a,r){return a+r.aqi;},0)/rooms.length).toFixed(1);
     var points=bsState.updates*rooms.length*BS_METRICS.length;
+    var hchoMax=Math.max.apply(null,rooms.map(function(r){return r.hcho;}));
+    var flowAvg=rooms.reduce(function(a,r){return a+r.flow;},0)/rooms.length;
+    var peopleSum=rooms.reduce(function(a,r){return a+r.people;},0);
+    /* v2.8 數據帶擴到 10 項：把新增的甲醛 / 風速 / 在場人數也擺到第一屏 */
     var bar=[
       ['📡 感測器', rooms.length*BS_METRICS.length+' 項', ''],
       ['🔄 更新', bsState.updates+' 次', ''],
-      ['📈 資料點', points+' 點', ''],
       ['✅ 正常率', rate+'%', rate>=80?'good':'hot'],
       ['🌡 最高溫', byT[0].temp.toFixed(1)+'°', 'hot'],
       ['❄ 最低溫', byT[byT.length-1].temp.toFixed(1)+'°', ''],
       ['🍃 平均 AQI', avgAqi, ''],
-      ['⚡ 總功率', totalPower+' W', '']
+      ['⚡ 總功率', totalPower+' W', ''],
+      ['👥 在場', peopleSum+' 人', ''],
+      ['🧪 甲醛峰值', Math.round(hchoMax)+' µg', hchoMax>=200?'hot':''],
+      ['🌀 平均風速', flowAvg.toFixed(2)+' m/s', flowAvg<=0.25?'hot':'']
     ];
     var bh='';
     bar.forEach(function(b){
@@ -1353,15 +1717,15 @@
       rh+='<div class="bs-room'+(i===bsState.focus?' bs-focus':'')+
           (lv===2?' has-danger':(lv===1?' has-warn':''))+'" data-bs-room="'+i+'">'+
         '<div class="r-top"><span class="r-dot"></span><span class="r-name">'+r.name+'</span><span class="r-chip">'+r.chip+'</span></div>'+
-        '<div class="r-primary"><div class="r-temp '+bsMetricCls(r.temp,35,40)+'">'+r.temp.toFixed(1)+'<small>°C</small></div>'+
+        '<div class="r-primary"><div class="r-temp '+bsMetricCls(r.temp,35,40)+bsMark(i+':temp',r.temp)+'">'+r.temp.toFixed(1)+'<small>°C</small></div>'+
           '<div class="r-humi">'+Math.round(r.humi)+'<small>% 濕度</small></div></div>'+
         '<div class="r-metrics">'+
-          '<div class="r-metric"><span>💡 光照</span><b>'+Math.round(r.light)+' %</b></div>'+
           '<div class="r-metric"><span>🍃 空氣</span><b class="'+(r.aqi>=4?'danger':(r.aqi>=3?'warn':''))+'">'+BS_AQI[r.aqi]+'</b></div>'+
-          '<div class="r-metric"><span>☁️ TVOC</span><b class="'+bsMetricCls(r.tvoc,500,1500)+'">'+Math.round(r.tvoc)+'</b></div>'+
-          '<div class="r-metric"><span>🏭 eCO₂</span><b class="'+bsMetricCls(r.eco2,1000,2000)+'">'+Math.round(r.eco2)+'</b></div>'+
-          '<div class="r-metric"><span>🔊 噪音</span><b class="'+bsMetricCls(r.noise,65,80)+'">'+Math.round(r.noise)+' dB</b></div>'+
-          '<div class="r-metric"><span>🌫 PM2.5</span><b class="'+bsMetricCls(r.pm25,35,75)+'">'+Math.round(r.pm25)+'</b></div>'+
+          '<div class="r-metric"><span>☁️ TVOC</span><b class="'+bsMetricCls(r.tvoc,500,1500)+bsMark(i+':tvoc',r.tvoc)+'">'+Math.round(r.tvoc)+'</b></div>'+
+          '<div class="r-metric"><span>🌫 PM2.5</span><b class="'+bsMetricCls(r.pm25,35,75)+bsMark(i+':pm25',r.pm25)+'">'+Math.round(r.pm25)+'</b></div>'+
+          '<div class="r-metric"><span>🧪 甲醛</span><b class="'+bsCls('hcho',r.hcho)+bsMark(i+':hcho',r.hcho)+'">'+Math.round(r.hcho)+'</b></div>'+
+          '<div class="r-metric"><span>🌀 風速</span><b class="'+bsCls('flow',r.flow)+bsMark(i+':flow',r.flow)+'">'+r.flow.toFixed(2)+'</b></div>'+
+          '<div class="r-metric"><span>👥 人數</span><b class="'+bsMark(i+':people',r.people)+'">'+Math.round(r.people)+'</b></div>'+
         '</div>'+
         '<div class="r-spark">'+bsSpark(r.hist, lv===2?'#f87171':(lv===1?'#fbbf24':'#818cf8'),60, r.base.temp-1.2, r.base.temp+1.2)+'</div>'+
         '<span class="r-status">'+(lv===2?'⚠ 告警':(lv===1?'● 注意':'✓ 正常'))+'</span>'+
@@ -1391,6 +1755,8 @@
         '<button class="bs-btn" data-bs-act="next">下一間 ›</button></div>';
     var pc=document.getElementById('bsPanel'); if(pc) pc.innerHTML=ph;
     bsRenderDetail();
+    bsRenderMap();
+    bsRenderRank();
     setText('bsDataPoints','累計 '+points+' 個資料點 · 每房 '+BS_METRICS.length+' 項指標');
     setText('bsFootRight','SparkMinds Lab '+(String(document.title).match(/v\d+(?:\.\d+)*/)||[''])[0]+' · 香港比賽展示');
   }
@@ -1440,7 +1806,7 @@
     var dec=(m&&m.dec)||0;
     box.innerHTML=
       '<div class="bs-dtable"><div class="dt-cap">📊 全量即時資料表 · '+rooms.length+' 間 × '+BS_METRICS.length+' 項指標 · 點任一列切換聚焦 · 左右滑動看全部欄位</div>'+
-      '<table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table>'+
+      '<div class="dt-tablewrap"><table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div>'+
       '<div class="dt-sum">'+bsSummaryHtml()+'</div></div>'+
       '<div class="bs-trend"><div class="tr-cap">📈 指標趨勢分析 · 近 24 次採樣</div>'+
       '<div class="tr-title">🏠 '+f.name+'</div>'+
@@ -1453,6 +1819,177 @@
         '<div class="t-stat"><div class="l">平均</div><div class="v">'+avg.toFixed(dec)+'</div></div>'+
       '</div>'+
       '<div class="t-rank"><b>同項目前三名</b><br>'+rank+'</div></div>';
+  }
+  /* v2.8 多序列折線（排行視圖的「最高 / 平均 / 最低」三線），共用同一 y 軸 */
+  function bsSparkMulti(lines,h,lo,hi){
+    var span=(hi-lo)||1, grid='';
+    for(var g=1;g<=3;g++){
+      var gy=(h*g/4).toFixed(1);
+      grid+='<line x1="0" y1="'+gy+'" x2="100" y2="'+gy+'" stroke="#fff" stroke-opacity=".06" '+
+        'stroke-width="1" vector-effect="non-scaling-stroke"/>';
+    }
+    var body=lines.map(function(l){
+      var pts=l.arr.map(function(v,i){
+        return (i/(l.arr.length-1)*100).toFixed(1)+','+(h-2-((v-lo)/span)*(h-6)).toFixed(1);
+      }).join(' ');
+      return '<polyline points="'+pts+'" fill="none" stroke="'+l.color+'" stroke-width="2" '+
+        (l.dash?'stroke-dasharray="4 4" ':'')+
+        'vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/>';
+    }).join('');
+    return '<svg viewBox="0 0 100 '+h+'" preserveAspectRatio="none">'+grid+body+'</svg>';
+  }
+  /* 單一房間待留意的指標項數：排行視圖用它排出「最需要處理的房間」 */
+  function bsAlertCount(r){
+    var n=0;
+    if(r.temp>=35) n++; if(r.humi>=80||r.humi<=20) n++; if(r.tvoc>=500) n++;
+    if(r.eco2>=1000) n++; if(r.aqi>=3) n++; if(r.noise>=65) n++;
+    if(r.pm25>=35) n++; if(r.power>=500) n++; if(r.hcho>=100) n++;
+    if(r.pm10>=100) n++; if(r.flow<=0.20) n++;
+    return n;
+  }
+  /* v2.8 樓層平面視圖：按實際位置排布，色塊即狀態，點擊切換聚焦 */
+  function bsRenderMap(){
+    var box=document.getElementById('bsMap'); if(!box) return;
+    var rooms=bsState.rooms; if(!rooms.length) return;
+    var blocks='';
+    rooms.forEach(function(r,i){
+      var lv=bsLevel(r), n=bsAlertCount(r);
+      blocks+='<div class="pl-room'+(i===bsState.focus?' cur':'')+
+        (lv===2?' danger':(lv===1?' warn':''))+'" data-bs-room="'+i+'" title="'+r.name+'｜'+r.chip+'" '+
+        'style="left:'+r.plan[0]+'%;top:'+r.plan[1]+'%;width:'+r.plan[2]+'%;height:'+r.plan[3]+'%">'+
+        '<div class="pl-top"><span class="pl-dot"></span><span class="pl-name">'+r.name+'</span>'+
+          (n?'<span class="pl-badge">'+n+'</span>':'')+'</div>'+
+        '<div class="pl-temp '+bsMetricCls(r.temp,35,40)+'">'+r.temp.toFixed(1)+'<small>°C</small></div>'+
+        '<div class="pl-sub">'+
+          '<span><b>濕</b> '+Math.round(r.humi)+'%</span>'+
+          '<span class="'+bsCls('hcho',r.hcho)+'"><b>醛</b> '+Math.round(r.hcho)+'</span>'+
+          '<span class="'+bsCls('flow',r.flow)+'"><b>風</b> '+r.flow.toFixed(2)+'</span>'+
+        '</div>'+
+        '<div class="pl-sub">'+
+          '<span class="'+bsCls('pm25',r.pm25)+'"><b>粒</b> '+Math.round(r.pm25)+'</span>'+
+          '<span><b>人</b> '+Math.round(r.people)+'</span>'+
+          '<span class="'+bsMetricCls(r.power,500,800)+'"><b>電</b> '+Math.round(r.power)+'W</span>'+
+        '</div>'+
+        '<div class="pl-spark">'+bsSpark(r.hist, lv===2?'#f87171':(lv===1?'#fbbf24':'#818cf8'),
+          60, r.base.temp-1.2, r.base.temp+1.2)+'</div>'+
+      '</div>';
+    });
+    BS_PLAN_EXTRA.forEach(function(g){
+      blocks+='<div class="pl-room ghost" style="left:'+g.plan[0]+'%;top:'+g.plan[1]+
+        '%;width:'+g.plan[2]+'%;height:'+g.plan[3]+'%">'+
+        '<div class="pl-name">'+g.name+'</div><div class="pl-note">'+g.note+'</div></div>';
+    });
+    var f=rooms[bsState.focus], flv=bsLevel(f);
+    var note=flv===2?'目前有多項指標超出門檻，平面圖上已標紅並列入告警。':
+             (flv===1?'部分指標接近門檻，建議持續觀察。':'各項指標都在正常範圍。');
+    var rows=[
+      ['🧪 甲醛', Math.round(f.hcho)+' µg/m³', bsCls('hcho',f.hcho)],
+      ['🌪 PM10', Math.round(f.pm10)+' µg/m³', bsCls('pm10',f.pm10)],
+      ['🌀 風速', f.flow.toFixed(2)+' m/s', bsCls('flow',f.flow)],
+      ['👥 在場', Math.round(f.people)+' 人', ''],
+      ['⚡ 功率', Math.round(f.power)+' W', bsMetricCls(f.power,500,800)]
+    ];
+    var rh=rows.map(function(x){
+      return '<div class="mp-r"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';
+    }).join('');
+    box.innerHTML=
+      '<div class="bs-plan"><div class="pl-cap">🗺 樓層平面 · 即時狀態'+
+        '<div class="pl-legend"><span><i class="lg-ok"></i>正常</span>'+
+        '<span><i class="lg-warn"></i>注意</span><span><i class="lg-danger"></i>告警</span>'+
+        '<span><i class="lg-off"></i>未監控</span></div></div>'+
+        '<div class="pl-canvas"><div class="pl-floor"><div class="pl-corridor"><em>中央走廊</em><em>·</em>'+
+        '<em>點任一房間切換聚焦</em></div>'+blocks+'</div></div></div>'+
+      '<div class="bs-mpanel"><div class="mp-cap">所選房間</div>'+
+        '<div class="mp-title">🏠 '+f.name+'</div>'+
+        '<div class="mp-desc">'+f.desc+'<br>'+note+'</div>'+
+        '<div class="mp-big"><div><div class="lbl">🌡 溫度</div>'+
+          '<div class="num">'+f.temp.toFixed(1)+'<small>°C</small></div></div>'+
+          '<div><div class="lbl">💧 濕度</div><div class="num">'+Math.round(f.humi)+
+          '<small>%</small></div></div></div>'+
+        '<div class="mp-rows">'+rh+'</div>'+
+        '<div class="mp-chart">'+bsSpark(f.hist,'#818cf8',60,f.base.temp-1.2,f.base.temp+1.2)+'</div>'+
+        '<div class="mp-note"><b>說明</b>　平面位置依實際布局排布；灰斜紋為未部署感測器的區域，'+
+        '系統不對其做任何估算。</div>'+
+      '</div>';
+  }
+  /* v2.8 排行對比視圖：指標橫向排行 + 全場三線趨勢 + 待留意指標排序 */
+  function bsRenderRank(){
+    var box=document.getElementById('bsRank'); if(!box) return;
+    var rooms=bsState.rooms; if(!rooms.length) return;
+    var key=bsState.rankMetric, m=bsMetric(key)||BS_METRICS[0];
+    var vals=rooms.map(function(r){ return r[key]; });
+    var max=Math.max.apply(null,vals), min=Math.min.apply(null,vals), span=(max-min)||1;
+    var asc=(key==='flow');   /* 風速越低越差，由低排到高 */
+    var sorted=rooms.map(function(r,i){ return { r:r, i:i }; }).sort(function(a,b){
+      return asc ? a.r[key]-b.r[key] : b.r[key]-a.r[key];
+    });
+    var list=sorted.map(function(o,n){
+      var r=o.r, v=r[key], lv=bsCls(key,v)||'';
+      var pct=(10+(v-min)/span*90).toFixed(1);
+      var fmt=m.aqi?BS_AQI[Math.round(v)]:(m.dec===2?v.toFixed(2):Math.round(v));
+      return '<div class="rk-row'+(o.i===bsState.focus?' cur':'')+'" data-bs-room="'+o.i+'">'+
+        '<div class="rk-n"><em>'+pad2(n+1)+'</em>'+r.name+'</div>'+
+        '<div class="rk-b"><i class="rk-f '+lv+'" style="width:'+pct+'%"></i></div>'+
+        '<div class="rk-v '+lv+'">'+fmt+(m.unit?'<small>'+m.unit+'</small>':'')+'</div></div>';
+    }).join('');
+    var tabs=BS_RANK_METRICS.map(function(k){
+      var mm=bsMetric(k);
+      return '<button class="rk-tab'+(k===key?' cur':'')+'" data-bs-act="rankmetric" data-bs-key="'+k+'">'+
+        mm.icon+' '+mm.label+'</button>';
+    }).join('');
+    /* 三線趨勢：每一時刻取各房的最大 / 平均 / 最小值 */
+    var avgA=[], maxA=[], minA=[];
+    for(var k=0;k<24;k++){
+      var col=rooms.map(function(r){ var a=r.h[key]; return a&&a[k]!=null?a[k]:r[key]; });
+      avgA.push(col.reduce(function(a,b){return a+b;},0)/col.length);
+      maxA.push(Math.max.apply(null,col)); minA.push(Math.min.apply(null,col));
+    }
+    var lo=Math.min.apply(null,minA), hi=Math.max.apply(null,maxA), pad=(hi-lo)*0.12||1;
+    var chart=bsSparkMulti([{arr:maxA,color:'#f87171'},{arr:avgA,color:'#818cf8'},
+      {arr:minA,color:'#34d399'}],60, lo-pad, hi+pad);
+    var dec=m.dec||0;
+    var hot=rooms.map(function(r,i){ return { i:i, r:r, n:bsAlertCount(r) }; })
+                 .sort(function(a,b){ return b.n-a.n; });
+    var hmax=(hot[0]&&hot[0].n)||1;
+    var hotHtml=hot.map(function(o,n){
+      return '<div class="rc-row'+(o.i===bsState.focus?' cur':'')+(o.n?'':' zero')+
+        '" data-bs-room="'+o.i+'">'+
+        '<span class="rci">'+pad2(n+1)+'</span>'+
+        '<span class="rcn">'+o.r.name+'</span>'+
+        '<span class="rcbar"><i style="width:'+(o.n/hmax*100).toFixed(0)+'%"></i></span>'+
+        '<span class="rcv">'+o.n+' 項</span></div>';
+    }).join('');
+    var totalAlerts=bsAlerts().length;
+    box.innerHTML=
+      '<div class="bs-rk">'+
+        '<div class="pl-cap">🏆 '+m.icon+' '+m.label+' 排行 · '+
+        (asc?'由低至高（越低越需要處理）':'由高至低')+'</div>'+
+        '<div class="rk-tabs">'+tabs+'</div>'+
+        '<div class="rk-list">'+list+'</div>'+
+      '</div>'+
+      '<div class="bs-rside">'+
+        '<div class="bs-rcard tr">'+
+          '<div class="pl-cap">📈 全場趨勢 · 近 24 次'+(m.unit?'（'+m.unit+'）':'')+'</div>'+
+          '<div class="rc-leg"><span><i style="background:#f87171"></i>最高房間</span>'+
+            '<span><i style="background:#818cf8"></i>全場平均</span>'+
+            '<span><i style="background:#34d399"></i>最低房間</span></div>'+
+          '<div class="rc-chart">'+chart+'</div>'+
+          '<div class="rc-stats">'+
+            '<div class="rc-stat"><div class="l">當前平均</div><div class="v">'+
+              avgA[avgA.length-1].toFixed(dec)+'</div></div>'+
+            '<div class="rc-stat"><div class="l">最高</div><div class="v">'+
+              hi.toFixed(dec)+'</div></div>'+
+            '<div class="rc-stat"><div class="l">最低</div><div class="v">'+
+              lo.toFixed(dec)+'</div></div>'+
+          '</div>'+
+        '</div>'+
+        '<div class="bs-rcard hot">'+
+          '<div class="pl-cap">🔥 待留意指標 · 依項數排序</div>'+
+          '<div class="rc-rows">'+hotHtml+'</div>'+
+          '<div class="mp-note">目前共 '+totalAlerts+' 項告警；'+
+          (hot[0]&&hot[0].n?hot[0].r.name+' 以 '+hot[0].n+' 項居首。':'各房皆在門檻內。')+'</div>'+
+        '</div>'+
+      '</div>';
   }
   function bsFluctuate(){
     bsState.updates++;
@@ -1467,8 +2004,15 @@
       r.pm25=j(r.pm25,r.base.pm25,3.5,2,95);
       r.pressure=j(r.pressure,r.base.pressure,0.8,995,1035);
       r.power=j(r.power,r.base.power,18,60,900);
-      r.hist.push(r.temp); if(r.hist.length>24) r.hist.shift();
-      BS_TREND.forEach(function(k){ if(k==='temp') return; var a=r.h[k]; a.push(r[k]); if(a.length>24) a.shift(); });
+      r.hcho=j(r.hcho,r.base.hcho,6,5,300);
+      r.pm10=j(r.pm10,r.base.pm10,3.5,2,200);
+      r.flow=j(r.flow,r.base.flow,0.03,0.05,0.65);
+      r.people=Math.max(0,Math.round(r.people+(r.base.people-r.people)*0.3+(Math.random()-.5)*2));
+      /* hist 與 h.temp 是同一個陣列，這裡一次把 14 項指標都推進去 */
+      BS_METRICS.forEach(function(m){
+        var a=r.h[m.key]; if(!a) return;
+        a.push(r[m.key]); if(a.length>24) a.shift();
+      });
     });
     bsRender();
   }
@@ -1501,12 +2045,32 @@
       else document.documentElement.requestFullscreen();
     }catch(e){}
   }
-  function bsToggleView(){
-    var on=document.documentElement.classList.toggle('bs-detail-on');
-    bsState.view=on?'detail':'overview';
-    var b=document.getElementById('bsViewBtn');
-    if(b) b.textContent=on?'🗂 返回概覽':'📊 詳細數據';
+  /* v2.8 四種視圖：概覽 / 樓層平面 / 排行對比 / 詳細數據，同時只留一個狀態類 */
+  function bsSetView(v){
+    if(['overview','detail','map','rank'].indexOf(v)<0) return;
+    bsState.view=v;
+    var h=document.documentElement;
+    h.classList.toggle('bs-detail-on', v==='detail');
+    h.classList.toggle('bs-map-on', v==='map');
+    h.classList.toggle('bs-rank-on', v==='rank');
+    var btns=document.querySelectorAll('.bs-views .bs-btn');
+    for(var i=0;i<btns.length;i++){
+      btns[i].classList.toggle('on', btns[i].getAttribute('data-bs-view')===v);
+    }
     bsRender();
+    /* 入場只做淡入，切換後 0.5 秒移除，避免每 2.5 秒重播 */
+    var node=document.querySelector(v==='map'?'#bsMap':(v==='rank'?'#bsRank':'#bsRooms'));
+    if(node){
+      node.classList.remove('bs-enter');
+      void node.offsetWidth;
+      node.classList.add('bs-enter');
+      setTimeout(function(){ node.classList.remove('bs-enter'); }, 520);
+    }
+  }
+  function bsToggleView(){ bsSetView(bsState.view==='overview'?'detail':'overview'); }
+  function bsSetRankMetric(k){
+    if(BS_RANK_METRICS.indexOf(k)<0) return;
+    bsState.rankMetric=k; bsRenderRank();
   }
   function bsSetMetric(k){
     if(BS_TREND.indexOf(k)<0) return;
@@ -1516,9 +2080,12 @@
     if(!document.documentElement.classList.contains('demo-mode')) return;
     if(tourOn) stopTour();
     bsState.focus=0; bsState.rotate=true; bsState.touchAt=0;
-    bsState.view='overview'; bsState.metric='temp';
-    document.documentElement.classList.remove('bs-detail');
-    var vb=document.getElementById('bsViewBtn'); if(vb) vb.textContent='📊 詳細數據';
+    bsState.view='overview'; bsState.metric='temp'; bsState.rankMetric='temp'; bsState.prev={};
+    document.documentElement.classList.remove('bs-detail-on','bs-map-on','bs-rank-on');
+    var vs=document.querySelectorAll('.bs-views .bs-btn');
+    for(var vi=0;vi<vs.length;vi++){
+      vs[vi].classList.toggle('on', vs[vi].getAttribute('data-bs-view')==='overview');
+    }
     bsInitRooms();
     document.documentElement.classList.add('big-on');
     bsRender(); bsClock();
@@ -1531,7 +2098,7 @@
     try{ history.replaceState(null,'','/bigscreen'+location.search); }catch(e){}
   }
   function closeBigScreen(){
-    document.documentElement.classList.remove('big-on','bs-detail-on');
+    document.documentElement.classList.remove('big-on','bs-detail-on','bs-map-on','bs-rank-on');
     [bsState.timer,bsState.tick,bsState.clock].forEach(function(x){ if(x)clearInterval(x); });
     bsState.timer=bsState.tick=bsState.clock=null;
     try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
@@ -1549,13 +2116,16 @@
     },
     bigscreen: {
       open: openBigScreen, close: closeBigScreen, step: bsStep, render: bsRender,
-      view: bsToggleView, metric: bsSetMetric,
+      view: bsToggleView, setView: bsSetView, metric: bsSetMetric, rankMetric: bsSetRankMetric,
       state: function () { return {
         on: document.documentElement.classList.contains('big-on'),
         focus: bsState.focus, rotate: bsState.rotate,
         rooms: bsState.rooms.length, alerts: bsAlerts().length,
-        view: bsState.view, metric: bsState.metric, updates: bsState.updates,
-        metrics: BS_METRICS.length, rows: document.querySelectorAll('#bsDetail tbody tr').length
+        view: bsState.view, metric: bsState.metric, rankMetric: bsState.rankMetric,
+        updates: bsState.updates, metrics: BS_METRICS.length,
+        rows: document.querySelectorAll('#bsDetail tbody tr').length,
+        planRooms: document.querySelectorAll('#bsMap .pl-room[data-bs-room]').length,
+        rankRows: document.querySelectorAll('#bsRank .rk-row').length
       }; }
     },
     reset: function () { location.reload(); },
@@ -1592,8 +2162,9 @@
     var b = e.target && e.target.closest ? e.target.closest('[data-bs-act]') : null;
     if (!b) return;
     var a = b.getAttribute('data-bs-act');
-    if (a === 'view') bsToggleView();
+    if (a === 'view') bsSetView(b.getAttribute('data-bs-view') || 'overview');
     else if (a === 'metric') bsSetMetric(b.getAttribute('data-bs-key'));
+    else if (a === 'rankmetric') bsSetRankMetric(b.getAttribute('data-bs-key'));
     else if (a === 'back') closeBigScreen();
     else if (a === 'exit') exitDemo();
     else if (a === 'full') bsToggleFull();
@@ -1642,7 +2213,8 @@
     else if (k === 'Escape' && tourOn) { stopTour(); }
   });
 
-  /* v2.6.9 大屏鍵盤：← → 切換聚焦房間、空格 暫停輪播、Esc 返回演示 */
+  /* v2.6.9 大屏鍵盤：← → 切換聚焦房間、空格 暫停輪播、Esc 返回概覽/演示
+     v2.8 追加：O 概覽、M 樓層平面、R 排行對比、D 詳細數據；1–8 切換排行指標 */
   document.addEventListener('keydown', function (e) {
     if (!document.documentElement.classList.contains('big-on')) return;
     var tag=(e.target&&e.target.tagName||'').toLowerCase();
@@ -1651,9 +2223,21 @@
     if (k === 'ArrowRight') { e.preventDefault(); bsStep(1); }
     else if (k === 'ArrowLeft') { e.preventDefault(); bsStep(-1); }
     else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); bsToggleRotate(); }
-    else if (k === 'Escape') { if (document.fullscreenElement) return; closeBigScreen(); }
-    else if (k === 'd' || k === 'D') { e.preventDefault(); bsToggleView(); }
-    else if (/^[1-6]$/.test(k)) { e.preventDefault(); bsSetMetric(BS_TREND[parseInt(k,10)-1]); }
+    else if (k === 'Escape') {
+      if (document.fullscreenElement) return;
+      if (bsState.view !== 'overview') { bsSetView('overview'); return; }
+      closeBigScreen();
+    }
+    else if (k === 'o' || k === 'O') { e.preventDefault(); bsSetView('overview'); }
+    else if (k === 'm' || k === 'M') { e.preventDefault(); bsSetView('map'); }
+    else if (k === 'r' || k === 'R') { e.preventDefault(); bsSetView('rank'); }
+    else if (k === 'd' || k === 'D') { e.preventDefault(); bsSetView('detail'); }
+    else if (/^[1-8]$/.test(k)) {
+      e.preventDefault();
+      var n = parseInt(k,10)-1;
+      if (bsState.view === 'rank') { if (BS_RANK_METRICS[n]) bsSetRankMetric(BS_RANK_METRICS[n]); }
+      else if (BS_TREND[n]) bsSetMetric(BS_TREND[n]);
+    }
   });
 
   /* 狀態列即時更新 + 離線圖表保險 + 連線狀態標記 */
@@ -3341,7 +3925,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.7]';
+    document.title = t('app_name') + ' [v2.8]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -3438,7 +4022,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.7<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.8<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -4089,7 +4673,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.7</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.8</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -8215,7 +8799,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.7 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.8 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -9548,7 +10132,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.7 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.8 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -10957,7 +11541,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.7\n' +
+      '\n  🔬 SparkMinds Lab v2.8\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -11018,7 +11602,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.8', 'Smart Guided Tour · Narrated Steps', '11-29', 'spark'],
           ['v2.6.9', 'One-Page Exhibition Big Screen', '11-29', 'design'],
           ['v2.6.10', 'Big Screen: More Data & Detail View', '11-29', 'data'],
-          ['v2.7', 'Demo Mode Rebuilt on the Design System', '12-05', 'design']
+          ['v2.7', 'Demo Mode Rebuilt on the Design System', '12-05', 'design'],
+          ['v2.8', 'Big Screen: Floor Plan · Ranking · 14 Metrics', '12-05', 'data']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -11046,7 +11631,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.8', '智慧導覽 · 逐頁文字解說', '11-29', 'spark'],
           ['v2.6.9', '一頁式展示大屏 · 展台輪播', '11-29', 'design'],
           ['v2.6.10', '大屏數據擴充 · 詳細資料表', '11-29', 'data'],
-          ['v2.7', '演示模式統一設計語言', '12-05', 'design']
+          ['v2.7', '演示模式統一設計語言', '12-05', 'design'],
+          ['v2.8', '大屏四視圖 · 樓層平面 / 排行對比 / 14 項指標', '12-05', 'data']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -11074,7 +11660,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.8', '智能导览 · 逐页文字解说', '11-29', 'spark'],
           ['v2.6.9', '一页式展示大屏 · 展台轮播', '11-29', 'design'],
           ['v2.6.10', '大屏数据扩充 · 详细资料表', '11-29', 'data'],
-          ['v2.7', '演示模式统一设计语言', '12-05', 'design']
+          ['v2.7', '演示模式统一设计语言', '12-05', 'design'],
+          ['v2.8', '大屏四视图 · 楼层平面 / 排行对比 / 14 项指标', '12-05', 'data']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
@@ -11200,12 +11787,17 @@ tr:hover{background:#f5f5ff}
 <!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
 <div id="bigScreen">
   <div class="bs-head">
-    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.7</span></div>
+    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.8</span></div>
     <div class="bs-sub">實驗室即時監控大屏</div>
     <div class="bs-date" id="bsDate"></div>
     <div class="bs-clock" id="bsClock">--:--:--</div>
     <div class="bs-btns">
-      <button class="bs-btn" data-bs-act="view" id="bsViewBtn">📊 詳細數據</button>
+      <div class="bs-views">
+        <button class="bs-btn on" data-bs-act="view" data-bs-view="overview">🗂 概覽</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="map">🗺 樓層平面</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="rank">🏆 排行對比</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="detail" id="bsViewBtn">📊 詳細數據</button>
+      </div>
       <button class="bs-btn" data-bs-act="rotate">⏸ 暫停輪播</button>
       <button class="bs-btn" data-bs-act="full">⛶ 全螢幕</button>
       <button class="bs-btn" data-bs-act="back">↩ 返回演示</button>
@@ -11222,6 +11814,8 @@ tr:hover{background:#f5f5ff}
     <div class="bs-rooms" id="bsRooms"></div>
     <div class="bs-panel" id="bsPanel"></div>
     <div class="bs-detail" id="bsDetail"></div>
+    <div class="bs-map" id="bsMap"></div>
+    <div class="bs-rank" id="bsRank"></div>
   </div>
   <div class="bs-foot">
     <span class="f-live"><i></i> 本機模擬數據 · 每 2.5 秒更新</span>
