@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.8]</title>
+<title>SparkMinds Lab [v2.8.1]</title>
 <style>
   /* ============================================================
      v2.7 互動演示模式 · 視覺層
@@ -204,7 +204,36 @@
     font-family:var(--mono);font-size:19px;font-weight:700;color:var(--fg);
     font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap;
   }
-  .bs-head .bs-btns{display:flex;gap:6px}
+  .bs-head .bs-btns{display:flex;align-items:center;gap:8px}
+  /* v2.8.1 收斂：低頻操作改為圖示 + 折疊選單，頂欄只剩一組視圖分段 */
+  .bs-ibtn{
+    width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+    background:transparent;border:1px solid transparent;border-radius:var(--radius-xs);
+    color:var(--fg-dim);font-family:inherit;font-size:15px;line-height:1;padding:0;
+    cursor:pointer;transition:var(--transition);
+  }
+  .bs-ibtn:hover{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-light)}
+  .bs-ibtn.on,
+  .bs-ibtn[aria-expanded="true"]{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-light)}
+  .bs-ibtn[data-bs-act="full"].on{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .bs-ibtn svg{display:block}
+  .bs-ibtn[data-bs-act="more"]{font-size:16px;letter-spacing:1px;padding-bottom:3px}
+  .bs-more-wrap{position:relative}
+  .bs-more{
+    position:absolute;right:0;top:calc(100% + 8px);z-index:80;
+    min-width:156px;padding:5px;display:none;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);
+    box-shadow:var(--shadow-lg);
+  }
+  .bs-more.open{display:block}
+  .bs-more button{
+    display:flex;align-items:center;gap:8px;width:100%;text-align:left;
+    background:none;border:none;padding:8px 10px;border-radius:var(--radius-xs);
+    color:var(--fg-dim);font-family:inherit;font-size:12px;font-weight:600;
+    cursor:pointer;transition:var(--transition);
+  }
+  .bs-more button:hover{background:var(--accent-soft);color:var(--accent)}
+  .bs-more .bm-sep{display:block;height:1px;background:var(--border);margin:4px 8px}
   .bs-btn{
     background:var(--bg-soft);border:1px solid var(--border);color:var(--fg-dim);
     border-radius:var(--radius-xs);padding:6px 11px;font-size:11.5px;font-weight:600;
@@ -383,14 +412,21 @@
   }
   .bs-panel .p-stat .l{font-size:9.5px;color:var(--fg-light)}
   .bs-panel .p-stat .v{font-size:15px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}
-  .bs-panel .p-dots{display:flex;gap:5px;justify-content:center;margin-bottom:9px}
+  .bs-panel .p-nav{display:flex;align-items:center;gap:6px;margin-top:2px}
+  .bs-panel .p-dots{flex:1;display:flex;gap:6px;justify-content:center;margin:0}
   .bs-panel .p-dot{
-    width:6px;height:6px;border-radius:50%;background:var(--border-strong);
+    width:7px;height:7px;border-radius:50%;background:var(--border-strong);
     border:none;padding:0;cursor:pointer;transition:var(--transition);
   }
+  .bs-panel .p-dot:hover{background:var(--fg-light)}
   .bs-panel .p-dot.cur{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-  .bs-panel .p-ctrl{display:flex;gap:6px}
-  .bs-panel .p-ctrl .bs-btn{flex:1;text-align:center}
+  .bs-panel .p-arrow{
+    flex:none;width:24px;height:24px;display:flex;align-items:center;justify-content:center;
+    background:none;border:none;border-radius:50%;padding:0 0 2px;
+    color:var(--fg-dim);font-family:inherit;font-size:18px;line-height:1;
+    cursor:pointer;transition:var(--transition);
+  }
+  .bs-panel .p-arrow:hover{color:var(--accent);background:var(--accent-soft)}
 
   /* ---- 底部狀態列 ---- */
   .bs-foot{
@@ -472,14 +508,18 @@
   }
   .bs-trend .tr-cap::before{content:'';width:3px;height:11px;border-radius:2px;background:var(--accent);flex:none}
   .bs-trend .tr-title{font-size:17px;font-weight:800;letter-spacing:-.4px;color:var(--fg);margin-bottom:10px}
-  .bs-trend .t-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+  .bs-trend .t-tabs{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-bottom:10px;
+    padding:3px;background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+  }
   .bs-trend .t-tab{
-    background:var(--bg-soft);border:1px solid var(--border);color:var(--fg-dim);
-    border-radius:var(--radius-xs);padding:5px 2px;font-size:10.5px;font-weight:600;
+    background:transparent;border:none;color:var(--fg-dim);
+    border-radius:var(--radius-xs);padding:4px 2px;font-size:10.5px;font-weight:600;
     font-family:inherit;cursor:pointer;white-space:nowrap;transition:var(--transition);
   }
-  .bs-trend .t-tab:hover{color:var(--accent);border-color:var(--accent-light)}
-  .bs-trend .t-tab.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+  .bs-trend .t-tab:hover{color:var(--accent);background:var(--accent-soft)}
+  .bs-trend .t-tab.cur{background:var(--accent);color:#fff}
   .bs-trend .t-chart{
     flex:1;min-height:96px;margin-bottom:10px;padding:6px;
     background:var(--bg-soft);border:1px solid var(--border-light);border-radius:var(--radius-sm);
@@ -686,14 +726,19 @@
     background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
     padding:14px 16px;box-shadow:var(--shadow-xs);
   }
-  .rk-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin:10px 0 12px}
+  /* v2.8.1 與頂欄一致：八個指標收成一塊分段控件，內部不再各自描邊 */
+  .rk-tabs{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin:10px 0 12px;
+    padding:3px;background:var(--bg-soft);border:1px solid var(--border);
+    border-radius:var(--radius-sm);
+  }
   .rk-tabs .rk-tab{
-    background:var(--bg-soft);border:1px solid var(--border);color:var(--fg-dim);
-    border-radius:var(--radius-xs);padding:5px 2px;font-size:10.5px;font-weight:600;
+    background:transparent;border:none;color:var(--fg-dim);
+    border-radius:var(--radius-xs);padding:4px 2px;font-size:10.5px;font-weight:600;
     font-family:inherit;cursor:pointer;white-space:nowrap;transition:var(--transition);
   }
-  .rk-tabs .rk-tab:hover{color:var(--accent);border-color:var(--accent-light)}
-  .rk-tabs .rk-tab.cur{background:var(--accent);border-color:var(--accent);color:#fff}
+  .rk-tabs .rk-tab:hover{color:var(--accent);background:var(--accent-soft)}
+  .rk-tabs .rk-tab.cur{background:var(--accent);color:#fff}
   .rk-list{display:flex;flex-direction:column;gap:9px;flex:1;min-height:0;justify-content:space-evenly}
   .rk-row{display:grid;grid-template-columns:118px minmax(0,1fr) 88px;align-items:center;gap:10px}
   .rk-row .rk-n{
@@ -1748,11 +1793,13 @@
         '<div class="p-stat"><div class="l">近 24 次最高</div><div class="v">'+hMax.toFixed(1)+'°</div></div>'+
         '<div class="p-stat"><div class="l">近 24 次平均</div><div class="v">'+hAvg.toFixed(1)+'°</div></div>'+
       '</div>'+
-      '<div class="p-dots">'+rooms.map(function(_,i){
-        return '<button class="p-dot'+(i===bsState.focus?' cur':'')+'" data-bs-act="dot" data-bs-idx="'+i+'" title="'+rooms[i].name+'"></button>';
-      }).join('')+'</div>'+
-      '<div class="p-ctrl"><button class="bs-btn" data-bs-act="prev">‹ 上一間</button>'+
-        '<button class="bs-btn" data-bs-act="next">下一間 ›</button></div>';
+      '<div class="p-nav">'+
+        '<button class="p-arrow" data-bs-act="prev" title="上一間">‹</button>'+
+        '<div class="p-dots">'+rooms.map(function(_,i){
+          return '<button class="p-dot'+(i===bsState.focus?' cur':'')+'" data-bs-act="dot" data-bs-idx="'+i+'" title="'+rooms[i].name+'"></button>';
+        }).join('')+'</div>'+
+        '<button class="p-arrow" data-bs-act="next" title="下一間">›</button>'+
+      '</div>';
     var pc=document.getElementById('bsPanel'); if(pc) pc.innerHTML=ph;
     bsRenderDetail();
     bsRenderMap();
@@ -2045,6 +2092,15 @@
       else document.documentElement.requestFullscreen();
     }catch(e){}
   }
+  /* v2.8.1 頂欄「更多」選單：收納暫停輪播 / 返回演示 / 結束演示三個低頻操作 */
+  function toggleMoreMenu(force){
+    var m=document.getElementById('bsMoreMenu'), btn=document.getElementById('bsMoreBtn');
+    var open=(typeof force==='boolean')?force:!(m&&m.classList.contains('open'));
+    if(m) m.classList.toggle('open',open);
+    if(btn) btn.setAttribute('aria-expanded',open?'true':'false');
+    return open;
+  }
+  function closeMoreMenu(){ toggleMoreMenu(false); }
   /* v2.8 四種視圖：概覽 / 樓層平面 / 排行對比 / 詳細數據，同時只留一個狀態類 */
   function bsSetView(v){
     if(['overview','detail','map','rank'].indexOf(v)<0) return;
@@ -2098,6 +2154,7 @@
     try{ history.replaceState(null,'','/bigscreen'+location.search); }catch(e){}
   }
   function closeBigScreen(){
+    closeMoreMenu();
     document.documentElement.classList.remove('big-on','bs-detail-on','bs-map-on','bs-rank-on');
     [bsState.timer,bsState.tick,bsState.clock].forEach(function(x){ if(x)clearInterval(x); });
     bsState.timer=bsState.tick=bsState.clock=null;
@@ -2160,8 +2217,10 @@
       return;
     }
     var b = e.target && e.target.closest ? e.target.closest('[data-bs-act]') : null;
-    if (!b) return;
+    if (!b) { closeMoreMenu(); return; }
     var a = b.getAttribute('data-bs-act');
+    if (a === 'more') { toggleMoreMenu(); return; }
+    if (b.closest('#bsMoreMenu')) closeMoreMenu();
     if (a === 'view') bsSetView(b.getAttribute('data-bs-view') || 'overview');
     else if (a === 'metric') bsSetMetric(b.getAttribute('data-bs-key'));
     else if (a === 'rankmetric') bsSetRankMetric(b.getAttribute('data-bs-key'));
@@ -2178,7 +2237,10 @@
   });
   document.addEventListener('fullscreenchange', function () {
     var b = document.querySelector('[data-bs-act="full"]');
-    if (b) b.textContent = document.fullscreenElement ? '⛶ 退出全螢幕' : '⛶ 全螢幕';
+    if (b) {
+      b.classList.toggle('on', !!document.fullscreenElement);
+      b.setAttribute('title', document.fullscreenElement ? '退出全螢幕' : '全螢幕');
+    }
   });
 
   /* v2.6.8 解說卡控制：上一頁 / 下一頁 / 暫停 / 收起 / 結束 / 語音 / 大綱跳步 */
@@ -2224,6 +2286,8 @@
     else if (k === 'ArrowLeft') { e.preventDefault(); bsStep(-1); }
     else if (k === ' ' || k === 'Spacebar') { e.preventDefault(); bsToggleRotate(); }
     else if (k === 'Escape') {
+      if (document.getElementById('bsMoreMenu') &&
+          document.getElementById('bsMoreMenu').classList.contains('open')) { closeMoreMenu(); return; }
       if (document.fullscreenElement) return;
       if (bsState.view !== 'overview') { bsSetView('overview'); return; }
       closeBigScreen();
@@ -3925,7 +3989,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.8]';
+    document.title = t('app_name') + ' [v2.8.1]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -4022,7 +4086,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.8<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.8.1<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -4673,7 +4737,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.8</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.8.1</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -8799,7 +8863,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.8 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.8.1 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -10132,7 +10196,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.8 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.8.1 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -11541,7 +11605,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.8\n' +
+      '\n  🔬 SparkMinds Lab v2.8.1\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -11603,7 +11667,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.9', 'One-Page Exhibition Big Screen', '11-29', 'design'],
           ['v2.6.10', 'Big Screen: More Data & Detail View', '11-29', 'data'],
           ['v2.7', 'Demo Mode Rebuilt on the Design System', '12-05', 'design'],
-          ['v2.8', 'Big Screen: Floor Plan · Ranking · 14 Metrics', '12-05', 'data']
+          ['v2.8', 'Big Screen: Floor Plan · Ranking · 14 Metrics', '12-05', 'data'],
+          ['v2.8.1', 'Big Screen Chrome Simplified', '12-06', 'design']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -11632,7 +11697,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.9', '一頁式展示大屏 · 展台輪播', '11-29', 'design'],
           ['v2.6.10', '大屏數據擴充 · 詳細資料表', '11-29', 'data'],
           ['v2.7', '演示模式統一設計語言', '12-05', 'design'],
-          ['v2.8', '大屏四視圖 · 樓層平面 / 排行對比 / 14 項指標', '12-05', 'data']
+          ['v2.8', '大屏四視圖 · 樓層平面 / 排行對比 / 14 項指標', '12-05', 'data'],
+          ['v2.8.1', '大屏操作收斂：圖示 + 折疊選單', '12-06', 'design']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -11661,7 +11727,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.9', '一页式展示大屏 · 展台轮播', '11-29', 'design'],
           ['v2.6.10', '大屏数据扩充 · 详细资料表', '11-29', 'data'],
           ['v2.7', '演示模式统一设计语言', '12-05', 'design'],
-          ['v2.8', '大屏四视图 · 楼层平面 / 排行对比 / 14 项指标', '12-05', 'data']
+          ['v2.8', '大屏四视图 · 楼层平面 / 排行对比 / 14 项指标', '12-05', 'data'],
+          ['v2.8.1', '大屏操作收敛：图标 + 折叠菜单', '12-06', 'design']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
@@ -11787,7 +11854,7 @@ tr:hover{background:#f5f5ff}
 <!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
 <div id="bigScreen">
   <div class="bs-head">
-    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.8</span></div>
+    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.8.1</span></div>
     <div class="bs-sub">實驗室即時監控大屏</div>
     <div class="bs-date" id="bsDate"></div>
     <div class="bs-clock" id="bsClock">--:--:--</div>
@@ -11798,10 +11865,22 @@ tr:hover{background:#f5f5ff}
         <button class="bs-btn" data-bs-act="view" data-bs-view="rank">🏆 排行對比</button>
         <button class="bs-btn" data-bs-act="view" data-bs-view="detail" id="bsViewBtn">📊 詳細數據</button>
       </div>
-      <button class="bs-btn" data-bs-act="rotate">⏸ 暫停輪播</button>
-      <button class="bs-btn" data-bs-act="full">⛶ 全螢幕</button>
-      <button class="bs-btn" data-bs-act="back">↩ 返回演示</button>
-      <button class="bs-btn" data-bs-act="exit">✕ 結束演示</button>
+      <button class="bs-ibtn" data-bs-act="full" title="全螢幕" aria-label="全螢幕">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none"
+          stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2.6H2.6V6M10 2.6h3.4V6M6 13.4H2.6V10M10 13.4h3.4V10"/>
+        </svg>
+      </button>
+      <div class="bs-more-wrap">
+        <button class="bs-ibtn" data-bs-act="more" id="bsMoreBtn"
+          title="更多操作" aria-haspopup="true" aria-expanded="false">⋯</button>
+        <div class="bs-more" id="bsMoreMenu">
+          <button data-bs-act="rotate">⏸ 暫停輪播</button>
+          <span class="bm-sep"></span>
+          <button data-bs-act="back">↩ 返回演示</button>
+          <button data-bs-act="exit">✕ 結束演示</button>
+        </div>
+      </div>
     </div>
   </div>
   <div class="bs-kpis" id="bsKpis"></div>
@@ -11818,8 +11897,7 @@ tr:hover{background:#f5f5ff}
     <div class="bs-rank" id="bsRank"></div>
   </div>
   <div class="bs-foot">
-    <span class="f-live"><i></i> 本機模擬數據 · 每 2.5 秒更新</span>
-    <span>0 次連線正式後端 · 不會寫入任何真實資料</span>
+    <span class="f-live"><i></i> 本機模擬 · 每 2.5 秒更新 · 不連線亦不寫入正式系統</span>
     <span id="bsRotateInfo">自動輪播中 · 每 6 秒切換</span>
     <span id="bsDataPoints">累計 0 個資料點</span>
     <span class="f-right" id="bsFootRight">SparkMinds Lab · 香港比賽展示</span>
