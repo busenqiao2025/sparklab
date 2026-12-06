@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.9.3]</title>
+<title>SparkMinds Lab [v2.9.4]</title>
 <style>
   /* ============================================================
      v2.7 互動演示模式 · 視覺層
@@ -1228,7 +1228,7 @@
       { id: 'b4', name: '降壓模組 LM2596', type: '電源', qty: 9, unit: '個', updated: NOW - 6 * DAY }
     ];
     var posts = [
-      { id: 'post_demo_1', author: '陳老師', authorUid: 'DEMO_T01', title: '🏫 歡迎來到 SparkMinds Lab 創科展演示',
+      { id: 'post_demo_1', author: '陳老師', authorUid: 'DEMO_T01', title: '歡迎來到 SparkMinds Lab 創科展演示',
         content: '各位評審好！這是一個把物聯網感測器、實驗室管理與社群討論整合在一起的平台。\n\n左側可以切換「實驗室監控」「庫存」「討論區」等分類；右上方也能切換介面語言。\n\n本次展示使用演示模式，所有資料都是本機模擬，歡迎隨意點擊、發帖、增減庫存試試看。',
         category: 'general', space: 'A', likes: ['DEMO_S01', 'DEMO_S02'], views: 128,
         comments: [{ author: '黃皓', content: '期待稍後的感測器即時展示！', created: NOW - 5 * H }], created: NOW - 8 * H },
@@ -1263,9 +1263,9 @@
       users: u, materials: materials, components: components, boards: boards,
       posts: posts, transactions: txns,
       announcements: [
-        { id: 1, title: '🎬 香港創科展 2026 · 互動演示模式', pinned: true, author: 'admin', updated: NOW - H,
+        { id: 1, title: '香港創科展 2026 · 互動演示模式', pinned: true, author: 'admin', updated: NOW - H,
           content: '歡迎評審！本頁為「互動演示模式」：\n\n• 介面預設為繁體中文\n• 感測器讀數、庫存、討論區、站內信全部是本機模擬資料\n• 不會連線正式伺服器，也不會寫入任何真實資料\n• 可以直接發帖、按讚、留言、調整庫存，立即看到效果\n\n建議按下頂部「開始導覽」：系統會輪播 8 個功能頁面，每一頁都附上文字解說、重點提示與進度條；也能用鍵盤 ← → 或翻頁筆控制，語音朗讀可自行開啟。' },
-        { id: 2, title: '📌 實驗室開放日安排', author: 'admin', updated: NOW - 2 * DAY,
+        { id: 2, title: '實驗室開放日安排', author: 'admin', updated: NOW - 2 * DAY,
           content: '本週六 09:00–17:00 開放 A、B 兩個實驗空間，現場設有物聯網感測器即時展示與 3D 列印體驗，歡迎師生到場參觀。' }
       ],
       changelogs: [
@@ -1480,42 +1480,42 @@
      每一步都帶解說文案：標題 / 這頁在做什麼 / 為什麼值得看 / 重點標籤 / 畫面高亮位置
      -------------------------------------------------------------------------- */
   var TOUR = [
-    { cat:'lab', panel:'dashboard', icon:'📊', title:'儀表盤 · 數據概覽',
+    { cat:'lab', panel:'dashboard', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg>', title:'儀表盤 · 數據概覽',
       desc:'首頁把七間實驗室的環境數據集中成一組圖表：溫濕度曲線、光照分佈、空氣品質等級，以及耗材庫存預警。不用逐間點開，先看這一頁就知道整體狀態。',
       why:'開場先停在這裡。評審在一屏之內就能理解系統監控什麼、資料有多密。',
       points:['即時趨勢圖','分類佔比','庫存預警'],
       focus:['#dashboardChartsTop .term-box','#panel-dashboard .panel-title'] },
-    { cat:'lab', panel:'lab', icon:'🏠', title:'實驗室監控',
+    { cat:'lab', panel:'lab', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg>', title:'實驗室監控',
       desc:'七間房間依平面位置排列，每間直接顯示溫濕度與六項空氣指標。讀數每 2.5 秒更新，超過門檻會由灰轉橙、再轉紅。',
       why:'可以指著某一間說「這間 TVOC 已經超標」，再切到大屏看同一組讀數——兩邊是同一份資料。',
       points:['七間房間','超標自動變色','電腦／手機雙佈局'],
       focus:['.room-term','#panel-lab .panel-title'] },
-    { cat:'inventory', panel:'print3d', icon:'🧵', title:'3D材料',
+    { cat:'inventory', panel:'print3d', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg>', title:'3D材料',
       desc:'3D 列印線材依材質與顏色分開管理，每一卷的剩餘百分比、重量與領用紀錄都可查；低於 15% 會自動標記。',
       why:'現場按一次「領用」，數字立刻下降，儀表盤的庫存圖表同步變化——不是靜態截圖。',
       points:['按卷管理','庫存即時增減','領用留痕'],
       focus:['#panel-print3d .card-stack','#panel-print3d .panel-title'] },
-    { cat:'inventory', panel:'warehouse', icon:'📦', title:'元器件倉庫',
+    { cat:'inventory', panel:'warehouse', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>', title:'元器件倉庫',
       desc:'開發板、感測器、馬達等元件依分類存放，支援搜尋與低庫存提示。每一次入庫、出庫都會寫進流水。',
       why:'這一頁和上一頁共用同一套庫存模型，不是兩份互不相干的表格。',
       points:['分類與搜尋','低庫存提示','與流水連動'],
       focus:['#panel-warehouse .summary-card','#panel-warehouse .panel-title'] },
-    { cat:'user', panel:'forum', icon:'📝', title:'論壇',
+    { cat:'user', panel:'forum', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-forum"/></svg>', title:'論壇',
       desc:'成員可以發帖記錄實驗過程、提問與回覆，支援按讚、留言與管理員公告。現在看到的帖子都是本機模擬資料。',
       why:'直接發一篇或按個讚，畫面會即時更新——這是可互動演示和播放影片最大的差別。',
       points:['發帖／按讚／留言','管理員公告','即時更新'],
       focus:['#panel-forum .forum-card','#panel-forum .panel-title'] },
-    { cat:'user', panel:'messages', icon:'💬', title:'站內信',
+    { cat:'user', panel:'messages', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>', title:'站內信',
       desc:'私訊與群組訊息集中在這裡，未讀數量會同步顯示在側邊欄，以及手機底部導覽列的紅點上。',
       why:'這是一個跨頁面的細節：訊息送達時，不管人在哪一頁都看得到提示。',
       points:['私訊與群組','未讀徽標','跨頁同步'],
       focus:['#panel-messages .panel-title'] },
-    { cat:'admin', panel:'users', icon:'👥', title:'用戶管理',
+    { cat:'admin', panel:'users', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg>', title:'用戶管理',
       desc:'管理員可以檢視帳號、審核新成員、調整角色。不同角色登入後，看到的側邊欄項目不一樣。',
       why:'演示帳號是管理員視角，所以能一次看完整套功能；一般成員只會看到被授權的頁面。',
       points:['帳號總覽','註冊審批','角色分層'],
       focus:['#panel-users .panel-title'] },
-    { cat:'admin', panel:'transactions', icon:'📋', title:'庫存流水',
+    { cat:'admin', panel:'transactions', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-list"/></svg>', title:'庫存流水',
       desc:'誰在什麼時間領用了什麼、改了哪一筆庫存，全部留在這裡，可按類型篩選。',
       why:'最後用這一頁收尾：從監控、庫存到權限，每一步都有紀錄，整套系統是閉環的。',
       points:['完整稽核軌跡','時間／人員／項目','可篩選'],
@@ -1556,9 +1556,9 @@
       '<div class="dtc-head">' +
         '<span class="dtc-step" id="dtcStep"></span>' +
         '<span class="dtc-title" id="dtcTitle"></span>' +
-        '<button class="dtc-mini" data-tour-act="voice" title="語音朗讀解說">🔊</button>' +
+        '<button class="dtc-mini" data-tour-act="voice" title="語音朗讀解說"><svg class="mi" viewBox="0 0 24 24"><use href="#i-volume"/></svg></button>' +
         '<button class="dtc-mini" data-tour-act="min" title="收起／展開">－</button>' +
-        '<button class="dtc-mini" data-tour-act="close" title="結束導覽">✕</button>' +
+        '<button class="dtc-mini" data-tour-act="close" title="結束導覽"><svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>' +
       '</div>' +
       '<div class="dtc-body">' +
         '<p class="dtc-desc" id="dtcDesc"></p>' +
@@ -1566,9 +1566,9 @@
         '<div class="dtc-points" id="dtcPoints"></div>' +
         '<div class="dtc-ctrl">' +
           '<button class="dtc-btn" data-tour-act="prev">‹ 上一頁</button>' +
-          '<button class="dtc-btn primary" data-tour-act="pause" id="dtcPause">⏸ 暫停</button>' +
+          '<button class="dtc-btn primary" data-tour-act="pause" id="dtcPause"><svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停</button>' +
           '<button class="dtc-btn" data-tour-act="next">下一頁 ›</button>' +
-          '<span class="dtc-clock" id="dtcClock">⏱ 00:00</span>' +
+          '<span class="dtc-clock" id="dtcClock"><svg class="mi" viewBox="0 0 24 24"><use href="#i-clock"/></svg> 00:00</span>' +
         '</div>' +
       '</div>' +
       '<div class="dtc-dots" id="dtcDots"></div>' +
@@ -1581,9 +1581,9 @@
     if (!card) return;
     clearToast();
     setText('dtcStep', pad2(cur) + ' / ' + pad2(n));
-    setText('dtcTitle', s.icon + ' ' + s.title);
+    var _tt=document.getElementById('dtcTitle'); if(_tt) _tt.innerHTML = s.icon + ' ' + s.title;
     setText('dtcDesc', s.desc);
-    setText('dtcWhy', '💡 ' + s.why);
+    var _whyEl=document.getElementById('dtcWhy'); if(_whyEl) _whyEl.innerHTML='<svg class="mi" viewBox="0 0 24 24"><use href="#i-bulb"/></svg> '+s.why;
     var pts = document.getElementById('dtcPoints');
     if (pts) { pts.innerHTML = ''; s.points.forEach(function (p) { var sp = mkEl('span'); sp.textContent = p; pts.appendChild(sp); }); }
     var dots = document.getElementById('dtcDots');
@@ -1617,12 +1617,12 @@
   }
   function updatePauseBtn() {
     var b = document.getElementById('dtcPause');
-    if (b) { b.textContent = tourPaused ? '▶ 繼續' : '⏸ 暫停'; b.classList.toggle('on', tourPaused); }
+    if (b) { b.innerHTML = tourPaused ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-play"/></svg> 繼續' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停'; b.classList.toggle('on', tourPaused); }
   }
   function setPaused(v) {
     tourPaused = v;
     var btn = document.getElementById('demoTourBtn');
-    if (btn) { btn.textContent = v ? '▶ 繼續導覽' : '⏸ 暫停導覽'; btn.classList.toggle('on', !v); }
+    if (btn) { btn.innerHTML = v ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-play"/></svg> 繼續導覽' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停導覽'; btn.classList.toggle('on', !v); }
     updatePauseBtn();
   }
   function tourTick() {
@@ -1630,7 +1630,7 @@
     tourElapsed += 100;
     var f = document.getElementById('dtcBarFill');
     if (f) f.style.width = Math.min(100, tourElapsed / tourDwell * 100) + '%';
-    setText('dtcClock', '⏱ ' + fmtClock(Date.now() - demoStartAt));
+    var _dck=document.getElementById('dtcClock'); if(_dck) _dck.innerHTML = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-clock"/></svg> ' + fmtClock(Date.now() - demoStartAt);
     if (tourElapsed >= tourDwell) tourGo(1);
   }
   function stopSpeak() { try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) {} }
@@ -1656,7 +1656,7 @@
     document.documentElement.classList.remove('tour-on');
     var card = document.getElementById('demoTourCard'); if (card && card.parentNode) card.parentNode.removeChild(card);
     var btn = document.getElementById('demoTourBtn');
-    if (btn) { btn.classList.remove('on'); btn.textContent = '▶ 開始導覽'; }
+    if (btn) { btn.classList.remove('on'); btn.textContent = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-play"/></svg> 開始導覽'; }
     setText('demoTourLabel', '');
   }
   function startTour() {
@@ -1668,7 +1668,7 @@
     if (tourTimer) clearInterval(tourTimer);
     tourTimer = setInterval(tourTick, 100);
     var btn = document.getElementById('demoTourBtn');
-    if (btn) { btn.classList.add('on'); btn.textContent = '⏸ 暫停導覽'; }
+    if (btn) { btn.classList.add('on'); btn.innerHTML = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停導覽'; }
     updatePauseBtn();
   }
   function toggleTour() {
@@ -1741,21 +1741,21 @@
     [24.8,54,91,1,230,540,38,8,26,14,1015,0.52,190,6]
   ];
   var BS_METRICS = [
-    { key:'temp', label:'溫度', unit:'°C', icon:'🌡', warn:35, danger:40, dec:1 },
-    { key:'humi', label:'濕度', unit:'%', icon:'💧', warn:80, danger:90, dec:0 },
-    { key:'light', label:'光照', unit:'%', icon:'💡', warn:null, danger:null, dec:0 },
-    { key:'aqi', label:'空氣', unit:'', icon:'🍃', warn:3, danger:5, dec:0, aqi:true },
-    { key:'tvoc', label:'TVOC', unit:'ppb', icon:'☁️', warn:500, danger:1500, dec:0 },
-    { key:'eco2', label:'eCO₂', unit:'ppm', icon:'🏭', warn:1000, danger:2000, dec:0 },
-    { key:'noise', label:'噪音', unit:'dB', icon:'🔊', warn:65, danger:80, dec:0 },
-    { key:'pm25', label:'PM2.5', unit:'µg', icon:'🌫', warn:35, danger:75, dec:0 },
-    { key:'hcho', label:'甲醛', unit:'µg', icon:'🧪', warn:100, danger:200, dec:0 },
-    { key:'pm10', label:'PM10', unit:'µg', icon:'🌪', warn:100, danger:150, dec:0 },
-    { key:'pressure', label:'氣壓', unit:'hPa', icon:'🧭', warn:1025, danger:1035, dec:0 },
+    { key:'temp', label:'溫度', unit:'°C', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-temp"/></svg>', warn:35, danger:40, dec:1 },
+    { key:'humi', label:'濕度', unit:'%', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-drop"/></svg>', warn:80, danger:90, dec:0 },
+    { key:'light', label:'光照', unit:'%', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-bulb"/></svg>', warn:null, danger:null, dec:0 },
+    { key:'aqi', label:'空氣', unit:'', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-leaf"/></svg>', warn:3, danger:5, dec:0, aqi:true },
+    { key:'tvoc', label:'TVOC', unit:'ppb', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-cloud"/></svg>', warn:500, danger:1500, dec:0 },
+    { key:'eco2', label:'eCO₂', unit:'ppm', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-factory"/></svg>', warn:1000, danger:2000, dec:0 },
+    { key:'noise', label:'噪音', unit:'dB', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-volume"/></svg>', warn:65, danger:80, dec:0 },
+    { key:'pm25', label:'PM2.5', unit:'µg', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-haze"/></svg>', warn:35, danger:75, dec:0 },
+    { key:'hcho', label:'甲醛', unit:'µg', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg>', warn:100, danger:200, dec:0 },
+    { key:'pm10', label:'PM10', unit:'µg', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-wind"/></svg>', warn:100, danger:150, dec:0 },
+    { key:'pressure', label:'氣壓', unit:'hPa', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-compass"/></svg>', warn:1025, danger:1035, dec:0 },
     /* 風速是「越低越差」，用 low 門檻，不套用一般上限規則 */
-    { key:'flow', label:'風速', unit:'m/s', icon:'🌀', low:0.20, dec:2 },
-    { key:'power', label:'功率', unit:'W', icon:'⚡', warn:500, danger:800, dec:0 },
-    { key:'people', label:'人數', unit:'人', icon:'👥', warn:null, danger:null, dec:0 }
+    { key:'flow', label:'風速', unit:'m/s', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-swirl"/></svg>', low:0.20, dec:2 },
+    { key:'power', label:'功率', unit:'W', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>', warn:500, danger:800, dec:0 },
+    { key:'people', label:'人數', unit:'人', icon:'<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg>', warn:null, danger:null, dec:0 }
   ];
   var BS_TREND = ['temp','humi','tvoc','eco2','noise','pm25'];
   /* v2.8 排行視圖可切換的 8 項（含新增的甲醛 / PM10 / 風速） */
@@ -1905,16 +1905,16 @@
     var peopleSum=rooms.reduce(function(a,r){return a+r.people;},0);
     /* v2.8 數據帶擴到 10 項：把新增的甲醛 / 風速 / 在場人數也擺到第一屏 */
     var bar=[
-      ['📡 感測器', rooms.length*BS_METRICS.length+' 項', ''],
-      ['🔄 更新', bsState.updates+' 次', ''],
-      ['✅ 正常率', rate+'%', rate>=80?'good':'hot'],
-      ['🌡 最高溫', byT[0].temp.toFixed(1)+'°', 'hot'],
-      ['❄ 最低溫', byT[byT.length-1].temp.toFixed(1)+'°', ''],
-      ['🍃 平均 AQI', avgAqi, ''],
-      ['⚡ 總功率', totalPower+' W', ''],
-      ['👥 在場', peopleSum+' 人', ''],
-      ['🧪 甲醛峰值', Math.round(hchoMax)+' µg', hchoMax>=200?'hot':''],
-      ['🌀 平均風速', flowAvg.toFixed(2)+' m/s', flowAvg<=0.25?'hot':'']
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-signal"/></svg> 感測器', rooms.length*BS_METRICS.length+' 項', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-refresh"/></svg> 更新', bsState.updates+' 次', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-checkSquare"/></svg> 正常率', rate+'%', rate>=80?'good':'hot'],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-temp"/></svg> 最高溫', byT[0].temp.toFixed(1)+'°', 'hot'],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-snow"/></svg> 最低溫', byT[byT.length-1].temp.toFixed(1)+'°', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-leaf"/></svg> 平均 AQI', avgAqi, ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-bolt"/></svg> 總功率', totalPower+' W', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg> 在場', peopleSum+' 人', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg> 甲醛峰值', Math.round(hchoMax)+' µg', hchoMax>=200?'hot':''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-swirl"/></svg> 平均風速', flowAvg.toFixed(2)+' m/s', flowAvg<=0.25?'hot':'']
     ];
     var bh='';
     bar.forEach(function(b){
@@ -1924,7 +1924,7 @@
     var al=document.getElementById('bsAlert'), at=document.getElementById('bsAlertText');
     if(al&&at){
       if(alerts.length){ al.classList.remove('ok'); at.textContent=alerts.join('　·　'); }
-      else { al.classList.add('ok'); at.textContent='✓ 目前所有指標正常，7 間實驗室環境穩定　·　資料每 2.5 秒更新'; }
+      else { al.classList.add('ok'); at.innerHTML='<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg> 目前所有指標正常，7 間實驗室環境穩定　·　資料每 2.5 秒更新'; }
     }
     var rh='';
     rooms.forEach(function(r,i){
@@ -1935,28 +1935,28 @@
         '<div class="r-primary"><div class="r-temp '+bsMetricCls(r.temp,35,40)+bsMark(i+':temp',r.temp)+'">'+r.temp.toFixed(1)+'<small>°C</small></div>'+
           '<div class="r-humi">'+Math.round(r.humi)+'<small>% 濕度</small></div></div>'+
         '<div class="r-metrics">'+
-          '<div class="r-metric"><span>🍃 空氣</span><b class="'+(r.aqi>=4?'danger':(r.aqi>=3?'warn':''))+'">'+BS_AQI[r.aqi]+'</b></div>'+
-          '<div class="r-metric"><span>☁️ TVOC</span><b class="'+bsMetricCls(r.tvoc,500,1500)+bsMark(i+':tvoc',r.tvoc)+'">'+Math.round(r.tvoc)+'</b></div>'+
-          '<div class="r-metric"><span>🌫 PM2.5</span><b class="'+bsMetricCls(r.pm25,35,75)+bsMark(i+':pm25',r.pm25)+'">'+Math.round(r.pm25)+'</b></div>'+
-          '<div class="r-metric"><span>🧪 甲醛</span><b class="'+bsCls('hcho',r.hcho)+bsMark(i+':hcho',r.hcho)+'">'+Math.round(r.hcho)+'</b></div>'+
-          '<div class="r-metric"><span>🌀 風速</span><b class="'+bsCls('flow',r.flow)+bsMark(i+':flow',r.flow)+'">'+r.flow.toFixed(2)+'</b></div>'+
-          '<div class="r-metric"><span>👥 人數</span><b class="'+bsMark(i+':people',r.people)+'">'+Math.round(r.people)+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-leaf"/></svg> 空氣</span><b class="'+(r.aqi>=4?'danger':(r.aqi>=3?'warn':''))+'">'+BS_AQI[r.aqi]+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-cloud"/></svg> TVOC</span><b class="'+bsMetricCls(r.tvoc,500,1500)+bsMark(i+':tvoc',r.tvoc)+'">'+Math.round(r.tvoc)+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-haze"/></svg> PM2.5</span><b class="'+bsMetricCls(r.pm25,35,75)+bsMark(i+':pm25',r.pm25)+'">'+Math.round(r.pm25)+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg> 甲醛</span><b class="'+bsCls('hcho',r.hcho)+bsMark(i+':hcho',r.hcho)+'">'+Math.round(r.hcho)+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-swirl"/></svg> 風速</span><b class="'+bsCls('flow',r.flow)+bsMark(i+':flow',r.flow)+'">'+r.flow.toFixed(2)+'</b></div>'+
+          '<div class="r-metric"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg> 人數</span><b class="'+bsMark(i+':people',r.people)+'">'+Math.round(r.people)+'</b></div>'+
         '</div>'+
         '<div class="r-spark">'+bsSpark(r.hist, lv===2?'#f87171':(lv===1?'#fbbf24':'#818cf8'),60, r.base.temp-1.2, r.base.temp+1.2)+'</div>'+
-        '<span class="r-status">'+(lv===2?'⚠ 告警':(lv===1?'● 注意':'✓ 正常'))+'</span>'+
+        '<span class="r-status">'+(lv===2?'<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 告警':(lv===1?'● 注意':'<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg> 正常'))+'</span>'+
       '</div>';
     });
     var rc=document.getElementById('bsRooms'); if(rc) rc.innerHTML=rh;
     var f=rooms[bsState.focus], flv=bsLevel(f);
-    var note=flv===2?'⚠ 這間房間目前有指標超標，系統已自動標紅並列入告警。':
-             (flv===1?'● 部分指標接近門檻，建議持續觀察。':'✓ 各項指標都在正常範圍。');
+    var note=flv===2?'<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 這間房間目前有指標超標，系統已自動標紅並列入告警。':
+             (flv===1?'● 部分指標接近門檻，建議持續觀察。':'<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg> 各項指標都在正常範圍。');
     var hMin=Math.min.apply(null,f.hist), hMax=Math.max.apply(null,f.hist);
     var hAvg=f.hist.reduce(function(a,b){return a+b;},0)/f.hist.length;
     var ph='<div class="p-cap">聚焦房間 · 自動輪播 '+(bsState.focus+1)+'/'+rooms.length+'</div>'+
-      '<div class="p-title">🏠 '+f.name+'</div>'+
+      '<div class="p-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg> '+f.name+'</div>'+
       '<div class="p-desc">'+f.desc+'<br>'+note+'</div>'+
-      '<div class="p-big"><div><div class="lbl">🌡 溫度</div><div class="num">'+f.temp.toFixed(1)+'<small> °C</small></div></div>'+
-        '<div><div class="lbl">💧 濕度</div><div class="num">'+Math.round(f.humi)+'<small> %</small></div></div></div>'+
+      '<div class="p-big"><div><div class="lbl"><svg class="mi" viewBox="0 0 24 24"><use href="#i-temp"/></svg> 溫度</div><div class="num">'+f.temp.toFixed(1)+'<small> °C</small></div></div>'+
+        '<div><div class="lbl"><svg class="mi" viewBox="0 0 24 24"><use href="#i-drop"/></svg> 濕度</div><div class="num">'+Math.round(f.humi)+'<small> %</small></div></div></div>'+
       '<div class="p-chart">'+bsSpark(f.hist, flv===2?'#f87171':'#818cf8',60, f.base.temp-1.2, f.base.temp+1.2)+'</div>'+
       '<div class="p-stats">'+
         '<div class="p-stat"><div class="l">近 24 次最低</div><div class="v">'+hMin.toFixed(1)+'°</div></div>'+
@@ -2006,7 +2006,7 @@
       }).join('');
       return '<tr class="'+(i===bsState.focus?'cur':'')+'" data-bs-row="'+i+'">'+
         '<td class="t-name">'+r.name+'<span class="t-chip">'+r.chip+'</span></td>'+tds+
-        '<td class="'+(lv===2?'danger':(lv===1?'warn':'ok'))+'">'+(lv===2?'⚠ 告警':(lv===1?'● 注意':'✓ 正常'))+'</td></tr>';
+        '<td class="'+(lv===2?'danger':(lv===1?'warn':'ok'))+'">'+(lv===2?'<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 告警':(lv===1?'● 注意':'<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg> 正常'))+'</td></tr>';
     }).join('');
     var f=rooms[bsState.focus], key=bsState.metric, m=bsMetric(key);
     var arr=f.h[key]||[];
@@ -2023,11 +2023,11 @@
     }).join('<br>');
     var dec=(m&&m.dec)||0;
     box.innerHTML=
-      '<div class="bs-dtable"><div class="dt-cap">📊 全量即時資料表 · '+rooms.length+' 間 × '+BS_METRICS.length+' 項指標 · 點任一列切換聚焦 · 左右滑動看全部欄位</div>'+
+      '<div class="bs-dtable"><div class="dt-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 全量即時資料表 · '+rooms.length+' 間 × '+BS_METRICS.length+' 項指標 · 點任一列切換聚焦 · 左右滑動看全部欄位</div>'+
       '<div class="dt-tablewrap"><table><thead>'+th+'</thead><tbody>'+tb+'</tbody></table></div>'+
       '<div class="dt-sum">'+bsSummaryHtml()+'</div></div>'+
-      '<div class="bs-trend"><div class="tr-cap">📈 指標趨勢分析 · 近 24 次採樣</div>'+
-      '<div class="tr-title">🏠 '+f.name+'</div>'+
+      '<div class="bs-trend"><div class="tr-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-trend"/></svg> 指標趨勢分析 · 近 24 次採樣</div>'+
+      '<div class="tr-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg> '+f.name+'</div>'+
       '<div class="t-tabs">'+tabs+'</div>'+
       '<div class="t-chart">'+chart+'</div>'+
       '<div class="t-stats">'+
@@ -2103,28 +2103,28 @@
     var note=flv===2?'目前有多項指標超出門檻，平面圖上已標紅並列入告警。':
              (flv===1?'部分指標接近門檻，建議持續觀察。':'各項指標都在正常範圍。');
     var rows=[
-      ['🧪 甲醛', Math.round(f.hcho)+' µg/m³', bsCls('hcho',f.hcho)],
-      ['🌪 PM10', Math.round(f.pm10)+' µg/m³', bsCls('pm10',f.pm10)],
-      ['🌀 風速', f.flow.toFixed(2)+' m/s', bsCls('flow',f.flow)],
-      ['👥 在場', Math.round(f.people)+' 人', ''],
-      ['⚡ 功率', Math.round(f.power)+' W', bsMetricCls(f.power,500,800)]
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg> 甲醛', Math.round(f.hcho)+' µg/m³', bsCls('hcho',f.hcho)],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-wind"/></svg> PM10', Math.round(f.pm10)+' µg/m³', bsCls('pm10',f.pm10)],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-swirl"/></svg> 風速', f.flow.toFixed(2)+' m/s', bsCls('flow',f.flow)],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg> 在場', Math.round(f.people)+' 人', ''],
+      ['<svg class="mi" viewBox="0 0 24 24"><use href="#i-bolt"/></svg> 功率', Math.round(f.power)+' W', bsMetricCls(f.power,500,800)]
     ];
     var rh=rows.map(function(x){
       return '<div class="mp-r"><span>'+x[0]+'</span><b class="'+x[2]+'">'+x[1]+'</b></div>';
     }).join('');
     box.innerHTML=
-      '<div class="bs-plan"><div class="pl-cap">🗺 樓層平面 · 即時狀態'+
+      '<div class="bs-plan"><div class="pl-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-map"/></svg> 樓層平面 · 即時狀態'+
         '<div class="pl-legend"><span><i class="lg-ok"></i>正常</span>'+
         '<span><i class="lg-warn"></i>注意</span><span><i class="lg-danger"></i>告警</span>'+
         '<span><i class="lg-off"></i>未監控</span></div></div>'+
         '<div class="pl-canvas"><div class="pl-floor"><div class="pl-corridor"><em>中央走廊</em><em>·</em>'+
         '<em>點任一房間切換聚焦</em></div>'+blocks+'</div></div></div>'+
       '<div class="bs-mpanel"><div class="mp-cap">所選房間</div>'+
-        '<div class="mp-title">🏠 '+f.name+'</div>'+
+        '<div class="mp-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg> '+f.name+'</div>'+
         '<div class="mp-desc">'+f.desc+'<br>'+note+'</div>'+
-        '<div class="mp-big"><div><div class="lbl">🌡 溫度</div>'+
+        '<div class="mp-big"><div><div class="lbl"><svg class="mi" viewBox="0 0 24 24"><use href="#i-temp"/></svg> 溫度</div>'+
           '<div class="num">'+f.temp.toFixed(1)+'<small>°C</small></div></div>'+
-          '<div><div class="lbl">💧 濕度</div><div class="num">'+Math.round(f.humi)+
+          '<div><div class="lbl"><svg class="mi" viewBox="0 0 24 24"><use href="#i-drop"/></svg> 濕度</div><div class="num">'+Math.round(f.humi)+
           '<small>%</small></div></div></div>'+
         '<div class="mp-rows">'+rh+'</div>'+
         '<div class="mp-chart">'+bsSpark(f.hist,'#818cf8',60,f.base.temp-1.2,f.base.temp+1.2)+'</div>'+
@@ -2182,14 +2182,14 @@
     var totalAlerts=bsAlerts().length;
     box.innerHTML=
       '<div class="bs-rk">'+
-        '<div class="pl-cap">🏆 '+m.icon+' '+m.label+' 排行 · '+
+        '<div class="pl-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> '+m.icon+' '+m.label+' 排行 · '+
         (asc?'由低至高（越低越需要處理）':'由高至低')+'</div>'+
         '<div class="rk-tabs">'+tabs+'</div>'+
         '<div class="rk-list">'+list+'</div>'+
       '</div>'+
       '<div class="bs-rside">'+
         '<div class="bs-rcard tr">'+
-          '<div class="pl-cap">📈 全場趨勢 · 近 24 次'+(m.unit?'（'+m.unit+'）':'')+'</div>'+
+          '<div class="pl-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-trend"/></svg> 全場趨勢 · 近 24 次'+(m.unit?'（'+m.unit+'）':'')+'</div>'+
           '<div class="rc-leg"><span><i style="background:#f87171"></i>最高房間</span>'+
             '<span><i style="background:#818cf8"></i>全場平均</span>'+
             '<span><i style="background:#34d399"></i>最低房間</span></div>'+
@@ -2204,7 +2204,7 @@
           '</div>'+
         '</div>'+
         '<div class="bs-rcard hot">'+
-          '<div class="pl-cap">🔥 待留意指標 · 依項數排序</div>'+
+          '<div class="pl-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-fire"/></svg> 待留意指標 · 依項數排序</div>'+
           '<div class="rc-rows">'+hotHtml+'</div>'+
           '<div class="mp-note">目前共 '+totalAlerts+' 項告警；'+
           (hot[0]&&hot[0].n?hot[0].r.name+' 以 '+hot[0].n+' 項居首。':'各房皆在門檻內。')+'</div>'+
@@ -2301,11 +2301,11 @@
     el.innerHTML=
       '<div class="st-col">'+
         '<div class="st-card grow">'+
-          '<div class="st-cap">🧵 3D 列印材料<span class="st-sum">'+mats.length+' 卷 · 平均剩餘 '+avgRemain+'%</span></div>'+
+          '<div class="st-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg> 3D 列印材料<span class="st-sum">'+mats.length+' 卷 · 平均剩餘 '+avgRemain+'%</span></div>'+
           '<div class="st-rows">'+matsHtml+'</div>'+
         '</div>'+
         '<div class="st-card">'+
-          '<div class="st-cap">📊 庫存概覽</div>'+
+          '<div class="st-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 庫存概覽</div>'+
           '<div class="st-stats">'+
             '<div class="st-stat"><div class="l">品項總數</div><div class="v">'+(mats.length+all.length)+'<small>項</small></div></div>'+
             '<div class="st-stat '+(lowAll?'warn':'')+'"><div class="l">低於安全水位</div><div class="v">'+lowAll+'<small>項</small></div></div>'+
@@ -2316,7 +2316,7 @@
       '</div>'+
       '<div class="st-col">'+
         '<div class="st-card grow">'+
-          '<div class="st-cap">📦 元器件與主控板<span class="st-sum">'+all.length+' 項 · 低庫存 '+lowC.length+'</span></div>'+
+          '<div class="st-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg> 元器件與主控板<span class="st-sum">'+all.length+' 項 · 低庫存 '+lowC.length+'</span></div>'+
           '<div class="st-sub">元器件 · '+comps.length+' 項（右側為庫位）</div>'+
           '<div class="st-list fill">'+compHtml+'</div>'+
           '<div class="st-sub" style="margin-top:16px">主控板與配件 · '+brds.length+' 項</div>'+
@@ -2327,11 +2327,11 @@
       '</div>'+
       '<div class="st-col">'+
         '<div class="st-card">'+
-          '<div class="st-cap">⚠ 庫存預警<span class="st-sum">'+lowAll+' 項</span></div>'+
+          '<div class="st-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 庫存預警<span class="st-sum">'+lowAll+' 項</span></div>'+
           '<div class="st-rows" style="justify-content:flex-start">'+warnHtml+'</div>'+
         '</div>'+
         '<div class="st-card grow">'+
-          '<div class="st-cap">📋 最近庫存流水<span class="st-sum">24h 入 '+inQty+' / 出 '+outQty+'</span></div>'+
+          '<div class="st-cap"><svg class="mi" viewBox="0 0 24 24"><use href="#i-list"/></svg> 最近庫存流水<span class="st-sum">24h 入 '+inQty+' / 出 '+outQty+'</span></div>'+
           '<div class="st-rows">'+flowHtml+'</div>'+
         '</div>'+
       '</div>';
@@ -2381,7 +2381,7 @@
   function bsToggleRotate(){
     bsState.rotate=!bsState.rotate;
     var b=document.querySelector('[data-bs-act="rotate"]');
-    if(b){ b.textContent=bsState.rotate?'⏸ 暫停輪播':'▶ 繼續輪播'; b.classList.toggle('on',!bsState.rotate); }
+    if(b){ b.innerHTML=bsState.rotate?'<svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停輪播':'<svg class="mi" viewBox="0 0 24 24"><use href="#i-play"/></svg> 繼續輪播'; b.classList.toggle('on',!bsState.rotate); }
     setText('bsRotateInfo', bsState.rotate?'自動輪播中 · 每 6 秒切換':'輪播已暫停 · 可用 ← → 切換');
   }
   function bsToggleFull(){
@@ -2613,7 +2613,7 @@
       var s = document.getElementById('demoStat');
       if (s) s.textContent = '已模擬 ' + apiCalls + ' 次請求 · 0 次連線正式後端';
       var ck = document.getElementById('demoClock');
-      if (ck) ck.textContent = '⏱ ' + fmtClock(Date.now() - demoStartAt);
+      if (ck) ck.innerHTML = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-clock"/></svg> ' + fmtClock(Date.now() - demoStartAt);
     };
     update(); setInterval(update, 1200);
     /* v2.6.9 以 /bigscreen 等路徑直接進場時，自動打開展示大屏 */
@@ -4448,6 +4448,32 @@ html.demo-mode.tour-on #demoTourCard{border-radius:var(--md-shape-lg);border-col
   html.demo-mode.tour-on #demoTourCard{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 }
 
+/* ---------- 图标：内联 SVG（替代 emoji） ----------
+   尺寸用 em，跟随所在处字号；颜色继承 currentColor，选中态自动变主题色 */
+.mi{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:0 0 auto;
+  overflow:visible}
+/* 10px 小字处 1em 只剩 8px 视觉重量，抬到 11px 下限 */
+@supports(width:max(1em,11px)){
+  .mi{width:max(1em,11px);height:max(1em,11px)}
+}
+/* KPI 卡的 tonal 容器里图标略放大，填满 40px 方块 */
+.dash-card .kpi-ico .mi{width:1.3em;height:1.3em;vertical-align:0}
+/* 深色底上品牌色会显闷，图标提亮一档 */
+[data-theme="dark"] .dash-card .kpi-ico .mi{filter:brightness(1.35) saturate(1.1)}
+/* 大屏房间卡的指标标签：10px 小字旁的图标要加粗放大，否则糊成一团 */
+.bs-room .r-metric .mi{width:12px;height:12px;stroke-width:2.3;vertical-align:-.14em}
+html.demo-mode #bigScreen .bs-databar .mi{width:12px;height:12px;stroke-width:2.3;vertical-align:-.14em}
+html.demo-mode #bigScreen .bs-detail .dt-sum .mi,
+html.demo-mode #bigScreen .bs-stock .mi{width:12px;height:12px;stroke-width:2.2;vertical-align:-.14em}
+.trae-sidebar-item .icon .mi{vertical-align:-.16em}
+.dtc-mini .mi,.dtc-btn .mi,.dtc-clock .mi{vertical-align:-.15em}
+.forum-empty-icon .mi{width:1em;height:1em;vertical-align:0}
+.profile-greet .mi,.panel-title .mi{vertical-align:-.12em}
+/* 导览卡按钮内的图标：11px 字号下偏小，略放大并与文字对齐 */
+#demoTourCard .dtc-btn .mi{width:12px;height:12px;stroke-width:2.2;vertical-align:-.16em}
+#demoTourCard .dtc-clock .mi{width:12px;height:12px;stroke-width:2.2;vertical-align:-.16em}
+#demoTourCard .dtc-mini .mi{width:12px;height:12px;stroke-width:2.2;vertical-align:-.1em}
+
 
 </style>
 <script>
@@ -4480,7 +4506,7 @@ const I18N = {
     'txn_no_data': '暂无流水记录', 'txn_all': '全部', 'txn_material': '3D耗材', 'txn_component': '元器件', 'txn_board': '主板', 'txn_add': '入库', 'txn_consume': '出库', 'txn_edit': '修改', 'txn_delete': '删除', 'txn_create': '新建', 'backup_no_data': '暂无备份记录', 'backup_create': '创建备份', 'backup_refresh': '刷新列表', 'backup_restore': '恢复', 'backup_confirm_restore': '确定要恢复到此备份吗？当前数据将被覆盖（会自动创建恢复前备份）', 'backup_restored': '数据已恢复，正在刷新...', 'backup_restore_failed': '恢复失败', 'backup_delete_confirm': '确定要删除此备份吗？', 'backup_deleted': '备份已删除', 'backup_created': '备份已创建', 'backup_failed': '备份失败', 'backup_prompt_note': '请输入备份备注（可选）：', 'backup_manual': '手动备份', 'backup_auto': '自动', 'backup_no_note': '无备注', 'backup_delete': '删除',
     'msg_attach_file': '发送文件', 'file_download_failed': '文件下载失败', 'file_too_large': '文件过大（最大50MB）', 'file_uploading': '正在上传文件...', 'file_ready': '文件已就绪，输入消息后发送', 'file_upload_failed': '文件上传失败', 'file_default_name': '文件', 'msg_me': '我', 'msg_user_info': '用户信息', 'msg_admin': '管理员', 'msg_input_placeholder': '输入消息...', 'msg_send_failed': '消息发送失败', 'muted_msg': '您已被禁言，无法发送消息', 'muted_banner': '您当前已被禁言', 'muted_banner_permanent': '您已被永久禁言，无法发送消息和申请操作', 'muted_banner_temporary': '您已被禁言，剩余约 {hours} 小时', 'muted_appeal_hint': '如对处罚有异议，可前往「举报管理」提交申诉', 'warning_banner': '您已收到警告，请注意行为规范',
     'report_tab_reports': '举报列表', 'report_tab_appeals': '申诉管理', 'report_tab_punishments': '惩罚管理', 'report_view_chat': '查看聊天记录', 'report_chat_between': '聊天双方', 'report_chat_title': '聊天记录', 'report_no_chat': '暂无聊天记录', 'report_mute_duration_prompt': '请输入禁言时长（小时）', 'report_mute_duration_hint': '第2次可自定义，第3次至少720小时(30天)，第4次至少2160小时(90天)',
-    'punish_warning': '警告', 'punish_mute': '禁言', 'punish_permanent': '永久禁言', 'punish_label': '处罚', 'punish_revoke': '撤销处罚', 'punish_no_data': '暂无处罚记录', 'punish_expired': '已过期', 'punish_created': '处罚时间', 'punish_until': '到期时间', 'punish_revoked': '处罚已撤销', 'punish_revoke_confirm': '确定要撤销此处罚吗？', 'punish_status': '处罚状态', 'punish_user_badge_warning': '⚠ 警告', 'punish_user_badge_mute': '🔇 禁言', 'punish_user_badge_permanent': '🚫 永久禁言',
+    'punish_warning': '警告', 'punish_mute': '禁言', 'punish_permanent': '永久禁言', 'punish_label': '处罚', 'punish_revoke': '撤销处罚', 'punish_no_data': '暂无处罚记录', 'punish_expired': '已过期', 'punish_created': '处罚时间', 'punish_until': '到期时间', 'punish_revoked': '处罚已撤销', 'punish_revoke_confirm': '确定要撤销此处罚吗？', 'punish_status': '处罚状态', 'punish_user_badge_warning': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 警告', 'punish_user_badge_mute': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg> 禁言', 'punish_user_badge_permanent': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg> 永久禁言',
     'appeal_pending_short': '申诉中', 'appeal_no_data': '暂无申诉记录', 'appeal_label': '申诉内容', 'appeal_accept': '通过申诉', 'appeal_reject': '驳回申诉', 'appeal_reply_prompt': '请输入回复内容（可选）：', 'appeal_revoke_confirm': '是否同时撤销该处罚？', 'appeal_modify_reason_confirm': '是否修改处罚原因？', 'appeal_new_reason_prompt': '请输入新的处罚原因：', 'appeal_accepted_done': '申诉已通过', 'appeal_rejected_done': '申诉已驳回', 'appeal_submit': '提交申诉', 'appeal_content_prompt': '请输入申诉内容，说明您对处罚的异议：', 'appeal_submitted': '申诉已提交，等待管理员处理', 'appeal_my_records': '我的处罚记录', 'appeal_no_punishment': '暂无处罚记录',
     'th_punish': '处罚', 'th_status': '状态', 'punish_none': '无', 'punish_active': '生效中', 'punish_revoked_label': '已撤销', 'punish_reason_label': '处罚原因', 'mypunish_no_data': '暂无处罚记录', 'appeal_submit_btn': '申诉', 'appeal_submit_failed': '申诉提交失败', 'punish_rules_title': '处罚规则', 'punish_rule_1': '第1次被举报（成立）：警告', 'punish_rule_2': '第2次：禁言（管理员自定义时长）', 'punish_rule_3': '第3次：禁言至少30天', 'punish_rule_4': '第4次：禁言至少90天', 'punish_rule_5': '第5次：永久禁用站内信和仓库操作权限', 'punish_appeal_hint_rule': '对处罚结果不满意可提交申诉，管理员将审核并决定是否修改',
     'report_reason_label': '原因', 'report_reporter': '举报人', 'req_detail_required': '请填写详细说明', 'req_submit_failed': '提交失败', 'req_submitted': '申请已提交，等待管理员审批', 'req_my_records_title': '我的申请记录', 'req_no_records': '暂无申请记录', 'req_action_failed': '操作失败', 'req_approved_toast': '已批准该申请', 'req_deny_reason_prompt': '拒绝原因（可留空）：', 'req_denied_toast': '已拒绝该申请',
@@ -4531,7 +4557,7 @@ const I18N = {
     'msg_accept': '接受', 'msg_reject': '拒绝', 'msg_friend_added': '已添加好友',
     'msg_friend_rejected': '已拒绝', 'msg_friend_req_sent': '好友请求已发送',
     'msg_already_friend': '已经是好友', 'msg_self': '这是你自己',
-    'msg_broadcast': '📢 群发消息', 'msg_broadcast_title': '群发消息',
+    'msg_broadcast': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg> 群发消息', 'msg_broadcast_title': '群发消息',
     'msg_broadcast_mode': '发送方式', 'msg_broadcast_all_admin': '全体用户（含管理员）',
     'msg_broadcast_all_users': '全体普通用户', 'msg_broadcast_custom': '指定 UID（逗号分隔）',
     'msg_broadcast_target_uid': '目标 UID（多个用逗号分隔）', 'msg_broadcast_content': '消息内容',
@@ -4546,7 +4572,7 @@ const I18N = {
     'profile_account': '账号名', 'profile_uid': 'UID', 'profile_password': '密码',
     'profile_role': '角色', 'profile_created': '注册时间',
     'profile_edit_nickname': '编辑昵称', 'profile_select_avatar': '选择头像',
-    'profile_upload_img': '📷 上传图片', 'profile_save': '保存修改',
+    'profile_upload_img': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-camera"/></svg> 上传图片', 'profile_save': '保存修改',
     'profile_img_too_big': '图片不能超过 5MB', 'profile_img_loaded': '图片已加载，点击保存修改生效',
     'profile_avatar_too_big': '头像图片过大，请选择更小的图片',
     'profile_input_nickname': '输入新昵称',
@@ -4616,7 +4642,7 @@ const I18N = {
     'req_type_board_del': '主板 - 删除', 'req_type_light': '灯光控制', 'req_type_other': '其他操作',
     // Sensor labels
     'sensor_temp': '温度', 'sensor_humi': '湿度', 'sensor_light': '光照',
-    'sensor_aqi': '空气质量', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': '走 廊', 'door_label': '🚪 大门入口', 'lab_status_live': '实时', 'lab_status_waiting': '等待数据', 'lab_status_stale': '{n} 分钟前', 'lab_status_offline': '离线',
+    'sensor_aqi': '空气质量', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': '走 廊', 'door_label': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-door"/></svg> 大门入口', 'lab_status_live': '实时', 'lab_status_waiting': '等待数据', 'lab_status_stale': '{n} 分钟前', 'lab_status_offline': '离线',
     // Material types
     'mat_resin': '树脂', 'mat_nylon': '尼龙', 'mat_other': '其他',
     // Component categories
@@ -4659,7 +4685,7 @@ const I18N = {
     'txn_no_data': '暫無流水記錄', 'txn_all': '全部', 'txn_material': '3D耗材', 'txn_component': '元器件', 'txn_board': '主板', 'txn_add': '入庫', 'txn_consume': '出庫', 'txn_edit': '修改', 'txn_delete': '刪除', 'txn_create': '新建', 'backup_no_data': '暫無備份記錄', 'backup_create': '建立備份', 'backup_refresh': '刷新列表', 'backup_restore': '恢復', 'backup_confirm_restore': '確定要恢復到此備份嗎？當前數據將被覆蓋（會自動建立恢復前備份）', 'backup_restored': '數據已恢復，正在刷新...', 'backup_restore_failed': '恢復失敗', 'backup_delete_confirm': '確定要刪除此備份嗎？', 'backup_deleted': '備份已刪除', 'backup_created': '備份已建立', 'backup_failed': '備份失敗', 'backup_prompt_note': '請輸入備份備註（可選）：', 'backup_manual': '手動備份', 'backup_auto': '自動', 'backup_no_note': '無備註', 'backup_delete': '刪除',
     'msg_attach_file': '發送檔案', 'file_download_failed': '檔案下載失敗', 'file_too_large': '檔案過大（最大50MB）', 'file_uploading': '正在上傳檔案...', 'file_ready': '檔案已就緒，輸入訊息後發送', 'file_upload_failed': '檔案上傳失敗', 'file_default_name': '檔案', 'msg_me': '我', 'msg_user_info': '用戶資訊', 'msg_admin': '管理員', 'msg_input_placeholder': '輸入訊息...', 'msg_send_failed': '訊息發送失敗', 'muted_msg': '您已被禁言，無法發送訊息', 'muted_banner': '您目前已被禁言', 'muted_banner_permanent': '您已被永久禁言，無法發送訊息和申請操作', 'muted_banner_temporary': '您已被禁言，剩餘約 {hours} 小時', 'muted_appeal_hint': '如對處罰有異議，可前往「舉報管理」提交申訴', 'warning_banner': '您已收到警告，請注意行為規範',
     'report_tab_reports': '舉報列表', 'report_tab_appeals': '申訴管理', 'report_tab_punishments': '懲罰管理', 'report_view_chat': '查看聊天記錄', 'report_chat_between': '聊天雙方', 'report_chat_title': '聊天記錄', 'report_no_chat': '暫無聊天記錄', 'report_mute_duration_prompt': '請輸入禁言時長（小時）', 'report_mute_duration_hint': '第2次可自訂，第3次至少720小時(30天)，第4次至少2160小時(90天)',
-    'punish_warning': '警告', 'punish_mute': '禁言', 'punish_permanent': '永久禁言', 'punish_label': '處罰', 'punish_revoke': '撤銷處罰', 'punish_no_data': '暫無處罰記錄', 'punish_expired': '已過期', 'punish_created': '處罰時間', 'punish_until': '到期時間', 'punish_revoked': '處罰已撤銷', 'punish_revoke_confirm': '確定要撤銷此處罰嗎？', 'punish_status': '處罰狀態', 'punish_user_badge_warning': '⚠ 警告', 'punish_user_badge_mute': '🔇 禁言', 'punish_user_badge_permanent': '🚫 永久禁言',
+    'punish_warning': '警告', 'punish_mute': '禁言', 'punish_permanent': '永久禁言', 'punish_label': '處罰', 'punish_revoke': '撤銷處罰', 'punish_no_data': '暫無處罰記錄', 'punish_expired': '已過期', 'punish_created': '處罰時間', 'punish_until': '到期時間', 'punish_revoked': '處罰已撤銷', 'punish_revoke_confirm': '確定要撤銷此處罰嗎？', 'punish_status': '處罰狀態', 'punish_user_badge_warning': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 警告', 'punish_user_badge_mute': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg> 禁言', 'punish_user_badge_permanent': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg> 永久禁言',
     'appeal_pending_short': '申訴中', 'appeal_no_data': '暫無申訴記錄', 'appeal_label': '申訴內容', 'appeal_accept': '通過申訴', 'appeal_reject': '駁回申訴', 'appeal_reply_prompt': '請輸入回覆內容（可選）：', 'appeal_revoke_confirm': '是否同時撤銷該處罰？', 'appeal_modify_reason_confirm': '是否修改處罰原因？', 'appeal_new_reason_prompt': '請輸入新的處罰原因：', 'appeal_accepted_done': '申訴已通過', 'appeal_rejected_done': '申訴已駁回', 'appeal_submit': '提交申訴', 'appeal_content_prompt': '請輸入申訴內容，說明您對處罰的異議：', 'appeal_submitted': '申訴已提交，等待管理員處理', 'appeal_my_records': '我的處罰記錄', 'appeal_no_punishment': '暫無處罰記錄',
     'th_punish': '處罰', 'th_status': '狀態', 'punish_none': '無', 'punish_active': '生效中', 'punish_revoked_label': '已撤銷', 'punish_reason_label': '處罰原因', 'mypunish_no_data': '暫無處罰記錄', 'appeal_submit_btn': '申訴', 'appeal_submit_failed': '申訴提交失敗', 'punish_rules_title': '處罰規則', 'punish_rule_1': '第1次被舉報（成立）：警告', 'punish_rule_2': '第2次：禁言（管理員自訂時長）', 'punish_rule_3': '第3次：禁言至少30天', 'punish_rule_4': '第4次：禁言至少90天', 'punish_rule_5': '第5次：永久停用站內信和倉庫操作權限', 'punish_appeal_hint_rule': '對處罰結果不滿意可提交申訴，管理員將審核並決定是否修改',
     'report_reason_label': '原因', 'report_reporter': '舉報人', 'req_detail_required': '請填寫詳細說明', 'req_submit_failed': '提交失敗', 'req_submitted': '申請已提交，等待管理員審批', 'req_my_records_title': '我的申請記錄', 'req_no_records': '暫無申請記錄', 'req_action_failed': '操作失敗', 'req_approved_toast': '已批准該申請', 'req_deny_reason_prompt': '拒絕原因（可留空）：', 'req_denied_toast': '已拒絕該申請',
@@ -4703,7 +4729,7 @@ const I18N = {
     'msg_accept': '接受', 'msg_reject': '拒絕', 'msg_friend_added': '已添加好友',
     'msg_friend_rejected': '已拒絕', 'msg_friend_req_sent': '好友請求已發送',
     'msg_already_friend': '已經是好友', 'msg_self': '這是你自己',
-    'msg_broadcast': '📢 群發訊息', 'msg_broadcast_title': '群發訊息',
+    'msg_broadcast': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg> 群發訊息', 'msg_broadcast_title': '群發訊息',
     'msg_broadcast_mode': '發送方式', 'msg_broadcast_all_admin': '全體用戶（含管理員）',
     'msg_broadcast_all_users': '全體普通用戶', 'msg_broadcast_custom': '指定 UID（逗號分隔）',
     'msg_broadcast_target_uid': '目標 UID（多個用逗號分隔）', 'msg_broadcast_content': '訊息內容',
@@ -4717,7 +4743,7 @@ const I18N = {
     'profile_account': '帳號名', 'profile_uid': 'UID', 'profile_password': '密碼',
     'profile_role': '角色', 'profile_created': '註冊時間',
     'profile_edit_nickname': '編輯暱稱', 'profile_select_avatar': '選擇頭像',
-    'profile_upload_img': '📷 上傳圖片', 'profile_save': '儲存修改',
+    'profile_upload_img': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-camera"/></svg> 上傳圖片', 'profile_save': '儲存修改',
     'profile_img_too_big': '圖片不能超過 5MB', 'profile_img_loaded': '圖片已載入，點擊儲存修改生效',
     'profile_avatar_too_big': '頭像圖片過大，請選擇更小的圖片',
     'profile_input_nickname': '輸入新暱稱',
@@ -4783,7 +4809,7 @@ const I18N = {
     'req_type_board_add': '主板 - 新增', 'req_type_board_edit': '主板 - 修改',
     'req_type_board_del': '主板 - 刪除', 'req_type_light': '燈光控制', 'req_type_other': '其他操作',
     'sensor_temp': '溫度', 'sensor_humi': '濕度', 'sensor_light': '光照',
-    'sensor_aqi': '空氣品質', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': '走 廊', 'door_label': '🚪 大門入口', 'lab_status_live': '即時', 'lab_status_waiting': '等待數據', 'lab_status_stale': '{n} 分鐘前', 'lab_status_offline': '離線',
+    'sensor_aqi': '空氣品質', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': '走 廊', 'door_label': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-door"/></svg> 大門入口', 'lab_status_live': '即時', 'lab_status_waiting': '等待數據', 'lab_status_stale': '{n} 分鐘前', 'lab_status_offline': '離線',
     'mat_resin': '樹脂', 'mat_nylon': '尼龍', 'mat_other': '其他',
     'cat_resistor': '電阻', 'cat_capacitor': '電容', 'cat_inductor': '電感',
     'cat_diode': '二極體', 'cat_transistor': '三極管/MOS', 'cat_ic': '晶片/IC',
@@ -4822,7 +4848,7 @@ const I18N = {
     'txn_no_data': 'No transactions', 'txn_all': 'All', 'txn_material': '3D Material', 'txn_component': 'Components', 'txn_board': 'Boards', 'txn_add': 'Stock In', 'txn_consume': 'Stock Out', 'txn_edit': 'Edit', 'txn_delete': 'Delete', 'txn_create': 'Create', 'backup_no_data': 'No backups', 'backup_create': 'Create Backup', 'backup_refresh': 'Refresh', 'backup_restore': 'Restore', 'backup_confirm_restore': 'Restore to this backup? Current data will be overwritten (auto backup created first)', 'backup_restored': 'Data restored, refreshing...', 'backup_restore_failed': 'Restore failed', 'backup_delete_confirm': 'Delete this backup?', 'backup_deleted': 'Backup deleted', 'backup_created': 'Backup created', 'backup_failed': 'Backup failed', 'backup_prompt_note': 'Enter backup note (optional):', 'backup_manual': 'Manual', 'backup_auto': 'Auto', 'backup_no_note': 'No note', 'backup_delete': 'Delete',
     'msg_attach_file': 'Send File', 'file_download_failed': 'File download failed', 'file_too_large': 'File too large (max 50MB)', 'file_uploading': 'Uploading file...', 'file_ready': 'File ready, type a message and send', 'file_upload_failed': 'File upload failed', 'file_default_name': 'File', 'msg_me': 'Me', 'msg_user_info': 'User Info', 'msg_admin': 'Admin', 'msg_input_placeholder': 'Type a message...', 'msg_send_failed': 'Message send failed', 'muted_msg': 'You are muted and cannot send messages', 'muted_banner': 'You are currently muted', 'muted_banner_permanent': 'You are permanently muted, cannot send messages or submit requests', 'muted_banner_temporary': 'You are muted, approximately {hours} hours remaining', 'muted_appeal_hint': 'If you disagree with the punishment, go to Report Management to submit an appeal', 'warning_banner': 'You have received a warning, please follow the rules',
     'report_tab_reports': 'Reports', 'report_tab_appeals': 'Appeals', 'report_tab_punishments': 'Punishments', 'report_view_chat': 'View Chat', 'report_chat_between': 'Between', 'report_chat_title': 'Chat Records', 'report_no_chat': 'No chat records', 'report_mute_duration_prompt': 'Enter mute duration (hours)', 'report_mute_duration_hint': '2nd: custom, 3rd: min 720h (30d), 4th: min 2160h (90d)',
-    'punish_warning': 'Warning', 'punish_mute': 'Mute', 'punish_permanent': 'Permanent Ban', 'punish_label': 'Punishment', 'punish_revoke': 'Revoke', 'punish_no_data': 'No punishments', 'punish_expired': 'Expired', 'punish_created': 'Created', 'punish_until': 'Until', 'punish_revoked': 'Punishment revoked', 'punish_revoke_confirm': 'Revoke this punishment?', 'punish_status': 'Status', 'punish_user_badge_warning': '⚠ Warning', 'punish_user_badge_mute': '🔇 Muted', 'punish_user_badge_permanent': '🚫 Permanent Ban',
+    'punish_warning': 'Warning', 'punish_mute': 'Mute', 'punish_permanent': 'Permanent Ban', 'punish_label': 'Punishment', 'punish_revoke': 'Revoke', 'punish_no_data': 'No punishments', 'punish_expired': 'Expired', 'punish_created': 'Created', 'punish_until': 'Until', 'punish_revoked': 'Punishment revoked', 'punish_revoke_confirm': 'Revoke this punishment?', 'punish_status': 'Status', 'punish_user_badge_warning': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> Warning', 'punish_user_badge_mute': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg> Muted', 'punish_user_badge_permanent': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg> Permanent Ban',
     'appeal_pending_short': 'Appealing', 'appeal_no_data': 'No appeals', 'appeal_label': 'Appeal Content', 'appeal_accept': 'Accept', 'appeal_reject': 'Reject', 'appeal_reply_prompt': 'Enter reply (optional):', 'appeal_revoke_confirm': 'Also revoke the punishment?', 'appeal_modify_reason_confirm': 'Modify the punishment reason?', 'appeal_new_reason_prompt': 'Enter new punishment reason:', 'appeal_accepted_done': 'Appeal accepted', 'appeal_rejected_done': 'Appeal rejected', 'appeal_submit': 'Submit Appeal', 'appeal_content_prompt': 'Enter your appeal content explaining your disagreement:', 'appeal_submitted': 'Appeal submitted, awaiting admin review', 'appeal_my_records': 'My Punishments', 'appeal_no_punishment': 'No punishment records',
     'th_punish': 'Punishment', 'th_status': 'Status', 'punish_none': 'None', 'punish_active': 'Active', 'punish_revoked_label': 'Revoked', 'punish_reason_label': 'Reason', 'mypunish_no_data': 'No punishment records', 'appeal_submit_btn': 'Appeal', 'appeal_submit_failed': 'Appeal submission failed', 'punish_rules_title': 'Punishment Rules', 'punish_rule_1': '1st report (valid): Warning', 'punish_rule_2': '2nd: Mute (admin custom duration)', 'punish_rule_3': '3rd: Mute at least 30 days', 'punish_rule_4': '4th: Mute at least 90 days', 'punish_rule_5': '5th: Permanent ban from messaging and warehouse operations', 'punish_appeal_hint_rule': 'If dissatisfied with the punishment, you can submit an appeal and the admin will review and decide whether to modify it',
     'report_reason_label': 'Reason', 'report_reporter': 'Reporter', 'req_detail_required': 'Please provide details', 'req_submit_failed': 'Submit failed', 'req_submitted': 'Request submitted, awaiting approval', 'req_my_records_title': 'My Request Records', 'req_no_records': 'No requests yet', 'req_action_failed': 'Action failed', 'req_approved_toast': 'Request approved', 'req_deny_reason_prompt': 'Deny reason (optional):', 'req_denied_toast': 'Request denied',
@@ -4866,7 +4892,7 @@ const I18N = {
     'msg_accept': 'Accept', 'msg_reject': 'Reject', 'msg_friend_added': 'Friend added',
     'msg_friend_rejected': 'Rejected', 'msg_friend_req_sent': 'Friend request sent',
     'msg_already_friend': 'Already friends', 'msg_self': 'This is you',
-    'msg_broadcast': '📢 Broadcast', 'msg_broadcast_title': 'Broadcast Message',
+    'msg_broadcast': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg> Broadcast', 'msg_broadcast_title': 'Broadcast Message',
     'msg_broadcast_mode': 'Send Mode', 'msg_broadcast_all_admin': 'All users (incl. admin)',
     'msg_broadcast_all_users': 'All regular users', 'msg_broadcast_custom': 'Custom UIDs (comma-separated)',
     'msg_broadcast_target_uid': 'Target UIDs (comma-separated)', 'msg_broadcast_content': 'Message',
@@ -4880,7 +4906,7 @@ const I18N = {
     'profile_account': 'Account', 'profile_uid': 'UID', 'profile_password': 'Password',
     'profile_role': 'Role', 'profile_created': 'Registered',
     'profile_edit_nickname': 'Edit Nickname', 'profile_select_avatar': 'Select Avatar',
-    'profile_upload_img': '📷 Upload Image', 'profile_save': 'Save Changes',
+    'profile_upload_img': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-camera"/></svg> Upload Image', 'profile_save': 'Save Changes',
     'profile_img_too_big': 'Image cannot exceed 5MB', 'profile_img_loaded': 'Image loaded, click Save to apply',
     'profile_avatar_too_big': 'Avatar image too large, please choose a smaller one',
     'profile_input_nickname': 'Enter new nickname',
@@ -4946,7 +4972,7 @@ const I18N = {
     'req_type_board_add': 'Board - Add', 'req_type_board_edit': 'Board - Edit',
     'req_type_board_del': 'Board - Delete', 'req_type_light': 'Light Control', 'req_type_other': 'Other',
     'sensor_temp': 'Temp', 'sensor_humi': 'Humidity', 'sensor_light': 'Light',
-    'sensor_aqi': 'Air Quality', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': 'Corridor', 'door_label': '🚪 Main Entrance', 'lab_status_live': 'Live', 'lab_status_waiting': 'Waiting', 'lab_status_stale': '{n}m ago', 'lab_status_offline': 'Offline',
+    'sensor_aqi': 'Air Quality', 'sensor_tvoc': 'TVOC', 'sensor_eco2': 'eCO2', 'corridor': 'Corridor', 'door_label': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-door"/></svg> Main Entrance', 'lab_status_live': 'Live', 'lab_status_waiting': 'Waiting', 'lab_status_stale': '{n}m ago', 'lab_status_offline': 'Offline',
     'mat_resin': 'Resin', 'mat_nylon': 'Nylon', 'mat_other': 'Other',
     'cat_resistor': 'Resistor', 'cat_capacitor': 'Capacitor', 'cat_inductor': 'Inductor',
     'cat_diode': 'Diode', 'cat_transistor': 'Transistor/MOS', 'cat_ic': 'Chip/IC',
@@ -5037,7 +5063,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.9.3]';
+    document.title = t('app_name') + ' [v2.9.4]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -5046,6 +5072,7 @@ function applyI18n() {
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.15/dist/hls.min.js"></script>
 </head>
 <body>
+<svg id="miSprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol><symbol id="i-lab" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 3l8.5 7.5"/><path d="M5.5 9.6V21h13V9.6"/><path d="M9.8 21v-5.4h4.4V21"/></symbol><symbol id="i-print3d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.8 20.5 7.5v9L12 21.2 3.5 16.5v-9z"/><path d="M3.5 7.5 12 12.1l8.5-4.6"/><path d="M12 12.1v9.1"/></symbol><symbol id="i-warehouse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7.2 12 3l8.5 4.2v9.6L12 21l-8.5-4.2z"/><path d="M7.8 9.3 12 11.4l4.2-2.1"/></symbol><symbol id="i-profile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.2" r="4"/><path d="M4.6 20.6a7.4 7.4 0 0 1 14.8 0"/></symbol><symbol id="i-messages" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.2"/><path d="m3.9 7 8.1 6 8.1-6"/></symbol><symbol id="i-scale" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v15.6"/><path d="M6.5 20.2h11"/><path d="M12 6.6 5.4 8.2"/><path d="M12 6.6l6.6 1.6"/><path d="M3.2 14.4 5.4 8.2l2.2 6.2a2.6 2.6 0 0 1-4.4 0z"/><path d="M15.4 14.4l2.2-6.2 2.2 6.2a2.6 2.6 0 0 1-4.4 0z"/></symbol><symbol id="i-forum" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.8h16v11.2H9.6L4 20z"/><path d="M8 9h8"/><path d="M8 12.4h5"/></symbol><symbol id="i-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 7.2h16.8"/><path d="M3.6 16.8h16.8"/><circle cx="8.4" cy="7.2" r="2.4"/><circle cx="15.2" cy="16.8" r="2.4"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.6" cy="8.4" r="3.4"/><path d="M3 19.8a6.6 6.6 0 0 1 13.2 0"/><path d="M16.4 5.4a3.4 3.4 0 0 1 0 6.2"/><path d="M18.4 19.8a6.6 6.6 0 0 0-2.2-4.6"/></symbol><symbol id="i-checkSquare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.6" y="3.6" width="16.8" height="16.8" rx="3"/><path d="m8.2 12.2 2.8 2.8 4.8-5.6"/></symbol><symbol id="i-warnTri" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 21.4 20H2.6z"/><path d="M12 9.2v4.4"/><path d="M12 16.6h.01"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 9.6v4.8h3.4l6.4 4V5.6l-6.4 4z"/><path d="M17.2 8.4a4.6 4.6 0 0 1 0 7.2"/></symbol><symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v9.4"/><path d="m8 9.2 4 4 4-4"/><path d="M4 16.6v3.4h16v-3.4"/></symbol><symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.4h16"/><path d="M4 12h16"/><path d="M4 17.6h16"/><circle cx="8.4" cy="6.4" r="1.6"/><circle cx="15.6" cy="12" r="1.6"/><circle cx="10.6" cy="17.6" r="1.6"/></symbol><symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3.6 9 8.4-4.4L20.4 9 12 13.4z"/><path d="m3.6 14.4 8.4 4.4 8.4-4.4"/></symbol><symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="4.4" width="18.4" height="12" rx="2"/><path d="M9 20.4h6"/><path d="M12 16.4v4"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.8 18.2h2.4"/></symbol><symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6a2.4 2.4 0 0 1 2.4 2.4v7.9a4.6 4.6 0 1 1-4.8 0V6A2.4 2.4 0 0 1 12 3.6z"/><path d="M12 9.4v6.2"/></symbol><symbol id="i-drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.4 4 5.6 6.9 5.6 9.8a5.6 5.6 0 0 1-11.2 0c0-2.9 2.2-5.8 5.6-9.8z"/></symbol><symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4 17 7M7 17l-1.6 1.6"/></symbol><symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.4A8.6 8.6 0 0 1 9.6 3.8 8.8 8.8 0 1 0 20.2 14.4z"/></symbol><symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 3.6C10.4 3.2 4.2 7.4 4.2 14a5 5 0 0 0 8.7 3.4C18 14.2 20 9.6 20.4 3.6z"/><path d="M4.4 20.4C7 16.6 11 13.6 16.2 12"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7.4 18.4a4.2 4.2 0 0 1-.5-8.4 5.4 5.4 0 0 1 10.3 1.1 3.7 3.7 0 0 1-.6 7.3z"/></symbol><symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 20.4V10l5.2 3v-3l5.2 3v-3l5.2 3v7.4z"/><path d="M6.4 15.8h1.6M11 15.8h1.6"/></symbol><symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4v5.2h3.4l5.2 4V5.4l-5.2 4z"/><path d="M16 8.6a4.8 4.8 0 0 1 0 6.8"/><path d="M18.8 6a8.6 8.6 0 0 1 0 12"/></symbol><symbol id="i-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.4v5.2h3.4l5.2 4V5.4l-5.2 4z"/><path d="m16 9.4 4.8 5.2M20.8 9.4 16 14.6"/></symbol><symbol id="i-haze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.4h9a2.6 2.6 0 1 0-2.6-3.8"/><path d="M3 13h13a2.6 2.6 0 1 1-2.6 3.8"/><path d="M4.6 17.6H12"/></symbol><symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 3.4h4.8"/><path d="M10.2 3.4v6L4.8 18.6A1.8 1.8 0 0 0 6.4 21h11.2a1.8 1.8 0 0 0 1.6-2.4l-5.4-9.2v-6"/><path d="M7.4 15.4h9.2"/></symbol><symbol id="i-wind" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.4h11a3 3 0 1 0-3-4"/><path d="M3.4 12.6h14.4a3 3 0 1 1-3 4"/><path d="M3.4 16.8h7.4"/></symbol><symbol id="i-swirl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12a3 3 0 1 0 3 3"/><path d="M12 6.2a6.6 6.6 0 0 1 6.6 6.6"/><path d="M12 2.2a10.5 10.5 0 0 1 10.5 10.5"/></symbol><symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m15.4 8.6-2 6.2-6.2 2 2-6.2z"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M13.4 2.8 5.6 13.6h5.6l-.6 7.6 7.8-10.8h-5.6z"/></symbol><symbol id="i-plug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.4v5M15 3.4v5"/><path d="M6.6 8.4h10.8v3.4a5.4 5.4 0 0 1-10.8 0z"/><path d="M12 17.2v3.4"/></symbol><symbol id="i-signal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.2v15.6"/><path d="M6.8 8.2a7 7 0 0 0 0 7.6"/><path d="M17.2 8.2a7 7 0 0 1 0 7.6"/><path d="M4.6 5.6a11 11 0 0 0 0 12.8"/><path d="M19.4 5.6a11 11 0 0 1 0 12.8"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 12a8.4 8.4 0 1 1-2.6-6"/><path d="M20.6 4.4v5.2h-5.2"/></symbol><symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="m4.2 7.4 15.6 9"/><path d="m19.8 7.4-15.6 9"/></symbol><symbol id="i-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 17.6 9 11.8l4 4 7.6-9.4"/><path d="M15.4 6.4h5.2v5.2"/></symbol><symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3.4 6.6 5.6-2.6 6 2.6 5.6-2.6v13.4l-5.6 2.6-6-2.6-5.6 2.6z"/><path d="M9 4v13.4M15 6.6V20"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4.6a4 4 0 0 1-8 0z"/><path d="M8 5.4H4.6v1.8A3.6 3.6 0 0 0 8 10.8"/><path d="M16 5.4h3.4v1.8A3.6 3.6 0 0 1 16 10.8"/><path d="M12 12.6V17"/><path d="M8.4 20.4h7.2"/></symbol><symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4c3.6 3.2 5.4 5.8 5.4 8.4a5.4 5.4 0 0 1-10.8 0c0-1.6.6-3 1.8-4.4.4 1.4 1 2.2 2 2.6.4-2.4.8-4.2 1.6-6.6z"/></symbol><symbol id="i-attach" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 7.4 9.2 14.8a2.6 2.6 0 0 0 3.6 3.6l7.4-7.4a4.6 4.6 0 0 0-6.6-6.6l-7.4 7.4a6.6 6.6 0 0 0 9.4 9.4l6.2-6.2"/></symbol><symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m15.8 15.8 4.6 4.6"/></symbol><symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 8.4h3.2l1.6-2.4h7.6l1.6 2.4h3.2v11H3.4z"/><circle cx="12" cy="13.8" r="3.4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4.6" y="10.4" width="14.8" height="9.8" rx="2.2"/><path d="M8.2 10.4V7.6a3.8 3.8 0 0 1 7.6 0v2.8"/></symbol><symbol id="i-keyboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.2"/><path d="M6.6 10.2h.01M9.8 10.2h.01M13 10.2h.01M16.2 10.2h.01M6.6 13.6h.01M9.8 13.6h.01M13 13.6h.01M16.2 13.6h.01"/><path d="M8.8 16.6h6.4"/></symbol><symbol id="i-door" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5.4 20.6V3.4h11.2v17.2"/><path d="M16.6 3.4h2v17.2"/><path d="M13.2 12h.01"/></symbol><symbol id="i-board" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.4"/><rect x="8" y="8" width="8" height="8" rx="1.4"/><path d="M8 2.4v1.6M16 2.4v1.6M8 20v1.6M16 20v1.6"/></symbol><symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.4 12S6 5.8 12 5.8 21.6 12 21.6 12 18 18.2 12 18.2 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4c-1.4-1.2-8.6-6.4-8.6-11a4.6 4.6 0 0 1 8.6-2.6 4.6 4.6 0 0 1 8.6 2.6c0 4.6-7.2 9.8-8.6 11z"/></symbol><symbol id="i-hourglass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.4h10"/><path d="M7 20.6h10"/><path d="M8 3.4v3.2c0 2.4 4 3.6 4 5.4s-4 3-4 5.4v3.2"/><path d="M16 3.4v3.2c0 2.4-4 3.6-4 5.4s4 3 4 5.4v3.2"/></symbol><symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.4h9.4l4 4v13.2H6z"/><path d="M15.4 3.4v4.2h4"/><path d="M9 12h7M9 15.4h7"/></symbol><symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 6.6h15.2"/><path d="M9.2 6.6V4.2h5.6v2.4"/><path d="M6.6 6.6 7.6 20.4h8.8l1-13.8"/><path d="M10.4 10.4v6.4M13.6 10.4v6.4"/></symbol><symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.6 13.2a3.6 3.6 0 0 0 5.2 0l2.8-2.8a3.8 3.8 0 0 0-5.4-5.4l-1.4 1.4"/><path d="M14.4 10.8a3.6 3.6 0 0 0-5.2 0l-2.8 2.8a3.8 3.8 0 0 0 5.4 5.4l1.4-1.4"/></symbol><symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 16.8V11a5.4 5.4 0 0 1 10.8 0v5.8l1.6 2.4H5z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol><symbol id="i-power" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4v9"/><path d="M17.6 6.4a8 8 0 1 1-11.2 0"/></symbol><symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.4 19.6 5 15.2 16.4 3.8l4.8 4.8L9.8 20z"/><path d="m14.8 5.4 4.8 4.8"/></symbol><symbol id="i-palette" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2c1.4 0 2-1 2-2s-.6-2 .6-2h2.4a3.6 3.6 0 0 0 3.6-3.6c0-5.2-4-9.6-8.6-9.6z"/><circle cx="8.6" cy="9" r="1.3"/><circle cx="12" cy="7.4" r="1.3"/><circle cx="15.4" cy="9.4" r="1.3"/></symbol><symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2 13.8 9 19.6 10.8 13.8 12.6 12 18.4 10.2 12.6 4.4 10.8 10.2 9z"/><path d="M19 16.4v3.4M17.3 18.1h3.4"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2"/><path d="M12 3.4c2.4 2.4 3.6 5.4 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.4-3.6-8.6S9.6 5.8 12 3.4z"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.6v-7.8"/><path d="M12 12.8C12 9.4 9.4 7 6 7c0 3.4 2.6 5.8 6 5.8z"/><path d="M12 12.8c0-2.8 2.2-4.8 5.2-4.8 0 2.8-2.2 4.8-5.2 4.8z"/></symbol><symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2.4"/><path d="m4 12 6-6M12 20l8-8"/></symbol><symbol id="i-rainbow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 17.6a8.6 8.6 0 0 1 17.2 0"/><path d="M7 17.6a5 5 0 0 1 10 0"/><path d="M10.6 17.6a1.4 1.4 0 0 1 2.8 0"/></symbol><symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.4"/><circle cx="12" cy="12" r="1"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.6 4.6c3 1 4.6 3.4 4.8 6.8l-8 8-4.2-4.2 8-8z"/><path d="M6.8 15.4 4 18.2"/><path d="M9.4 20.2l1.4-3.4"/><circle cx="15.4" cy="8.6" r="1.6"/></symbol><symbol id="i-puzzle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><circle cx="16.5" cy="16.5" r="3.4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12.6" r="7.4"/><path d="M12 9v4l2.6 1.6"/><path d="M9.4 2.8h5.2"/></symbol><symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7.4" y="5" width="3.4" height="14" rx="1.2"/><rect x="13.2" y="5" width="3.4" height="14" rx="1.2"/></symbol><symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4.8 19.4 12 8 19.2z"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.6 12.6 4.8 4.8 9.8-11"/></symbol><symbol id="i-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="m5.8 5.8 12.4 12.4"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.4 3.4h5.2l-1 6 3 3.4H6.2l3-3.4z"/><path d="M12 12.8v7.8"/></symbol><symbol id="i-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 21 7.6v2.6H3V7.6z"/><path d="M5 10.2v9.2h14v-9.2"/><path d="M12 10.2v3"/></symbol><symbol id="i-grad" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2.8 8.8 9.2-4.4 9.2 4.4L12 13.2z"/><path d="M6.6 10.6v4.8c0 1.6 2.4 2.8 5.4 2.8s5.4-1.2 5.4-2.8v-4.8"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.4" width="18" height="12" rx="2.2"/><path d="M9 7.4V5.2h6v2.2"/><path d="M3 12.4h18"/></symbol><symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.4 19.6 6v6.2c0 4.2-3.2 7.4-7.6 8.6-4.4-1.2-7.6-4.4-7.6-8.6V6z"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17.4V15a5.4 5.4 0 1 1 6 0v2.4z"/><path d="M9.6 20.4h4.8"/></symbol><symbol id="i-halfCircle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.6"/><path d="M12 3.4a8.6 8.6 0 0 0 0 17.2z" fill="currentColor" stroke="none"/></symbol><symbol id="i-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4" fill="currentColor" stroke="none"/></symbol><symbol id="i-heartFill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.4c-1.4-1.2-8.6-6.4-8.6-11a4.6 4.6 0 0 1 8.6-2.6 4.6 4.6 0 0 1 8.6 2.6c0 4.6-7.2 9.8-8.6 11z" fill="currentColor" stroke="none"/></symbol></svg>
 <div class="scanline"></div>
 
 <!-- 壁纸层 -->
@@ -5120,13 +5147,13 @@ function applyI18n() {
     <span class="db-sep"></span>
     <span class="db-note">本頁資料均在本機模擬產生，不會連線或寫入正式系統 — 可放心點擊操作</span>
     <span class="db-stat" id="demoStat">已模擬 0 次請求</span>
-    <span class="db-clock" id="demoClock">⏱ 00:00</span>
+    <span class="db-clock" id="demoClock"><svg class="mi" viewBox="0 0 24 24"><use href="#i-clock"/></svg> 00:00</span>
     <span class="db-tour" id="demoTourLabel"></span>
     <span class="db-actions">
-      <button class="db-btn" id="demoTourBtn" data-demo-act="tour">▶ 開始導覽</button>
+      <button class="db-btn" id="demoTourBtn" data-demo-act="tour"><svg class="mi" viewBox="0 0 24 24"><use href="#i-play"/></svg> 開始導覽</button>
       <button class="db-btn" data-demo-act="reset">↻ 重播數據</button>
-      <button class="db-btn" data-demo-act="bigscreen">🖥️ 大屏</button>
-      <button class="db-btn exit" data-demo-act="exit">✕ 結束演示</button>
+      <button class="db-btn" data-demo-act="bigscreen"><svg class="mi" viewBox="0 0 24 24"><use href="#i-monitor"/></svg> 大屏</button>
+      <button class="db-btn exit" data-demo-act="exit"><svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg> 結束演示</button>
     </span>
   </div>
   <!-- Top Bar -->
@@ -5134,7 +5161,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.9.3<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.9.4<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -5151,7 +5178,7 @@ function applyI18n() {
       <div class="tb-group">
         <button class="trae-icon-btn" id="msgBtn"><span data-i18n="nav_messages">站内信</span><span id="msgBadge" style="display:none;background:var(--danger);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;min-width:16px;text-align:center;font-weight:700;line-height:1.5">0</span></button>
         <div style="position:relative;display:inline-flex;align-items:center">
-          <button class="trae-icon-btn" id="notifyBtn" title="通知中心" data-i18n-title="notify_center"><span>🔔</span><span id="notifyBadge" style="display:none;background:var(--danger);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;min-width:16px;text-align:center;font-weight:700;line-height:1.5">0</span></button>
+          <button class="trae-icon-btn" id="notifyBtn" title="通知中心" data-i18n-title="notify_center"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-bell"/></svg></span><span id="notifyBadge" style="display:none;background:var(--danger);color:#fff;border-radius:10px;font-size:10px;padding:1px 6px;min-width:16px;text-align:center;font-weight:700;line-height:1.5">0</span></button>
           <div id="notifyDropdown" class="notify-dropdown" style="display:none">
             <div class="notify-header">
               <span class="notify-header-title" data-i18n="notify_center">通知中心</span>
@@ -5174,8 +5201,8 @@ function applyI18n() {
           <div class="toggle-clouds"><span></span><span></span></div>
           <div class="toggle-stars"><span></span><span></span><span></span><span></span><span></span></div>
           <div class="toggle-circle">
-            <span class="sun-icon">☀</span>
-            <span class="moon-icon">🌙</span>
+            <span class="sun-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span>
+            <span class="moon-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
           </div>
         </button>
         <div style="position:relative;display:inline-flex;align-items:center">
@@ -5186,7 +5213,7 @@ function applyI18n() {
             <div class="lang-option" data-lang="en" style="padding:9px 16px;cursor:pointer;font-size:14px;transition:var(--transition)">English</div>
           </div>
         </div>
-        <button class="trae-icon-btn" id="shortcutHelpBtn" title="快捷键" data-i18n-title="shortcut_help" style="font-size:14px">⌨️</button>
+        <button class="trae-icon-btn" id="shortcutHelpBtn" title="快捷键" data-i18n-title="shortcut_help" style="font-size:14px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-keyboard"/></svg></button>
       </div>
     </div>
   </div>
@@ -5209,13 +5236,13 @@ function applyI18n() {
       </div>
       <!-- User info bottom-left -->
       <div class="trae-user" id="traeUser">
-        <div class="trae-user-avatar" id="traeUserAvatar">👤</div>
+        <div class="trae-user-avatar" id="traeUserAvatar"><svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg></div>
         <div class="trae-user-info">
           <div class="trae-user-name" id="traeUserName">User</div>
           <div class="trae-user-uid" id="traeUserUid">UID: -----</div>
         </div>
         <div class="trae-user-actions">
-          <button class="trae-user-btn" id="logoutBtn" title="退出" data-i18n-title="nav_logout">⏻</button>
+          <button class="trae-user-btn" id="logoutBtn" title="退出" data-i18n-title="nav_logout"><svg class="mi" viewBox="0 0 24 24"><use href="#i-power"/></svg></button>
         </div>
       </div>
     </div>
@@ -5462,7 +5489,7 @@ function applyI18n() {
         <div id="friendReqList" style="max-height:120px;overflow-y:auto"></div>
         <div id="contactList" style="flex:1;overflow-y:auto;padding:4px 0"></div>
         <div style="padding:8px 12px;border-top:1px solid rgba(226,232,240,.4);display:flex;gap:6px">
-          <button class="nav-btn admin-only flex" id="broadcastBtn" style="flex:1;justify-content:center" data-i18n="msg_broadcast">📢 群发</button>
+          <button class="nav-btn admin-only flex" id="broadcastBtn" style="flex:1;justify-content:center" data-i18n="msg_broadcast"><svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg> 群发</button>
           <button class="nav-btn flex" id="createGroupInlineBtn" style="flex:1;justify-content:center" data-i18n="group_create">+ 群组</button>
         </div>
       </div>
@@ -5474,7 +5501,7 @@ function applyI18n() {
         <div id="chatInputBar" style="padding:12px 16px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;background:var(--bg2)">
           <input id="chatInput" type="text" placeholder="输入消息..." data-i18n-ph="msg_input_placeholder" style="flex:1;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-xs);padding:10px 14px;font-size:14px;outline:none" disabled>
           <input type="file" id="chatFileInput" style="display:none">
-          <button class="trae-icon-btn" id="attachFileBtn" title="发送文件" data-i18n-title="msg_attach_file" disabled>📎</button>
+          <button class="trae-icon-btn" id="attachFileBtn" title="发送文件" data-i18n-title="msg_attach_file" disabled><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg></button>
           <button class="nav-btn active" id="sendMsgBtn" disabled data-i18n="send">发送</button>
         </div>
       </div>
@@ -5487,13 +5514,13 @@ function applyI18n() {
       <div class="panel-title" data-i18n="panel_forum" style="margin-bottom:0">论坛</div>
       <div style="display:flex;gap:8px;align-items:center">
         <button class="nav-btn" id="forumRefreshBtn">↻ <span data-i18n="forum_refresh">刷新</span></button>
-        <button class="nav-btn active" id="createPostBtn">✏️ <span data-i18n="forum_create">发帖</span></button>
+        <button class="nav-btn active" id="createPostBtn"><svg class="mi" viewBox="0 0 24 24"><use href="#i-pencil"/></svg> <span data-i18n="forum_create">发帖</span></button>
       </div>
     </div>
     <div class="forum-stats" id="forumStats"></div>
     <div class="forum-toolbar">
       <div class="forum-search">
-        <span style="font-size:12px;opacity:.6">🔍</span>
+        <span style="font-size:12px;opacity:.6"><svg class="mi" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
         <input type="text" id="forumSearch" data-i18n-ph="forum_search_ph" placeholder="搜索标题、内容或作者...">
         <button class="forum-search-clear" id="forumSearchClear" data-i18n-title="forum_search_clear" title="清除">×</button>
       </div>
@@ -5542,13 +5569,13 @@ function applyI18n() {
           <button type="button" class="forum-fmt-btn" data-fmt="bold" data-i18n-title="forum_fmt_bold" title="粗体"><b>B</b></button>
           <button type="button" class="forum-fmt-btn" data-fmt="code" data-i18n-title="forum_fmt_code" title="代码">&lt;/&gt;</button>
           <button type="button" class="forum-fmt-btn" data-fmt="list" data-i18n-title="forum_fmt_list" title="列表">• 列表</button>
-          <button type="button" class="forum-fmt-btn" data-fmt="link" data-i18n-title="forum_fmt_link" title="链接">🔗</button>
+          <button type="button" class="forum-fmt-btn" data-fmt="link" data-i18n-title="forum_fmt_link" title="链接"><svg class="mi" viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
           <span style="flex:1"></span>
           <span style="font-size:11px;color:var(--muted)" data-i18n="forum_md_hint">支持 **粗体** / `代码`</span>
         </div>
         <textarea id="postContent" rows="7" style="width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:transparent;color:var(--fg);font-family:var(--font);font-size:14px;resize:vertical" data-i18n-ph="forum_content_ph"></textarea>
       </div>
-      <div class="forum-draft-hint" id="postDraftHint" style="margin-bottom:10px">📝 <span data-i18n="forum_draft_hint">已自动保存草稿</span>
+      <div class="forum-draft-hint" id="postDraftHint" style="margin-bottom:10px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-forum"/></svg> <span data-i18n="forum_draft_hint">已自动保存草稿</span>
         <button type="button" class="nav-btn" id="postDraftClear" style="padding:1px 8px;font-size:11px" data-i18n="forum_draft_clear">丢弃</button>
       </div>
       <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -5624,14 +5651,14 @@ function applyI18n() {
           <div class="toggle-clouds"><span></span><span></span></div>
           <div class="toggle-stars"><span></span><span></span><span></span><span></span><span></span></div>
           <div class="toggle-circle">
-            <span class="sun-icon">☀</span>
-            <span class="moon-icon">🌙</span>
+            <span class="sun-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-sun"/></svg></span>
+            <span class="moon-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-moon"/></svg></span>
           </div>
         </button>
       </div>
       <!-- v2.5 外观模式：浅色 / 深色 / 跟随系统 -->
       <div class="pref-row">
-        <span class="pref-row-label"><span>🎨</span><span data-i18n="settings_theme_mode">外观模式</span></span>
+        <span class="pref-row-label"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-palette"/></svg></span><span data-i18n="settings_theme_mode">外观模式</span></span>
         <div class="pref-seg" id="themeModeSeg">
           <button class="pref-seg-btn" data-mode="light" data-i18n="settings_light">浅色</button>
           <button class="pref-seg-btn" data-mode="dark" data-i18n="settings_dark">深色</button>
@@ -5718,7 +5745,7 @@ function applyI18n() {
       </div>
       <!-- v2.5.1 动画效果开关 -->
       <div class="pref-row">
-        <span class="pref-row-label"><span>✨</span><span data-i18n="settings_motion">动画效果</span></span>
+        <span class="pref-row-label"><span><svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg></span><span data-i18n="settings_motion">动画效果</span></span>
         <div class="pref-seg" id="motionSeg">
           <button class="pref-seg-btn" data-motion-val="on" data-i18n="motion_on">开启</button>
           <button class="pref-seg-btn" data-motion-val="off" data-i18n="motion_off">关闭</button>
@@ -5785,7 +5812,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:14px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.9.3</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.9.4</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -5952,7 +5979,7 @@ function applyI18n() {
 <!-- 广播横幅 -->
 <div id="broadcastBanner" style="display:none;position:fixed;top:0;left:0;width:100%;z-index:9998;background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:12px 24px;box-shadow:0 4px 12px rgba(0,0,0,0.15);align-items:center;justify-content:space-between;gap:16px">
   <div style="display:flex;align-items:center;gap:12px;flex:1;min-width:0">
-    <span style="font-size:20px;flex-shrink:0">📢</span>
+    <span style="font-size:20px;flex-shrink:0"><svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg></span>
     <div style="min-width:0;flex:1">
       <div id="bannerSender" style="font-size:12px;opacity:0.85;font-weight:500" data-i18n="msg_admin">管理员</div>
       <div id="bannerContent" style="font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis"></div>
@@ -6426,7 +6453,7 @@ function applyI18n() {
       const title = item.title || t('notice_no_title');
       const preview = (item.content || '').substring(0, 100);
       const time = formatNoticeTime(item.updated);
-      const pinned = item.pinned ? '📌 ' : '';
+      const pinned = item.pinned ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-pin"/></svg> ' : '';
       return `<div class="login-notice-item" data-idx="${i}">
         <div style="font-size:14px;font-weight:600;color:var(--fg);margin-bottom:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${pinned}${escapeHtml(title)}</div>
         <div style="font-size:11px;color:var(--fg-dim);line-height:1.5;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical">${escapeHtml(preview)}</div>
@@ -6479,10 +6506,10 @@ function applyI18n() {
     modal.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border-light)">
         <div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0">
-          <span style="font-size:20px;flex-shrink:0">${type === 'announcement' ? '📢' : '📋'}</span>
+          <span style="font-size:20px;flex-shrink:0">${type === 'announcement' ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg>' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-list"/></svg>'}</span>
           <span style="font-size:16px;font-weight:700;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(titleText)}</span>
         </div>
-        <button id="noticeDetailClose" style="width:32px;height:32px;border:none;background:var(--bg-soft);border-radius:var(--radius-xs);cursor:pointer;font-size:16px;color:var(--fg-light);display:flex;align-items:center;justify-content:center;transition:var(--transition);font-family:var(--font);flex-shrink:0">✕</button>
+        <button id="noticeDetailClose" style="width:32px;height:32px;border:none;background:var(--bg-soft);border-radius:var(--radius-xs);cursor:pointer;font-size:16px;color:var(--fg-light);display:flex;align-items:center;justify-content:center;transition:var(--transition);font-family:var(--font);flex-shrink:0"><svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
       </div>
       <div style="flex:1;overflow-y:auto;font-size:14px;color:var(--fg-dim);line-height:1.85;white-space:pre-wrap;word-break:break-word;padding:4px 4px 12px 0">${escapeHtml(item.content || '')}</div>
       ${metaStr ? `<div style="font-size:11px;color:var(--fg-light);text-align:right;padding-top:10px;border-top:1px solid var(--border-light)">${metaStr}</div>` : ''}
@@ -6600,7 +6627,7 @@ function applyI18n() {
         const title = item.title || t('notice_no_title');
         const preview = (item.content || '').substring(0, 120);
         const time = formatNoticeTime(item.updated);
-        const pinned = item.pinned ? '📌 ' : '';
+        const pinned = item.pinned ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-pin"/></svg> ' : '';
         return `<div style="padding:10px 12px;border:1px solid var(--border-light);border-radius:var(--radius-xs);margin-bottom:8px;background:var(--bg2)">
           <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
             <div style="flex:1;min-width:0">
@@ -6792,27 +6819,27 @@ function applyI18n() {
   // ===================== TRAE-STYLE NAVIGATION =====================
   const SIDEBAR_CONFIG = {
     lab: [
-      { id: 'dashboard', icon: '📊', label: 'nav_dashboard' },
-      { id: 'lab', icon: '🏠', label: 'nav_lab' },
+      { id: 'dashboard', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg>', label: 'nav_dashboard' },
+      { id: 'lab', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg>', label: 'nav_lab' },
     ],
     inventory: [
-      { id: 'print3d', icon: '🧵', label: 'nav_3d' },
-      { id: 'warehouse', icon: '📦', label: 'nav_warehouse' },
+      { id: 'print3d', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg>', label: 'nav_3d' },
+      { id: 'warehouse', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>', label: 'nav_warehouse' },
     ],
     user: [
-      { id: 'profile', icon: '👤', label: 'nav_profile' },
-      { id: 'messages', icon: '💬', label: 'nav_messages', badgeId: 'msgBadge' },
-      { id: 'mypunish', icon: '⚖️', label: 'nav_mypunish' },
-      { id: 'forum', icon: '📝', label: 'nav_forum' },
-      { id: 'settings', icon: '⚙️', label: 'nav_settings' },
+      { id: 'profile', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>', label: 'nav_profile' },
+      { id: 'messages', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>', label: 'nav_messages', badgeId: 'msgBadge' },
+      { id: 'mypunish', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-scale"/></svg>', label: 'nav_mypunish' },
+      { id: 'forum', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-forum"/></svg>', label: 'nav_forum' },
+      { id: 'settings', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-settings"/></svg>', label: 'nav_settings' },
     ],
     admin: [
-      { id: 'users', icon: '👥', label: 'nav_users' },
-      { id: 'approval', icon: '✅', label: 'nav_approval', badgeId: 'reqBadge' },
-      { id: 'reports', icon: '🚨', label: 'nav_reports' },
-      { id: 'notice', icon: '📢', label: 'nav_notice' },
-      { id: 'backup', icon: '💾', label: 'nav_backup' },
-      { id: 'transactions', icon: '📋', label: 'nav_transactions' },
+      { id: 'users', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg>', label: 'nav_users' },
+      { id: 'approval', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-checkSquare"/></svg>', label: 'nav_approval', badgeId: 'reqBadge' },
+      { id: 'reports', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg>', label: 'nav_reports' },
+      { id: 'notice', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg>', label: 'nav_notice' },
+      { id: 'backup', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-download"/></svg>', label: 'nav_backup' },
+      { id: 'transactions', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-list"/></svg>', label: 'nav_transactions' },
     ],
   };
 
@@ -6941,19 +6968,19 @@ function applyI18n() {
       </div>
       <div class="sensor-primary">
         <div class="sp-item">
-          <span class="sp-label"><i class="sp-icon">🌡</i>${t('sensor_temp')}</span>
+          <span class="sp-label"><i class="sp-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-temp"/></svg></i>${t('sensor_temp')}</span>
           <span class="sp-val" data-k="temp"><span class="sv-num">--</span><span class="sv-unit">°C</span></span>
         </div>
         <div class="sp-item">
-          <span class="sp-label"><i class="sp-icon">💧</i>${t('sensor_humi')}</span>
+          <span class="sp-label"><i class="sp-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-drop"/></svg></i>${t('sensor_humi')}</span>
           <span class="sp-val" data-k="humi"><span class="sv-num">--</span><span class="sv-unit">%</span></span>
         </div>
       </div>
       <div class="sensor-grid">
-        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon">💡</i>${t('sensor_light')}</span><span class="sc-val" data-k="light" title="raw: --"><span class="sv-num">--</span><span class="sv-unit">%</span></span></div>
-        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon">🍃</i>${t('sensor_aqi')}</span><span class="sc-val" data-k="aqi"><span class="sv-num">--</span></span></div>
-        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon">☁️</i>${t('sensor_tvoc')}</span><span class="sc-val" data-k="tvoc"><span class="sv-num">--</span><span class="sv-unit">ppb</span></span></div>
-        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon">🏭</i>${t('sensor_eco2')}</span><span class="sc-val" data-k="eco2"><span class="sv-num">--</span><span class="sv-unit">ppm</span></span></div>
+        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-bulb"/></svg></i>${t('sensor_light')}</span><span class="sc-val" data-k="light" title="raw: --"><span class="sv-num">--</span><span class="sv-unit">%</span></span></div>
+        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-leaf"/></svg></i>${t('sensor_aqi')}</span><span class="sc-val" data-k="aqi"><span class="sv-num">--</span></span></div>
+        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-cloud"/></svg></i>${t('sensor_tvoc')}</span><span class="sc-val" data-k="tvoc"><span class="sv-num">--</span><span class="sv-unit">ppb</span></span></div>
+        <div class="sensor-cell"><span class="sc-label"><i class="sc-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-factory"/></svg></i>${t('sensor_eco2')}</span><span class="sc-val" data-k="eco2"><span class="sv-num">--</span><span class="sv-unit">ppm</span></span></div>
       </div>
       <div class="light-bar" id="lb-${r.id}"></div>
     `;
@@ -7181,7 +7208,7 @@ function applyI18n() {
 
       const doorLabel = document.createElement('div');
       doorLabel.className = 'lab-door';
-      doorLabel.textContent = t('door_label');
+      doorLabel.innerHTML = t('door_label');
       grid.appendChild(doorLabel);
     }
 
@@ -7232,7 +7259,7 @@ function applyI18n() {
     if (!isAdmin) {
       const ro = document.createElement('span');
       ro.className = 'light-readonly';
-      ro.textContent = '🔒 只读';
+      ro.innerHTML = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-lock"/></svg> 只读';
       bar.appendChild(ro);
     }
   }
@@ -8122,7 +8149,7 @@ function applyI18n() {
       return `<tr>
       <td>${u.name}</td>
       <td><span style="font-family:monospace;color:var(--accent);font-weight:600">${u.uid || '-'}</span></td>
-      <td>${u.avatar && u.avatar.startsWith('data:') ? `<img src="${u.avatar}" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:middle">` : (u.avatar || '👤')} ${u.nickname || u.name}</td>
+      <td>${u.avatar && u.avatar.startsWith('data:') ? `<img src="${u.avatar}" style="width:24px;height:24px;border-radius:6px;object-fit:cover;vertical-align:middle">` : (u.avatar || '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>')} ${u.nickname || u.name}</td>
       <td>${olCellHtml}</td>
       <td>${isAdmin ? `<span style="font-family:monospace;color:var(--accent)">${u.pass || '-'}</span>` : '<span style="color:var(--muted)">******</span>'}</td>
       <td>${u.role === 'admin' ? t('role_admin') : t('role_user')}</td>
@@ -8680,7 +8707,7 @@ function applyI18n() {
             <div class="profile-field"><div class="label">${t('profile_role')}</div><div class="value">${roleText}</div></div>
           </div>
           <div class="profile-security">
-            <span class="ico">🔒</span>
+            <span class="ico"><svg class="mi" viewBox="0 0 24 24"><use href="#i-lock"/></svg></span>
             <span class="txt">${t('profile_security_tip')}</span>
           </div>
         </section>
@@ -8870,18 +8897,18 @@ function applyI18n() {
     const p = r.punishments[0]; // 最新的活跃处罚
     let icon, msg, isMuted = false;
     if (p.type === 'permanent') {
-      icon = '🚫';
+      icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg>';
       msg = t('muted_banner_permanent');
       isMuted = true;
       myMuteStatus = { type: 'permanent' };
     } else if (p.type === 'mute') {
-      icon = '🔇';
+      icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg>';
       const remainHours = p.until ? Math.ceil((p.until - Date.now()) / 3600000) : 0;
       msg = t('muted_banner_temporary', { hours: remainHours });
       isMuted = true;
       myMuteStatus = { type: 'mute', until: p.until, hours: remainHours };
     } else {
-      icon = '⚠';
+      icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg>';
       msg = t('warning_banner');
       myMuteStatus = null; // 警告不禁言
     }
@@ -8923,9 +8950,9 @@ function applyI18n() {
       if (active.length > 0) {
         const p = active[0];
         let icon, msg;
-        if (p.type === 'permanent') { icon = '🚫'; msg = t('muted_banner_permanent'); }
-        else if (p.type === 'mute') { icon = '🔇'; const rh = p.until ? Math.ceil((p.until - now) / 3600000) : 0; msg = t('muted_banner_temporary', { hours: rh }); }
-        else { icon = '⚠'; msg = t('warning_banner'); }
+        if (p.type === 'permanent') { icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg>'; msg = t('muted_banner_permanent'); }
+        else if (p.type === 'mute') { icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg>'; const rh = p.until ? Math.ceil((p.until - now) / 3600000) : 0; msg = t('muted_banner_temporary', { hours: rh }); }
+        else { icon = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg>'; msg = t('warning_banner'); }
         banner.innerHTML = `<span style="font-size:16px">${icon}</span><span style="font-weight:600">${msg}</span>`;
         banner.style.display = 'flex';
       } else {
@@ -8984,7 +9011,7 @@ function applyI18n() {
     if (gr.ok && gr.groups && gr.groups.length > 0) {
       html += '<div style="padding:6px 16px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">'+t('panel_groups')+'</div>';
       html += gr.groups.map(g => {
-        const typeIcon = g.type === 'class' ? '🎓' : '💬';
+        const typeIcon = g.type === 'class' ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-grad"/></svg>' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>';
         const typeLabel = g.type === 'class' ? t('group_type_class') : t('group_type_normal');
         return `<div class="contact-item ${currentChatGroupId===g.id?'active':''}" data-gid="${g.id}" data-gname="${g.name.replace(/"/g,'&quot;')}" data-is-owner="${g.creator===currentUser.uid}">
           <div class="c-avatar" style="background:linear-gradient(135deg,var(--accent-soft),var(--accent))">${typeIcon}</div>
@@ -9012,10 +9039,10 @@ function applyI18n() {
       html += '<div style="padding:6px 16px;font-size:10px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px">'+t('msg_friends')+'</div>';
       html += r.contacts.map(c => {
         const p = punishMap[c.uid];
-        const punishBadge = p ? (p.type === 'permanent' ? '🚫' : p.type === 'mute' ? '🔇' : '⚠') : '';
+        const punishBadge = p ? (p.type === 'permanent' ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-ban"/></svg>' : p.type === 'mute' ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mute"/></svg>' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg>') : '';
         const ol = onlineStatusMap[c.uid] || { online:false };
         const olTitle = ol.online ? t('msg_online') : (ol.lastSeen ? (t('msg_last_seen')+': '+fmtTime(ol.lastSeen)) : t('msg_offline'));
-        const avatarInner = c.avatar && c.avatar.startsWith('data:') ? `<img src="${c.avatar}" style="width:100%;height:100%;border-radius:10px;object-fit:cover">` : (c.avatar||'👤');
+        const avatarInner = c.avatar && c.avatar.startsWith('data:') ? `<img src="${c.avatar}" style="width:100%;height:100%;border-radius:10px;object-fit:cover">` : (c.avatar||'<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>');
         return `
         <div class="contact-item ${currentChatPeer===c.uid?'active':''}" data-uid="${c.uid}" data-name="${c.nickname}" data-avatar="${c.avatar||''}">
           <div class="avatar-wrap">
@@ -9054,7 +9081,7 @@ function applyI18n() {
     }
     el.innerHTML = '<div style="padding:6px 16px;font-size:11px;color:var(--fg-light);font-weight:600;background:var(--warning-soft)">'+t('msg_friend_req')+'</div>' +
       r.requests.map(req => {
-        const av = req.fromAvatar || '👤';
+        const av = req.fromAvatar || '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>';
         const avatarHtml = (av.startsWith('data:') || av.length > 100)
           ? `<img src="${av.startsWith('data:') ? av : 'data:image/jpeg;base64,' + av}" style="width:20px;height:20px;border-radius:6px;object-fit:cover">`
           : av;
@@ -9094,10 +9121,10 @@ function applyI18n() {
     const avatarHtml = peerAvatar ? (peerAvatar.startsWith('data:') || peerAvatar.length > 100
       ? `<img src="${peerAvatar.startsWith('data:') ? peerAvatar : 'data:image/jpeg;base64,' + peerAvatar}" style="width:28px;height:28px;border-radius:8px;object-fit:cover;vertical-align:middle">`
       : peerAvatar)
-      : '👤';
+      : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>';
     const onlineDotHtml = `<span id="chatPeerOnlineDot" class="online-dot off" style="margin:0 2px 0 6px;vertical-align:middle" title="${t('msg_offline')}"></span>`;
     const statusTextHtml = `<span id="chatPeerStatusText" class="chat-peer-status">${t('msg_offline')}</span>`;
-    $('#chatHeader').innerHTML = `<div class="avatar-wrap" style="margin-right:2px">${avatarHtml}<span class="avatar-dot off" id="chatPeerAvatarDot"></span></div>${onlineDotHtml}${peerName||peerUid}${statusTextHtml} <button class="trae-icon-btn" style="margin-left:auto;font-size:11px;color:var(--danger)" onclick="openReportModal('${(peerName||peerUid).replace(/'/g,"\\'")}','${peerUid}')">🚨 ${t('report_title')||'举报'}</button>`;
+    $('#chatHeader').innerHTML = `<div class="avatar-wrap" style="margin-right:2px">${avatarHtml}<span class="avatar-dot off" id="chatPeerAvatarDot"></span></div>${onlineDotHtml}${peerName||peerUid}${statusTextHtml} <button class="trae-icon-btn" style="margin-left:auto;font-size:11px;color:var(--danger)" onclick="openReportModal('${(peerName||peerUid).replace(/'/g,"\\'")}','${peerUid}')"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> ${t('report_title')||'举报'}</button>`;
     $('#chatHeader').style.display = 'flex';
     $('#chatHeader').style.alignItems = 'center';
     // 如果被禁言则禁用输入控件
@@ -9157,12 +9184,12 @@ function applyI18n() {
     }
     area.innerHTML = messages.map(m => {
       if (m.broadcast) {
-        return `<div class="chat-bubble broadcast">📢 ${m.content}${m.fileId ? `<div style="margin-top:6px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:var(--accent);font-size:12px">📎 ${m.fileName||t('file_default_name')}</a></div>` : ''}<div class="chat-time" style="text-align:center">${fmtTime(m.created)}</div></div>`;
+        return `<div class="chat-bubble broadcast"><svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg> ${m.content}${m.fileId ? `<div style="margin-top:6px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:var(--accent);font-size:12px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> ${m.fileName||t('file_default_name')}</a></div>` : ''}<div class="chat-time" style="text-align:center">${fmtTime(m.created)}</div></div>`;
       }
       const isMe = m.from === currentUser.uid;
-      const readMark = isMe ? `<span style="font-size:10px;margin-left:4px;color:${m.read?'var(--accent)':'var(--muted)'}" title="${m.read?t('msg_read'):t('msg_unread')}">${m.read?'✓✓':'✓'}</span>` : '';
+      const readMark = isMe ? `<span style="font-size:10px;margin-left:4px;color:${m.read?'var(--accent)':'var(--muted)'}" title="${m.read?t('msg_read'):t('msg_unread')}">${m.read?'<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg><svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg>':'<svg class="mi" viewBox="0 0 24 24"><use href="#i-check"/></svg>'}</span>` : '';
       return `<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'}">
-        <div class="chat-bubble ${isMe?'me':'other'}">${m.content}${m.fileId ? `<div style="margin-top:6px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:var(--accent);font-size:12px">📎 ${m.fileName||'文件'}</a></div>` : ''}</div>
+        <div class="chat-bubble ${isMe?'me':'other'}">${m.content}${m.fileId ? `<div style="margin-top:6px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:var(--accent);font-size:12px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> ${m.fileName||'文件'}</a></div>` : ''}</div>
         <div class="chat-time" style="display:flex;align-items:center">${fmtTime(m.created)}${readMark}</div>
       </div>`;
     }).join('');
@@ -9238,7 +9265,7 @@ function applyI18n() {
       }
     } catch(e) {}
     // 设置头部
-    let headerHtml = `💬 ${gname}`;
+    let headerHtml = `<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg> ${gname}`;
     if (totalMembers > 0) {
       headerHtml += `<span class="group-online-count">● ${onlineCount}/${totalMembers} ${t('msg_online')}</span>`;
     }
@@ -9275,7 +9302,7 @@ function applyI18n() {
       const isMe = m.from === currentUser.uid;
       return `<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'}">
         <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${isMe?t('msg_me'):m.fromName} · ${new Date(m.created).toLocaleTimeString().slice(0,5)}</div>
-        <div class="chat-bubble ${isMe?'me':'other'}">${m.content}${m.fileId?`<div style="margin-top:4px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:${isMe?'#fff':'var(--accent)'};font-size:11px">📎 ${m.fileName||'文件'}</a></div>`:''}</div>
+        <div class="chat-bubble ${isMe?'me':'other'}">${m.content}${m.fileId?`<div style="margin-top:4px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:${isMe?'#fff':'var(--accent)'};font-size:11px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> ${m.fileName||'文件'}</a></div>`:''}</div>
       </div>`;
     }).join('');
     area.scrollTop = area.scrollHeight;
@@ -9648,10 +9675,10 @@ function applyI18n() {
     const totalUsers = users.length;
 
     const cards = [
-      { icon: '🧵', label: t('nav_3d'), value: totalMaterials, sub: `${lowMaterials} ${t('dashboard_low')}`, color: 'var(--accent)' },
-      { icon: '🔌', label: t('tab_components'), value: totalComponents, sub: `${components.length} ${t('dashboard_types')}`, color: 'var(--success)' },
-      { icon: '🔲', label: t('tab_boards'), value: totalBoards, sub: `${boards.length} ${t('dashboard_types')}`, color: 'var(--warning)' },
-      { icon: '👥', label: t('panel_users'), value: totalUsers, sub: `${users.filter(u=>u.role==='admin').length} ${t('role_admin')}`, color: 'var(--danger)' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg>', label: t('nav_3d'), value: totalMaterials, sub: `${lowMaterials} ${t('dashboard_low')}`, color: 'var(--accent)' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-plug"/></svg>', label: t('tab_components'), value: totalComponents, sub: `${components.length} ${t('dashboard_types')}`, color: 'var(--success)' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-board"/></svg>', label: t('tab_boards'), value: totalBoards, sub: `${boards.length} ${t('dashboard_types')}`, color: 'var(--warning)' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-users"/></svg>', label: t('panel_users'), value: totalUsers, sub: `${users.filter(u=>u.role==='admin').length} ${t('role_admin')}`, color: 'var(--danger)' },
     ];
 
     $('#dashboardContent').innerHTML = cards.map(c => `
@@ -9701,23 +9728,23 @@ function applyI18n() {
 
     materials.forEach(m => {
       if (m.remain < 15) {
-        alerts.push({ name: `${t('nav_3d')}: ${m.type||''} ${m.color||''}`, value: m.remain + '%', level: m.remain < 5 ? 'critical' : 'warning', icon: '🧵' });
+        alerts.push({ name: `${t('nav_3d')}: ${m.type||''} ${m.color||''}`, value: m.remain + '%', level: m.remain < 5 ? 'critical' : 'warning', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg>' });
       }
     });
     components.forEach(c => {
       if ((c.qty || 0) <= 5) {
-        alerts.push({ name: `${t('tab_components')}: ${c.name||c.type||''}`, value: String(c.qty||0), level: (c.qty||0) === 0 ? 'critical' : 'warning', icon: '🔌' });
+        alerts.push({ name: `${t('tab_components')}: ${c.name||c.type||''}`, value: String(c.qty||0), level: (c.qty||0) === 0 ? 'critical' : 'warning', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-plug"/></svg>' });
       }
     });
     boards.forEach(b => {
       if ((b.qty || 0) <= 5) {
-        alerts.push({ name: `${t('tab_boards')}: ${b.name||b.type||''}`, value: String(b.qty||0), level: (b.qty||0) === 0 ? 'critical' : 'warning', icon: '🔲' });
+        alerts.push({ name: `${t('tab_boards')}: ${b.name||b.type||''}`, value: String(b.qty||0), level: (b.qty||0) === 0 ? 'critical' : 'warning', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-board"/></svg>' });
       }
     });
 
     if (alerts.length === 0) {
       container.innerHTML = '<div style="text-align:center;color:var(--muted);padding:40px 0;font-size:14px">' +
-        '<span style="font-size:28px;display:block;margin-bottom:8px">✅</span>' + t('dashboard_no_alerts') + '</div>';
+        '<span style="font-size:28px;display:block;margin-bottom:8px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-checkSquare"/></svg></span>' + t('dashboard_no_alerts') + '</div>';
       return;
     }
 
@@ -9830,8 +9857,8 @@ function applyI18n() {
     modal.innerHTML = `
       <div style="font-size:16px;font-weight:700;margin-bottom:16px">${t('export_choose_format')}</div>
       <div style="display:flex;gap:10px">
-        <button id="exportHTMLBtn" class="term-btn-sm" style="flex:1;border-color:var(--accent);color:var(--accent);padding:10px;font-size:14px">📄 ${t('export_html')}</button>
-        <button id="exportCSVBtn" class="term-btn-sm" style="flex:1;border-color:var(--success);color:var(--success);padding:10px;font-size:14px">📊 ${t('export_csv')}</button>
+        <button id="exportHTMLBtn" class="term-btn-sm" style="flex:1;border-color:var(--accent);color:var(--accent);padding:10px;font-size:14px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-doc"/></svg> ${t('export_html')}</button>
+        <button id="exportCSVBtn" class="term-btn-sm" style="flex:1;border-color:var(--success);color:var(--success);padding:10px;font-size:14px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg> ${t('export_csv')}</button>
       </div>
       <button id="exportCancelBtn" style="margin-top:12px;width:100%;padding:8px;border:1px solid var(--border);background:transparent;border-radius:var(--radius-sm);color:var(--muted);font-size:12px;cursor:pointer;font-family:var(--font)">${t('cancel')}</button>
     `;
@@ -9875,7 +9902,7 @@ tr:hover{background:#f5f5ff}
 .crit{color:#ef4444;font-weight:600}
 .section-title{font-size:16px;font-weight:700;margin:24px 0 10px;color:#1a1a2e}
 </style></head><body>
-<h1>🔬 ${t('export_report_title')}</h1>
+<h1><svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg> ${t('export_report_title')}</h1>
 <div class="meta">${t('report_generated')}: ${datetime}</div>
 <div class="summary">
 <div class="summary-card"><div class="num">${totalMats}</div><div class="label">${t('nav_3d')}</div></div>
@@ -9885,7 +9912,7 @@ tr:hover{background:#f5f5ff}
 </div>`;
 
     if (materials.length > 0) {
-      html += `<div class="section-title">🧵 ${t('nav_3d')}</div><table><thead><tr><th>${t('type')}</th><th>${t('color')}</th><th>${t('diameter')}</th><th>${t('weight')}</th><th>${t('remain')}</th></tr></thead><tbody>`;
+      html += `<div class="section-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-print3d"/></svg> ${t('nav_3d')}</div><table><thead><tr><th>${t('type')}</th><th>${t('color')}</th><th>${t('diameter')}</th><th>${t('weight')}</th><th>${t('remain')}</th></tr></thead><tbody>`;
       materials.forEach(m => {
         const cls = m.remain < 5 ? 'crit' : m.remain < 15 ? 'warn' : '';
         html += `<tr><td>${m.type||''}</td><td>${m.color||''}</td><td>${m.diameter||''}</td><td>${m.weight||''}g</td><td class="${cls}">${m.remain||0}%</td></tr>`;
@@ -9894,7 +9921,7 @@ tr:hover{background:#f5f5ff}
     }
 
     if (components.length > 0) {
-      html += `<div class="section-title">🔌 ${t('tab_components')}</div><table><thead><tr><th>${t('name')}</th><th>${t('type')}</th><th>${t('qty')}</th></tr></thead><tbody>`;
+      html += `<div class="section-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-plug"/></svg> ${t('tab_components')}</div><table><thead><tr><th>${t('name')}</th><th>${t('type')}</th><th>${t('qty')}</th></tr></thead><tbody>`;
       components.forEach(c => {
         const cls = (c.qty||0) === 0 ? 'crit' : (c.qty||0) <= 5 ? 'warn' : '';
         html += `<tr><td>${c.name||c.type||''}</td><td>${c.type||''}</td><td class="${cls}">${c.qty||0}</td></tr>`;
@@ -9903,7 +9930,7 @@ tr:hover{background:#f5f5ff}
     }
 
     if (boards.length > 0) {
-      html += `<div class="section-title">🔲 ${t('tab_boards')}</div><table><thead><tr><th>${t('name')}</th><th>${t('type')}</th><th>${t('qty')}</th></tr></thead><tbody>`;
+      html += `<div class="section-title"><svg class="mi" viewBox="0 0 24 24"><use href="#i-board"/></svg> ${t('tab_boards')}</div><table><thead><tr><th>${t('name')}</th><th>${t('type')}</th><th>${t('qty')}</th></tr></thead><tbody>`;
       boards.forEach(b => {
         const cls = (b.qty||0) === 0 ? 'crit' : (b.qty||0) <= 5 ? 'warn' : '';
         html += `<tr><td>${b.name||b.type||''}</td><td>${b.type||''}</td><td class="${cls}">${b.qty||0}</td></tr>`;
@@ -9911,7 +9938,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.9.3 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.9.4 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -10015,7 +10042,7 @@ tr:hover{background:#f5f5ff}
       { key: 'Ctrl/⌘+B', desc: t('sidebar_collapse') || 'Sidebar' },
     ];
     modal.innerHTML = `
-      <div style="font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px">⌨️ ${t('shortcut_help')||'快捷键'}</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-keyboard"/></svg> ${t('shortcut_help')||'快捷键'}</div>
       <div style="display:grid;gap:8px">
         ${shortcuts.map(s => `
           <div style="display:flex;align-items:center;gap:12px;padding:6px 0">
@@ -10204,10 +10231,10 @@ tr:hover{background:#f5f5ff}
       comments += (p.comments || []).length;
     });
     const items = [
-      { v: allPosts.length, l: t('forum_stat_posts'), icon: '📝' },
-      { v: views, l: t('forum_stat_views'), icon: '👁' },
-      { v: likes, l: t('forum_stat_likes'), icon: '❤' },
-      { v: comments, l: t('forum_stat_comments'), icon: '💬' }
+      { v: allPosts.length, l: t('forum_stat_posts'), icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-forum"/></svg>' },
+      { v: views, l: t('forum_stat_views'), icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-eye"/></svg>' },
+      { v: likes, l: t('forum_stat_likes'), icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-heartFill"/></svg>' },
+      { v: comments, l: t('forum_stat_comments'), icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>' }
     ];
     el.innerHTML = items.map(i => `<div class="forum-stat">
       <div class="forum-stat-val">${i.icon} ${i.v}</div>
@@ -10225,7 +10252,7 @@ tr:hover{background:#f5f5ff}
 
   async function renderForum() {
     const list = $('#forumList');
-    if (list) list.innerHTML = `<div class="forum-empty"><div class="forum-empty-icon">⏳</div><div class="forum-empty-title">${esc(t('forum_loading'))}</div></div>`;
+    if (list) list.innerHTML = `<div class="forum-empty"><div class="forum-empty-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-hourglass"/></svg></div><div class="forum-empty-title">${esc(t('forum_loading'))}</div></div>`;
     const r = await apiGetPosts();
     allPosts = (r && r.ok) ? (r.posts || []) : [];
     renderForumList();
@@ -10253,16 +10280,16 @@ tr:hover{background:#f5f5ff}
       const filtered = !!q || currentForumCat !== 'all';
       list.innerHTML = filtered
         ? `<div class="forum-empty">
-             <div class="forum-empty-icon">🔍</div>
+             <div class="forum-empty-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-search"/></svg></div>
              <div class="forum-empty-title">${esc(t('forum_no_result_title'))}</div>
              <div class="forum-empty-hint">${esc(t('forum_no_result_hint'))}</div>
              <button class="nav-btn active" id="forumResetFilter">${esc(t('forum_clear_search'))}</button>
            </div>`
         : `<div class="forum-empty">
-             <div class="forum-empty-icon">💬</div>
+             <div class="forum-empty-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg></div>
              <div class="forum-empty-title">${esc(t('forum_no_posts'))}</div>
              <div class="forum-empty-hint">${esc(t('forum_no_posts_hint'))}</div>
-             <button class="nav-btn active" id="forumFirstPostBtn">✏️ ${esc(t('forum_create'))}</button>
+             <button class="nav-btn active" id="forumFirstPostBtn"><svg class="mi" viewBox="0 0 24 24"><use href="#i-pencil"/></svg> ${esc(t('forum_create'))}</button>
            </div>`;
       const rb = $('#forumResetFilter'); if (rb) rb.addEventListener('click', clearForumFilter);
       const fb = $('#forumFirstPostBtn'); if (fb) fb.addEventListener('click', () => { const b = $('#createPostBtn'); if (b) b.click(); });
@@ -10288,14 +10315,14 @@ tr:hover{background:#f5f5ff}
             <div class="forum-card-meta">${relTime(p.created)}</div>
           </div>
           <span class="forum-chip ${esc(cat)}">${esc(forumCatLabel(cat))}</span>
-          ${hot ? `<span class="forum-hot">🔥 ${esc(t('forum_hot'))}</span>` : ''}
+          ${hot ? `<span class="forum-hot"><svg class="mi" viewBox="0 0 24 24"><use href="#i-fire"/></svg> ${esc(t('forum_hot'))}</span>` : ''}
         </div>
         <div class="forum-card-title">${esc(p.title)}</div>
         ${excerpt ? `<div class="forum-card-excerpt">${esc(excerpt)}</div>` : ''}
         <div class="forum-card-foot">
-          <span class="forum-metric">👁 ${views}</span>
-          <span class="forum-metric">💬 ${comments}</span>
-          <button class="forum-like ${liked ? 'on' : ''}" data-like="${esc(p.id)}" title="${liked ? esc(t('forum_liked')) : esc(t('forum_like'))}">${liked ? '❤️' : '🤍'} ${likes}</button>
+          <span class="forum-metric"><svg class="mi" viewBox="0 0 24 24"><use href="#i-eye"/></svg> ${views}</span>
+          <span class="forum-metric"><svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg> ${comments}</span>
+          <button class="forum-like ${liked ? 'on' : ''}" data-like="${esc(p.id)}" title="${liked ? esc(t('forum_liked')) : esc(t('forum_like'))}">${liked ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-heartFill"/></svg>' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-heart"/></svg>'} ${likes}</button>
         </div>
       </div>`;
     }).join('');
@@ -10369,11 +10396,11 @@ tr:hover{background:#f5f5ff}
       </div>
       <div class="forum-body" style="margin-bottom:14px">${renderRich(p.content)}</div>
       <div class="forum-detail-actions" style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--border)">
-        <button class="nav-btn ${liked ? 'active' : ''}" id="likeBtn" style="${liked ? '' : 'border-color:var(--danger);color:var(--danger)'}">${liked ? '❤️' : '🤍'} ${liked ? t('forum_liked') : t('forum_like')} ${likes}</button>
-        <span class="forum-metric">👁 ${p.views || 0}</span>
-        <span class="forum-metric">💬 ${comments.length}</span>
-        ${isAuthor ? '' : `<button class="nav-btn" id="reportPostBtn" style="border-color:var(--danger);color:var(--danger)">🚨 ${esc(t('report_title'))}</button>`}
-        ${(isAuthor || isAdmin) ? `<button class="nav-btn danger" id="deletePostBtn">🗑 ${esc(t('forum_delete'))}</button>` : ''}
+        <button class="nav-btn ${liked ? 'active' : ''}" id="likeBtn" style="${liked ? '' : 'border-color:var(--danger);color:var(--danger)'}">${liked ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-heartFill"/></svg>' : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-heart"/></svg>'} ${liked ? t('forum_liked') : t('forum_like')} ${likes}</button>
+        <span class="forum-metric"><svg class="mi" viewBox="0 0 24 24"><use href="#i-eye"/></svg> ${p.views || 0}</span>
+        <span class="forum-metric"><svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg> ${comments.length}</span>
+        ${isAuthor ? '' : `<button class="nav-btn" id="reportPostBtn" style="border-color:var(--danger);color:var(--danger)"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> ${esc(t('report_title'))}</button>`}
+        ${(isAuthor || isAdmin) ? `<button class="nav-btn danger" id="deletePostBtn"><svg class="mi" viewBox="0 0 24 24"><use href="#i-trash"/></svg> ${esc(t('forum_delete'))}</button>` : ''}
       </div>
       <div class="forum-section-title" style="margin-bottom:6px">${esc(t('forum_comments'))} <span class="forum-count-pill">${comments.length}</span></div>
       <div style="margin-bottom:14px">${commentsHtml || '<div style="text-align:center;color:var(--muted);padding:18px;font-size:12px">' + esc(t('forum_no_comments')) + '</div>'}</div>
@@ -11154,10 +11181,10 @@ tr:hover{background:#f5f5ff}
     const box = $('#themeStyleCustom');
     if (label) {
       if (cur === 'custom') {
-        label.innerHTML = `🎨 <b>${v25Esc(t('theme_style_custom'))}</b> · ${v25Esc(t('theme_style_custom_hint'))}`;
+        label.innerHTML = `<svg class="mi" viewBox="0 0 24 24"><use href="#i-palette"/></svg> <b>${v25Esc(t('theme_style_custom'))}</b> · ${v25Esc(t('theme_style_custom_hint'))}`;
       } else {
         const cur2 = THEME_STYLES.find(x => x.id === cur);
-        label.innerHTML = `✨ ${v25Esc(cur2 ? t('theme_style_current', { name: t(cur2.nameKey) }) : t('theme_style_custom'))}`;
+        label.innerHTML = `<svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg> ${v25Esc(cur2 ? t('theme_style_current', { name: t(cur2.nameKey) }) : t('theme_style_custom'))}`;
       }
     }
     if (box) box.style.display = 'flex';
@@ -11246,10 +11273,10 @@ tr:hover{background:#f5f5ff}
       <div class="cl-drawer">
         <div class="cl-head">
           <div>
-            <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.9.3 · ${list.length}</div>
+            <h3><svg class="mi" viewBox="0 0 24 24"><use href="#i-doc"/></svg> <span>${v25Esc(t('changelog_title'))}</span></h3>
+            <div class="cl-sub">SparkMinds Lab v2.9.4 · ${list.length}</div>
           </div>
-          <button class="cl-close" title="Close">✕</button>
+          <button class="cl-close" title="Close"><svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
         </div>
         <div class="cl-body">${body}</div>
       </div>`;
@@ -11300,12 +11327,12 @@ tr:hover{background:#f5f5ff}
       });
     });
     [
-      { icon: '🌓', label: t('act_toggle_theme'), run: () => toggleTheme(), alias: 'theme dark light 主题 主題 深色 浅色 shense qianse' },
-      { icon: '🌐', label: t('act_switch_lang'), run: v25CycleLanguage, alias: 'lang language 语言 語言 yuyan english jianti fanti' },
-      { icon: '📦', label: t('act_export'), run: () => showExportMenu(), alias: 'export data 导出 導出 daochu report' },
-      { icon: '⌨️', label: t('act_shortcuts'), run: () => showShortcutHelp(), alias: 'shortcut key help 快捷键 快捷鍵 help' },
-      { icon: '📜', label: t('act_changelog'), run: () => openChangelog(), alias: 'changelog update news version 更新日志 更新日誌 gengxin banben' },
-      { icon: '🔄', label: t('act_refresh'), run: () => switchPanel(currentPanel), alias: 'refresh reload 刷新 重新整理 shuaxin' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-halfCircle"/></svg>', label: t('act_toggle_theme'), run: () => toggleTheme(), alias: 'theme dark light 主题 主題 深色 浅色 shense qianse' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-globe"/></svg>', label: t('act_switch_lang'), run: v25CycleLanguage, alias: 'lang language 语言 語言 yuyan english jianti fanti' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>', label: t('act_export'), run: () => showExportMenu(), alias: 'export data 导出 導出 daochu report' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-keyboard"/></svg>', label: t('act_shortcuts'), run: () => showShortcutHelp(), alias: 'shortcut key help 快捷键 快捷鍵 help' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-doc"/></svg>', label: t('act_changelog'), run: () => openChangelog(), alias: 'changelog update news version 更新日志 更新日誌 gengxin banben' },
+      { icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-refresh"/></svg>', label: t('act_refresh'), run: () => switchPanel(currentPanel), alias: 'refresh reload 刷新 重新整理 shuaxin' },
     ].forEach(a => out.push({ kind: 'action', catKey: 'action', cat: t('cmdk_actions'), icon: a.icon, label: a.label, run: a.run, alias: a.alias }));
     return out;
   }
@@ -11319,7 +11346,7 @@ tr:hover{background:#f5f5ff}
     overlay.innerHTML = `
       <div class="cmdk-panel">
         <div class="cmdk-input-row">
-          <span class="cmdk-icon">🔍</span>
+          <span class="cmdk-icon"><svg class="mi" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
           <input class="cmdk-input" id="cmdkInput" placeholder="${v25Esc(t('cmdk_placeholder'))}" autocomplete="off" spellcheck="false">
           <span class="cmdk-kbd">Esc</span>
         </div>
@@ -11361,7 +11388,7 @@ tr:hover{background:#f5f5ff}
         html += `<div class="cmdk-item ${i === sel ? 'sel' : ''}" data-idx="${i}">
           <span class="ci-icon">${it.icon || '•'}</span>
           <span class="ci-label">${v25Esc(it.label)}</span>
-          <span class="ci-cat">${it.kind === 'panel' ? v25Esc(it.cat) : '⚡'}</span>
+          <span class="ci-cat">${it.kind === 'panel' ? v25Esc(it.cat) : '<svg class="mi" viewBox="0 0 24 24"><use href="#i-bolt"/></svg>'}</span>
         </div>`;
       });
       listEl.innerHTML = html;
@@ -11445,11 +11472,11 @@ tr:hover{background:#f5f5ff}
   }
   /* ---- v2.6.6 手机端底部导航栏 ---- */
   const MOBILE_TABS = [
-    { id: 'lab',       cat: 'lab',       panel: 'dashboard', icon: '🏠', key: 'mtab_lab' },
-    { id: 'inventory', cat: 'inventory', panel: 'print3d',   icon: '📦', key: 'mtab_inventory' },
-    { id: 'messages',  cat: 'user',      panel: 'messages',  icon: '💬', key: 'mtab_messages', badge: 'msgBadge' },
-    { id: 'me',        cat: 'user',      panel: 'profile',   icon: '👤', key: 'mtab_me' },
-    { id: 'admin',     cat: 'admin',     panel: 'approval',  icon: '🛡️', key: 'mtab_admin', badge: 'reqBadge', adminOnly: true }
+    { id: 'lab',       cat: 'lab',       panel: 'dashboard', icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-lab"/></svg>', key: 'mtab_lab' },
+    { id: 'inventory', cat: 'inventory', panel: 'print3d',   icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg>', key: 'mtab_inventory' },
+    { id: 'messages',  cat: 'user',      panel: 'messages',  icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>', key: 'mtab_messages', badge: 'msgBadge' },
+    { id: 'me',        cat: 'user',      panel: 'profile',   icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>', key: 'mtab_me' },
+    { id: 'admin',     cat: 'admin',     panel: 'approval',  icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-shield"/></svg>', key: 'mtab_admin', badge: 'reqBadge', adminOnly: true }
   ];
   function mobileTabs() {
     return MOBILE_TABS.filter(x => !x.adminOnly || (currentUser && currentUser.role === 'admin'));
@@ -11518,7 +11545,7 @@ tr:hover{background:#f5f5ff}
     const open = typeof force === 'boolean' ? force : !document.documentElement.classList.contains('m-drawer-open');
     document.documentElement.classList.toggle('m-drawer-open', open);
     const btn = $('#sidebarToggleBtn');
-    if (btn && window.matchMedia('(max-width:768px)').matches) btn.textContent = open ? '✕' : '☰';
+    if (btn && window.matchMedia('(max-width:768px)').matches) btn.innerHTML = open ? '<svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg>' : '☰';
   }
   function closeMobileDrawer() {
     if (document.documentElement.classList.contains('m-drawer-open')) toggleMobileDrawer(false);
@@ -11717,7 +11744,7 @@ tr:hover{background:#f5f5ff}
       const isMe = m.from === currentUser.uid;
       return `<div style="display:flex;flex-direction:column;align-items:${isMe?'flex-end':'flex-start'};margin-bottom:8px">
         <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${isMe?'我':m.fromName} · ${new Date(m.created).toLocaleTimeString().slice(0,5)}</div>
-        <div style="max-width:75%;padding:8px 12px;border-radius:10px;background:${isMe?'var(--accent)':'var(--bg2)'};color:${isMe?'#fff':'var(--fg)'};font-size:14px">${m.content}${m.fileId?`<div style="margin-top:4px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:${isMe?'#fff':'var(--accent)'};font-size:11px">📎 ${m.fileName||'文件'}</a></div>`:''}</div>
+        <div style="max-width:75%;padding:8px 12px;border-radius:10px;background:${isMe?'var(--accent)':'var(--bg2)'};color:${isMe?'#fff':'var(--fg)'};font-size:14px">${m.content}${m.fileId?`<div style="margin-top:4px"><a href="#" onclick="downloadMsgFile('${m.fileId}','${m.fileName||'file'}');return false" style="color:${isMe?'#fff':'var(--accent)'};font-size:11px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> ${m.fileName||'文件'}</a></div>`:''}</div>
       </div>`;
     }).join('');
     body.scrollTop = body.scrollHeight;
@@ -11865,7 +11892,7 @@ tr:hover{background:#f5f5ff}
         const isU1 = m.from === uid1;
         return `<div style="display:flex;flex-direction:column;align-items:${isU1?'flex-end':'flex-start'}">
           <div style="font-size:10px;color:var(--muted);margin-bottom:2px">${isU1?getName(uid1):getName(uid2)} · ${new Date(m.created).toLocaleString()}</div>
-          <div class="chat-bubble ${isU1?'me':'other'}" style="max-width:80%">${m.content}${m.fileId?'<div style="margin-top:4px;font-size:11px">📎 '+(m.fileName||'file')+'</div>':''}</div>
+          <div class="chat-bubble ${isU1?'me':'other'}" style="max-width:80%">${m.content}${m.fileId?'<div style="margin-top:4px;font-size:11px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> '+(m.fileName||'file')+'</div>':''}</div>
         </div>`;
       }).join('') + '</div>';
     }
@@ -12004,17 +12031,17 @@ tr:hover{background:#f5f5ff}
   function renderSearchResults(results, q) {
     const area = $('#chatMessages');
     if (!results || results.length === 0) {
-      area.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:14px;padding:40px 0">🔍 '+t('msg_search_no_results')+'</div>';
+      area.innerHTML = '<div style="text-align:center;color:var(--muted);font-size:14px;padding:40px 0"><svg class="mi" viewBox="0 0 24 24"><use href="#i-search"/></svg> '+t('msg_search_no_results')+'</div>';
       return;
     }
-    area.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:10px;padding:0 4px">🔍 '+results.length+' '+t('msg_search_placeholder').replace('...','')+'</div>' +
+    area.innerHTML = '<div style="font-size:12px;color:var(--muted);margin-bottom:10px;padding:0 4px"><svg class="mi" viewBox="0 0 24 24"><use href="#i-search"/></svg> '+results.length+' '+t('msg_search_placeholder').replace('...','')+'</div>' +
       results.map((m, idx) => {
         const isMe = m.from === currentUser.uid;
         const peerUid = isMe ? m.to : m.from;
         const peerName = isMe ? (t('msg_me')||'我') : (m.fromName || m.from);
         const snippet = m.content && m.content.length > 120 ? m.content.slice(0, 120) + '…' : (m.content || '');
         return `<div class="msg-search-result" data-idx="${idx}" data-peer-uid="${escapeHtml(peerUid)}" data-peer-name="${escapeHtml(m.fromName||peerUid)}">
-          <div class="msr-meta">${escapeHtml(peerName)} · ${fmtTime(m.created)}${m.fileId?' · 📎':''}</div>
+          <div class="msr-meta">${escapeHtml(peerName)} · ${fmtTime(m.created)}${m.fileId?' · <svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg>':''}</div>
           <div class="msr-content">${highlightKeyword(snippet, q)}</div>
         </div>`;
       }).join('');
@@ -12140,7 +12167,7 @@ tr:hover{background:#f5f5ff}
           if (c.unread && c.unread > 0) {
             messages.push({
               type: 'message',
-              icon: '💬',
+              icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>',
               title: c.nickname || c.uid,
               summary: (c.lastMsg || '') + ' · ' + c.unread + t('notify_unread_msg'),
               time: c.lastTime || 0,
@@ -12160,7 +12187,7 @@ tr:hover{background:#f5f5ff}
         friendReqRes.requests.forEach(req => {
           system.push({
             type: 'friend_request',
-            icon: '👤',
+            icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-profile"/></svg>',
             title: t('notify_friend_request'),
             summary: req.fromName || '',
             time: req.createdAt || req.time || 0,
@@ -12177,7 +12204,7 @@ tr:hover{background:#f5f5ff}
           if (!readSet.has(b.id)) {
             system.push({
               type: 'broadcast',
-              icon: '📢',
+              icon: '<svg class="mi" viewBox="0 0 24 24"><use href="#i-megaphone"/></svg>',
               title: t('notify_broadcast'),
               summary: b.content || '',
               time: b.timestamp || b.createdAt || 0,
@@ -12379,7 +12406,7 @@ tr:hover{background:#f5f5ff}
       const sendBtn = $('#sendMsgBtn');
       const chatInput = $('#chatInput');
       const oldAttachText = attachBtn.innerHTML;
-      attachBtn.innerHTML = '<span style="animation:spin 1s linear infinite;display:inline-block">⏳</span>';
+      attachBtn.innerHTML = '<span style="animation:spin 1s linear infinite;display:inline-block"><svg class="mi" viewBox="0 0 24 24"><use href="#i-hourglass"/></svg></span>';
       attachBtn.disabled = true;
       sendBtn.disabled = true;
       chatInput.disabled = true;
@@ -12411,7 +12438,7 @@ tr:hover{background:#f5f5ff}
         if (r.ok && r.fileId) {
           pendingFile = { fileId: r.fileId, fileName: file.name };
           chatInput.value = '';
-          chatInput.placeholder = '📎 ' + file.name;
+          chatInput.placeholder = '<svg class="mi" viewBox="0 0 24 24"><use href="#i-attach"/></svg> ' + file.name;
           toast(t('file_ready'));
         } else {
           pendingFile = null;
@@ -12614,7 +12641,7 @@ tr:hover{background:#f5f5ff}
         if (konamiIdx === konamiSeq.length) {
           konamiIdx = 0;
           eeConfetti(120);
-          eeToast('🎉 彩蛋猎人！', 'Konami Code 已解锁 — 你找到了第一个秘密', 3000);
+          eeToast('<svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg> 彩蛋猎人！', 'Konami Code 已解锁 — 你找到了第一个秘密', 3000);
         }
       } else {
         konamiIdx = (key === konamiSeq[0]) ? 1 : 0;
@@ -12638,7 +12665,7 @@ tr:hover{background:#f5f5ff}
             setTimeout(() => logo.classList.remove('ee-logo-spin'), 1200);
           }
           eeConfetti(60);
-          eeToast('✨ Spark!', '7连击解锁 — 实验室的火花只为你绽放', 2800);
+          eeToast('<svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg> Spark!', '7连击解锁 — 实验室的火花只为你绽放', 2800);
         }
       });
     }
@@ -12656,8 +12683,8 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.9.3\n' +
-      '  💡 你找到了开发者留下的秘密\n' +
+      '\n  ◈ SparkMinds Lab v2.9.4\n' +
+      '  <svg class="mi" viewBox="0 0 24 24"><use href="#i-bulb"/></svg> 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
     ];
@@ -12676,7 +12703,7 @@ tr:hover{background:#f5f5ff}
         if (sparkBuffer === 'spark') {
           sparkBuffer = '';
           eeFirework(window.innerWidth / 2, window.innerHeight / 2);
-          setTimeout(() => eeToast('🔥 SPARK!', '隐藏咒语已激活 — 火花四溅', 2000), 200);
+          setTimeout(() => eeToast('<svg class="mi" viewBox="0 0 24 24"><use href="#i-fire"/></svg> SPARK!', '隐藏咒语已激活 — 火花四溅', 2000), 200);
         }
       }
     });
@@ -12694,7 +12721,7 @@ tr:hover{background:#f5f5ff}
       const content = lang === 'en' ? {
         title: 'About SparkMinds Lab',
         ver: 'Version Timeline · 2026',
-        quote: 'Every great lab starts with a single spark. 🔬✨',
+        quote: 'Every great lab starts with a single spark. <svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg><svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>',
         close: 'Close',
         credits: 'Crafted with TRAE · Hidden by a curious developer',
         timeline: [
@@ -12724,12 +12751,13 @@ tr:hover{background:#f5f5ff}
           ['v2.9', 'Whole Site Rebuilt on Material Design 3', '12-06', 'design'],
           ['v2.9.1', 'Input fields: 8px corner radius', '12-06', 'design'],
           ['v2.9.2', 'Input fields: 12px corner radius', '12-06', 'design'],
-          ['v2.9.3', 'All bar-shaped controls now pill-ended', '12-06', 'design']
+          ['v2.9.3', 'All bar-shaped controls now pill-ended', '12-06', 'design'],
+          ['v2.9.4', 'Emoji replaced with line icons', '12-06', 'design']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
         ver: '版本時間線 · 2026',
-        quote: '每個偉大的實驗室，都從一顆火花開始。🔬✨',
+        quote: '每個偉大的實驗室，都從一顆火花開始。<svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg><svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>',
         close: '關閉',
         credits: '由 TRAE 打造 · 一個好奇的開發者藏的',
         timeline: [
@@ -12759,12 +12787,13 @@ tr:hover{background:#f5f5ff}
           ['v2.9', '全站改用 Material Design 3 設計語言', '12-06', 'design'],
           ['v2.9.1', '輸入框圓角改為 8px', '12-06', 'design'],
           ['v2.9.2', '輸入框圓角改為 12px', '12-06', 'design'],
-          ['v2.9.3', '所有條狀控件端頭統一為膠囊形', '12-06', 'design']
+          ['v2.9.3', '所有條狀控件端頭統一為膠囊形', '12-06', 'design'],
+          ['v2.9.4', '全站 emoji 換為線性圖標', '12-06', 'design']
         ]
       } : {
         title: '关于 SparkMinds Lab',
         ver: '版本时间线 · 2026',
-        quote: '每个伟大的实验室，都从一颗火花开始。🔬✨',
+        quote: '每个伟大的实验室，都从一颗火花开始。<svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg><svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>',
         close: '关闭',
         credits: '由 TRAE 打造 · 一个好奇的开发者藏的',
         timeline: [
@@ -12794,17 +12823,18 @@ tr:hover{background:#f5f5ff}
           ['v2.9', '全站改用 Material Design 3 设计语言', '12-06', 'design'],
           ['v2.9.1', '输入框圆角改为 8px', '12-06', 'design'],
           ['v2.9.2', '输入框圆角改为 12px', '12-06', 'design'],
-          ['v2.9.3', '所有条状控件端头统一为胶囊形', '12-06', 'design']
+          ['v2.9.3', '所有条状控件端头统一为胶囊形', '12-06', 'design'],
+          ['v2.9.4', '全站 emoji 换为线性图标', '12-06', 'design']
         ]
       };
-      const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
+      const badges = { 'origin': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-sprout"/></svg>', 'cloud': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-cloud"/></svg>', 'design': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-palette"/></svg>', 'glass': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-glass"/></svg>', 'shield': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-shield"/></svg>', 'chat': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-messages"/></svg>', 'spark': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>', 'command': '⌘', 'mobile': '<svg class="mi" viewBox="0 0 24 24"><use href="#i-mobile"/></svg>' };
       modal.innerHTML =
-        '<h2><span class="ee-badge">🔬</span>' + content.title + '</h2>' +
+        '<h2><span class="ee-badge"><svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg></span>' + content.title + '</h2>' +
         '<div class="ee-ver">' + content.ver + '</div>' +
         '<div class="ee-quote">' + content.quote + '</div>' +
         '<ul class="ee-timeline">' +
         content.timeline.map(function(t) {
-          return '<li><span><span style="margin-right:6px">' + (badges[t[3]] || '✨') + '</span><strong>' + t[0] + '</strong> ' + t[1] + '</span><span class="ee-date">' + t[2] + '</span></li>';
+          return '<li><span><span style="margin-right:6px">' + (badges[t[3]] || '<svg class="mi" viewBox="0 0 24 24"><use href="#i-sparkle"/></svg>') + '</span><strong>' + t[0] + '</strong> ' + t[1] + '</span><span class="ee-date">' + t[2] + '</span></li>';
         }).join('') +
         '</ul>' +
         '<button class="ee-close">' + content.close + '</button>' +
@@ -12848,7 +12878,7 @@ tr:hover{background:#f5f5ff}
           themeClicks = 0;
           neonActive = true;
           document.body.classList.add('ee-neon-mode');
-          eeToast('🌈 霓虹模式', '三连击解锁 — 整个世界开始律动', 2500);
+          eeToast('<svg class="mi" viewBox="0 0 24 24"><use href="#i-rainbow"/></svg> 霓虹模式', '三连击解锁 — 整个世界开始律动', 2500);
           // Auto-disable after 30 seconds
           setTimeout(() => {
             if (neonActive) {
@@ -12910,7 +12940,7 @@ tr:hover{background:#f5f5ff}
         }
       }
       draw();
-      eeToast('💚 Matrix', '连接状态5连击 — 欢迎来到代码世界', 2200);
+      eeToast('<svg class="mi" viewBox="0 0 24 24"><use href="#i-heartFill"/></svg> Matrix', '连接状态5连击 — 欢迎来到代码世界', 2200);
     }
 
   })();
@@ -12920,17 +12950,17 @@ tr:hover{background:#f5f5ff}
 <!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
 <div id="bigScreen">
   <div class="bs-head">
-    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.9.3</span></div>
+    <div class="bs-logo"><i><svg class="mi" viewBox="0 0 24 24"><use href="#i-flask"/></svg></i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.9.4</span></div>
     <div class="bs-sub">實驗室即時監控大屏</div>
     <div class="bs-date" id="bsDate"></div>
     <div class="bs-clock" id="bsClock">--:--:--</div>
     <div class="bs-btns">
       <div class="bs-views">
-        <button class="bs-btn on" data-bs-act="view" data-bs-view="overview">🗂 概覽</button>
-        <button class="bs-btn" data-bs-act="view" data-bs-view="map">🗺 樓層平面</button>
-        <button class="bs-btn" data-bs-act="view" data-bs-view="rank">🏆 排行對比</button>
-        <button class="bs-btn" data-bs-act="view" data-bs-view="stock">📦 庫存</button>
-        <button class="bs-btn" data-bs-act="view" data-bs-view="detail" id="bsViewBtn">📊 詳細數據</button>
+        <button class="bs-btn on" data-bs-act="view" data-bs-view="overview"><svg class="mi" viewBox="0 0 24 24"><use href="#i-layers"/></svg> 概覽</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="map"><svg class="mi" viewBox="0 0 24 24"><use href="#i-map"/></svg> 樓層平面</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="rank"><svg class="mi" viewBox="0 0 24 24"><use href="#i-trophy"/></svg> 排行對比</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="stock"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warehouse"/></svg> 庫存</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="detail" id="bsViewBtn"><svg class="mi" viewBox="0 0 24 24"><use href="#i-chart"/></svg> 詳細數據</button>
       </div>
       <button class="bs-ibtn" data-bs-act="full" title="全螢幕" aria-label="全螢幕">
         <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none"
@@ -12942,10 +12972,10 @@ tr:hover{background:#f5f5ff}
         <button class="bs-ibtn" data-bs-act="more" id="bsMoreBtn"
           title="更多操作" aria-haspopup="true" aria-expanded="false">⋯</button>
         <div class="bs-more" id="bsMoreMenu">
-          <button data-bs-act="rotate">⏸ 暫停輪播</button>
+          <button data-bs-act="rotate"><svg class="mi" viewBox="0 0 24 24"><use href="#i-pause"/></svg> 暫停輪播</button>
           <span class="bm-sep"></span>
           <button data-bs-act="back">↩ 返回演示</button>
-          <button data-bs-act="exit">✕ 結束演示</button>
+          <button data-bs-act="exit"><svg class="mi" viewBox="0 0 24 24"><use href="#i-close"/></svg> 結束演示</button>
         </div>
       </div>
     </div>
@@ -12953,7 +12983,7 @@ tr:hover{background:#f5f5ff}
   <div class="bs-kpis" id="bsKpis"></div>
   <div class="bs-databar" id="bsDataBar"></div>
   <div class="bs-alert" id="bsAlert">
-    <span class="a-tag">⚠ 即時告警</span>
+    <span class="a-tag"><svg class="mi" viewBox="0 0 24 24"><use href="#i-warnTri"/></svg> 即時告警</span>
     <div class="a-scroll"><span id="bsAlertText"></span></div>
   </div>
   <div class="bs-main">
