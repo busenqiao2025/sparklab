@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.8.1]</title>
+<title>SparkMinds Lab [v2.8.2]</title>
 <style>
   /* ============================================================
      v2.7 互動演示模式 · 視覺層
@@ -667,6 +667,13 @@
   .pl-room .pl-spark svg{width:100%;height:100%;display:block}
   .pl-room.ghost .pl-name{font-size:11.5px;color:var(--fg-light)}
   .pl-room.ghost .pl-note{font-size:9.5px;color:var(--muted);letter-spacing:.4px}
+  .pl-room.ghost.pl-link{cursor:pointer;transition:var(--transition)}
+  .pl-room.ghost.pl-link:hover{border-color:var(--accent-light);box-shadow:0 0 0 2px var(--accent-soft)}
+  .pl-room.ghost .pl-jump{
+    font-size:9px;font-weight:700;color:var(--accent);letter-spacing:.3px;
+    opacity:0;transition:var(--transition);
+  }
+  .pl-room.ghost.pl-link:hover .pl-jump{opacity:1}
   .bs-mpanel{
     display:flex;flex-direction:column;gap:10px;min-height:0;overflow:auto;
     background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
@@ -813,8 +820,160 @@
   }
   .rc-empty{font-size:11px;color:var(--fg-light);text-align:center;padding:10px 0}
 
+  /* ============================================================
+     v2.8.2 庫存視圖：3D 材料 / 元器件 / 流水
+     資料直接取自引導層的 D，主站增減庫存後這裡會跟著變
+     ============================================================ */
+  .bs-stock{display:none;min-height:0;grid-column:1 / -1}
+  html.demo-mode.big-on.bs-stock-on .bs-rooms,
+  html.demo-mode.big-on.bs-stock-on .bs-panel{display:none}
+  html.demo-mode.big-on.bs-stock-on .bs-main{grid-template-columns:minmax(0,1fr)}
+  html.demo-mode.big-on.bs-stock-on .bs-stock{
+    display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.88fr) 330px;
+    gap:14px;min-height:0;
+  }
+  .st-col{display:flex;flex-direction:column;gap:14px;min-height:0}
+  .st-card{
+    display:flex;flex-direction:column;min-height:0;
+    background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);
+    padding:13px 15px;box-shadow:var(--shadow-xs);
+  }
+  .st-card.grow{flex:1}
+  .st-cap{
+    display:flex;align-items:center;gap:9px;flex:none;margin-bottom:10px;
+    font-size:10px;font-weight:700;letter-spacing:.7px;text-transform:uppercase;color:var(--fg-light);
+  }
+  .st-cap::before{content:'';width:3px;height:11px;border-radius:2px;background:var(--accent);flex:none}
+  .st-cap .st-sum{
+    margin-left:auto;letter-spacing:0;text-transform:none;font-weight:600;
+    font-size:10.5px;color:var(--fg-light);white-space:nowrap;
+  }
+  .st-sub{
+    font-size:9.5px;font-weight:700;letter-spacing:.6px;color:var(--fg-light);
+    margin:2px 0 7px;flex:none;
+  }
+  /* 概覽四宮格 */
+  .st-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;flex:none}
+  .st-stat{
+    background:var(--bg-soft);border:1px solid var(--border);border-radius:var(--radius-sm);
+    padding:8px 10px;min-width:0;
+  }
+  .st-stat .l{
+    font-size:10px;color:var(--fg-light);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .st-stat .v{
+    font-family:var(--mono);font-size:19px;font-weight:800;line-height:1.3;color:var(--fg);
+    font-variant-numeric:tabular-nums;
+  }
+  .st-stat .v small{font-size:11px;font-weight:600;color:var(--fg-light);margin-left:2px}
+  .st-stat.warn .v{color:var(--warning)}
+  .st-stat.danger .v{color:var(--danger)}
+  /* 材料 / 元件 行 */
+  .st-rows{display:flex;flex-direction:column;flex:1;min-height:0;justify-content:space-evenly;gap:2px}
+  /* 緊湊清單：元件 / 分類條用這個，不撐滿整卡 */
+  .st-list{display:flex;flex-direction:column;gap:6px;flex:none}
+  /* 三段清單平均撐滿卡片高度，行距舒展但不留大片空白 */
+  .st-list.fill,
+  .st-cats.fill{flex:1;justify-content:space-evenly;gap:0;min-height:0}
+  .st-cats{display:flex;flex-direction:column;gap:6px;flex:none}
+  .st-cat{display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,1.35fr) 34px;gap:11px;align-items:center}
+  .st-cat .k{
+    font-size:11px;color:var(--fg-dim);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .st-cat .b{
+    height:7px;background:var(--bg-soft);border:1px solid var(--border-light);
+    border-radius:99px;overflow:hidden;
+  }
+  .st-cat .b i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+  .st-cat .q{
+    font-family:var(--mono);font-size:11px;font-weight:700;color:var(--fg);
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .st-mat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(90px,1fr) 38px;gap:12px;align-items:center}
+  .st-mat .m-name{
+    font-size:12px;font-weight:700;color:var(--fg);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .st-mat .m-name em{
+    font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;
+    color:var(--fg-light);margin-right:6px;
+  }
+  .st-mat .m-bar{
+    height:8px;background:var(--bg-soft);border:1px solid var(--border-light);
+    border-radius:99px;overflow:hidden;
+  }
+  .st-mat .m-bar i{display:block;height:100%;border-radius:99px}
+  .st-mat .m-pct{
+    font-family:var(--mono);font-size:12px;font-weight:700;color:var(--fg-dim);
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .st-mat.low .m-pct{color:var(--warning)}
+  .st-mat.crit .m-pct{color:var(--danger)}
+  .st-comp{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:8px;align-items:center}
+  .st-comp .c-name{display:flex;align-items:baseline;min-width:0;font-size:11.5px;font-weight:600;color:var(--fg)}
+  .st-comp .c-name > span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .st-comp .c-name::after{
+    content:'';flex:1;min-width:14px;margin:0 9px 3px;
+    border-bottom:1px dotted var(--border-strong);opacity:.85;
+  }
+  .st-comp .c-qty{
+    font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--fg-dim);
+    text-align:right;font-variant-numeric:tabular-nums;
+  }
+  .st-comp .c-loc{
+    font-family:var(--mono);font-size:9.5px;color:var(--fg-light);text-align:right;
+    white-space:nowrap;
+  }
+  .st-comp.low .c-qty{color:var(--warning)}
+  .st-comp.crit .c-qty{color:var(--danger)}
+  /* 預警行 */
+  .st-warn{display:grid;grid-template-columns:minmax(0,1fr) 62px;gap:8px;align-items:center;padding:5px 0}
+  .st-warn .w-n{
+    font-size:11.5px;font-weight:600;color:var(--fg);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .st-warn .w-n em{font-style:normal;color:var(--fg-light);font-weight:600;margin-left:5px}
+  .st-warn .w-v{
+    font-family:var(--mono);font-size:11px;font-weight:700;text-align:right;
+    white-space:nowrap;font-variant-numeric:tabular-nums;
+  }
+  .st-warn .w-v.bad{color:var(--danger)}
+  .st-warn .w-v.warn{color:var(--warning)}
+  .st-empty{font-size:11px;color:var(--fg-light);text-align:center;padding:14px 0}
+  /* 流水 */
+  .st-flow{display:grid;grid-template-columns:22px minmax(0,1fr) 50px 52px;gap:8px;align-items:center;padding:4px 0}
+  .st-flow .f-a{
+    font-family:var(--mono);font-size:9.5px;font-weight:800;text-align:center;
+    border-radius:4px;padding:2px 0;
+  }
+  .st-flow .f-in{color:var(--success);background:rgba(16,185,129,.13)}
+  .st-flow .f-out{color:var(--warning);background:rgba(245,158,11,.13)}
+  .st-flow .f-ed{color:var(--fg-light);background:var(--bg-soft)}
+  .st-flow .f-n{
+    font-size:11px;color:var(--fg);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .st-flow .f-q{
+    font-family:var(--mono);font-size:11px;font-weight:700;text-align:right;
+    font-variant-numeric:tabular-nums;
+  }
+  .st-flow .f-q.up{color:var(--success)}
+  .st-flow .f-q.down{color:var(--warning)}
+  .st-flow .f-t{
+    font-family:var(--mono);font-size:9.5px;color:var(--fg-light);text-align:right;white-space:nowrap;
+  }
+
   @media(max-width:1200px){
     .bs-main{grid-template-columns:minmax(0,1fr) 300px}
+    html.demo-mode.big-on.bs-stock-on .bs-stock{
+      grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;
+    }
+    .bs-stock .st-col:nth-child(3){
+      grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:14px;
+    }
+    .bs-stock .st-col:nth-child(3) .st-card{min-height:0}
     html.demo-mode.big-on.bs-detail-on .bs-detail{grid-template-columns:minmax(0,1fr)}
     .bs-trend{min-height:250px}
     .bs-kpis{grid-template-columns:repeat(3,1fr)}
@@ -938,6 +1097,17 @@
     .bs-dtable .dt-sum{grid-template-columns:repeat(2,1fr);grid-template-rows:none;grid-auto-rows:minmax(44px,auto);gap:6px;padding:8px;align-content:start}
     .bs-dtable .dt-sum .s-d{font-size:9px}
     .bs-trend{min-height:300px;flex:none}
+    html.demo-mode.big-on.bs-stock-on .bs-stock{
+      display:flex;flex-direction:column;gap:12px;flex:none;min-height:auto;
+    }
+    .bs-stock .st-col{flex:none;gap:12px}
+    .bs-stock .st-col:nth-child(3){display:flex;flex-direction:column}
+    .bs-stock .st-card,
+    .bs-stock .st-card.grow{min-height:0;flex:none}
+    .bs-stock .st-rows{justify-content:flex-start;gap:9px}
+    .bs-stock .st-list.fill,
+    .bs-stock .st-cats.fill{flex:none;justify-content:flex-start;gap:8px}
+    .bs-stock .st-stat .v{font-size:17px}
     html.demo-mode.big-on.bs-map-on .bs-map,
     html.demo-mode.big-on.bs-rank-on .bs-rank{
       display:flex;flex-direction:column;gap:12px;flex:none;min-height:auto;
@@ -1804,6 +1974,7 @@
     bsRenderDetail();
     bsRenderMap();
     bsRenderRank();
+    bsRenderStock();
     setText('bsDataPoints','累計 '+points+' 個資料點 · 每房 '+BS_METRICS.length+' 項指標');
     setText('bsFootRight','SparkMinds Lab '+(String(document.title).match(/v\d+(?:\.\d+)*/)||[''])[0]+' · 香港比賽展示');
   }
@@ -1922,9 +2093,11 @@
       '</div>';
     });
     BS_PLAN_EXTRA.forEach(function(g){
-      blocks+='<div class="pl-room ghost" style="left:'+g.plan[0]+'%;top:'+g.plan[1]+
-        '%;width:'+g.plan[2]+'%;height:'+g.plan[3]+'%">'+
-        '<div class="pl-name">'+g.name+'</div><div class="pl-note">'+g.note+'</div></div>';
+      blocks+='<div class="pl-room ghost pl-link" data-bs-act="view" data-bs-view="stock" '+
+        'style="left:'+g.plan[0]+'%;top:'+g.plan[1]+
+        '%;width:'+g.plan[2]+'%;height:'+g.plan[3]+'%" title="點擊查看倉庫庫存">'+
+        '<div class="pl-name">'+g.name+'</div><div class="pl-note">'+g.note+'</div>'+
+        '<div class="pl-jump">查看庫存 →</div></div>';
     });
     var f=rooms[bsState.focus], flv=bsLevel(f);
     var note=flv===2?'目前有多項指標超出門檻，平面圖上已標紅並列入告警。':
@@ -2038,6 +2211,131 @@
         '</div>'+
       '</div>';
   }
+  /* ============================================================
+     v2.8.2 庫存視圖
+     直接讀引導層的 D（materials / components / boards / transactions），
+     所以在主站按一次「領用」之後，大屏這裡的數字會跟著下降 —— 不是另造一份。
+     ============================================================ */
+  function bsStockLevel(o){
+    if(o.remain!=null){ var rr=o.remain/(o.total||100)*100; return rr<=10?2:(rr<=20?1:0); }
+    return o.qty<=5?2:(o.qty<=8?1:0);
+  }
+  function bsAgo(ts){
+    var d=Math.max(0,Date.now()-ts);
+    if(d<60000) return '剛剛';
+    if(d<3600000) return Math.floor(d/60000)+'分前';
+    if(d<86400000) return Math.floor(d/3600000)+'時前';
+    return Math.floor(d/86400000)+'天前';
+  }
+  function bsRenderStock(){
+    var el=document.getElementById('bsStock'); if(!el) return;
+    var mats=(D.materials||[]), comps=(D.components||[]),
+        brds=(D.boards||[]), txns=(D.transactions||[]);
+    var all=comps.concat(brds);
+    var lowM=mats.filter(function(m){ return bsStockLevel(m)>0; });
+    var lowC=all.filter(function(c){ return bsStockLevel(c)>0; });
+    var lowAll=lowM.length+lowC.length;
+    var t0=Date.now()-86400000;
+    var inTx=txns.filter(function(t){ return t.created>=t0&&(t.action==='add'||t.action==='create'); });
+    var outTx=txns.filter(function(t){ return t.created>=t0&&t.action==='consume'; });
+    var inQty=inTx.reduce(function(a,t){ return a+(t.qty||0); },0);
+    var outQty=outTx.reduce(function(a,t){ return a+(t.qty||0); },0);
+    var avgRemain=mats.length?Math.round(mats.reduce(function(a,m){ return a+m.remain/(m.total||100)*100; },0)/mats.length):0;
+
+    var matsHtml=mats.map(function(m){
+      var rr=m.remain/(m.total||100)*100, lv=bsStockLevel(m);
+      var col=lv===2?'#ef4444':(lv===1?'#f59e0b':(m.color||'#818cf8'));
+      return '<div class="st-mat'+(lv===2?' crit':(lv===1?' low':''))+'">'+
+        '<span class="m-name">'+m.name+'</span>'+
+        '<span class="m-bar"><i style="width:'+Math.max(3,Math.round(rr))+'%;background:'+col+'"></i></span>'+
+        '<span class="m-pct">'+Math.round(rr)+'%</span></div>';
+    }).join('');
+
+    var compHtml=comps.map(function(c){
+      var lv=bsStockLevel(c);
+      return '<div class="st-comp'+(lv===2?' crit':(lv===1?' low':''))+'">'+
+        '<span class="c-name"><span>'+c.name+'</span></span>'+
+        '<span class="c-qty">'+c.qty+'</span>'+
+        '<span class="c-loc">'+c.location+'</span></div>';
+    }).join('');
+
+    var brdHtml=brds.map(function(b){
+      var lv=bsStockLevel(b);
+      return '<div class="st-comp'+(lv===2?' crit':(lv===1?' low':''))+'">'+
+        '<span class="c-name"><span>'+b.name+'</span></span>'+
+        '<span class="c-qty">'+b.qty+'</span>'+
+        '<span class="c-loc">'+b.type+'</span></div>';
+    }).join('');
+
+    var catMap={};
+    all.forEach(function(c){ var k=c.category||c.type||'其他'; catMap[k]=(catMap[k]||0)+c.qty; });
+    var cats=Object.keys(catMap).map(function(k){ return [k,catMap[k]]; })
+      .sort(function(a,b){ return b[1]-a[1]; });
+    var catMax=cats.length?cats[0][1]:1;
+    var catHtml=cats.map(function(c){
+      return '<div class="st-cat"><span class="k">'+c[0]+'</span>'+
+        '<span class="b"><i style="width:'+Math.max(4,Math.round(c[1]/catMax*100))+'%"></i></span>'+
+        '<span class="q">'+c[1]+'</span></div>';
+    }).join('');
+
+    var warnItems=lowM.concat(lowC);
+    var warnHtml=warnItems.length?warnItems.map(function(x){
+      var lv=bsStockLevel(x);
+      var val=x.remain!=null?Math.round(x.remain/(x.total||100)*100)+'%':(x.qty+' '+x.unit);
+      return '<div class="st-warn">'+
+        '<span class="w-n">'+x.name+'<em>'+(x.category||x.type||'材料')+'</em></span>'+
+        '<span class="w-v '+(lv===2?'bad':'warn')+'">'+val+'</span></div>';
+    }).join(''):'<div class="st-empty">所有品項都在安全水位</div>';
+
+    var actMap={add:['入','f-in','up','+'],create:['入','f-in','up','+'],
+                consume:['出','f-out','down','−'],edit:['改','f-ed','','']};
+    var flowHtml=txns.slice(0,8).map(function(t){
+      var a=actMap[t.action]||actMap.edit;
+      return '<div class="st-flow">'+
+        '<span class="f-a '+a[1]+'">'+a[0]+'</span>'+
+        '<span class="f-n">'+t.itemName+'</span>'+
+        '<span class="f-q '+a[2]+'">'+(a[3]===''?'':a[3]+t.qty)+'</span>'+
+        '<span class="f-t">'+bsAgo(t.created)+'</span></div>';
+    }).join('');
+
+    el.innerHTML=
+      '<div class="st-col">'+
+        '<div class="st-card grow">'+
+          '<div class="st-cap">🧵 3D 列印材料<span class="st-sum">'+mats.length+' 卷 · 平均剩餘 '+avgRemain+'%</span></div>'+
+          '<div class="st-rows">'+matsHtml+'</div>'+
+        '</div>'+
+        '<div class="st-card">'+
+          '<div class="st-cap">📊 庫存概覽</div>'+
+          '<div class="st-stats">'+
+            '<div class="st-stat"><div class="l">品項總數</div><div class="v">'+(mats.length+all.length)+'<small>項</small></div></div>'+
+            '<div class="st-stat '+(lowAll?'warn':'')+'"><div class="l">低於安全水位</div><div class="v">'+lowAll+'<small>項</small></div></div>'+
+            '<div class="st-stat"><div class="l">24 小時入庫</div><div class="v">'+inQty+'<small>件</small></div></div>'+
+            '<div class="st-stat"><div class="l">24 小時出庫</div><div class="v">'+outQty+'<small>件</small></div></div>'+
+          '</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="st-col">'+
+        '<div class="st-card grow">'+
+          '<div class="st-cap">📦 元器件與主控板<span class="st-sum">'+all.length+' 項 · 低庫存 '+lowC.length+'</span></div>'+
+          '<div class="st-sub">元器件 · '+comps.length+' 項（右側為庫位）</div>'+
+          '<div class="st-list fill">'+compHtml+'</div>'+
+          '<div class="st-sub" style="margin-top:16px">主控板與配件 · '+brds.length+' 項</div>'+
+          '<div class="st-list fill">'+brdHtml+'</div>'+
+          '<div class="st-sub" style="margin-top:16px">分類庫存分佈 · 共 '+cats.length+' 類</div>'+
+          '<div class="st-cats fill">'+catHtml+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="st-col">'+
+        '<div class="st-card">'+
+          '<div class="st-cap">⚠ 庫存預警<span class="st-sum">'+lowAll+' 項</span></div>'+
+          '<div class="st-rows" style="justify-content:flex-start">'+warnHtml+'</div>'+
+        '</div>'+
+        '<div class="st-card grow">'+
+          '<div class="st-cap">📋 最近庫存流水<span class="st-sum">24h 入 '+inQty+' / 出 '+outQty+'</span></div>'+
+          '<div class="st-rows">'+flowHtml+'</div>'+
+        '</div>'+
+      '</div>';
+  }
   function bsFluctuate(){
     bsState.updates++;
     bsState.rooms.forEach(function(r){
@@ -2103,19 +2401,20 @@
   function closeMoreMenu(){ toggleMoreMenu(false); }
   /* v2.8 四種視圖：概覽 / 樓層平面 / 排行對比 / 詳細數據，同時只留一個狀態類 */
   function bsSetView(v){
-    if(['overview','detail','map','rank'].indexOf(v)<0) return;
+    if(['overview','detail','map','rank','stock'].indexOf(v)<0) return;
     bsState.view=v;
     var h=document.documentElement;
     h.classList.toggle('bs-detail-on', v==='detail');
     h.classList.toggle('bs-map-on', v==='map');
     h.classList.toggle('bs-rank-on', v==='rank');
+    h.classList.toggle('bs-stock-on', v==='stock');
     var btns=document.querySelectorAll('.bs-views .bs-btn');
     for(var i=0;i<btns.length;i++){
       btns[i].classList.toggle('on', btns[i].getAttribute('data-bs-view')===v);
     }
     bsRender();
     /* 入場只做淡入，切換後 0.5 秒移除，避免每 2.5 秒重播 */
-    var node=document.querySelector(v==='map'?'#bsMap':(v==='rank'?'#bsRank':'#bsRooms'));
+    var node=document.querySelector(v==='map'?'#bsMap':(v==='rank'?'#bsRank':(v==='stock'?'#bsStock':'#bsRooms')));
     if(node){
       node.classList.remove('bs-enter');
       void node.offsetWidth;
@@ -2137,7 +2436,7 @@
     if(tourOn) stopTour();
     bsState.focus=0; bsState.rotate=true; bsState.touchAt=0;
     bsState.view='overview'; bsState.metric='temp'; bsState.rankMetric='temp'; bsState.prev={};
-    document.documentElement.classList.remove('bs-detail-on','bs-map-on','bs-rank-on');
+    document.documentElement.classList.remove('bs-detail-on','bs-map-on','bs-rank-on','bs-stock-on');
     var vs=document.querySelectorAll('.bs-views .bs-btn');
     for(var vi=0;vi<vs.length;vi++){
       vs[vi].classList.toggle('on', vs[vi].getAttribute('data-bs-view')==='overview');
@@ -2155,7 +2454,7 @@
   }
   function closeBigScreen(){
     closeMoreMenu();
-    document.documentElement.classList.remove('big-on','bs-detail-on','bs-map-on','bs-rank-on');
+    document.documentElement.classList.remove('big-on','bs-detail-on','bs-map-on','bs-rank-on','bs-stock-on');
     [bsState.timer,bsState.tick,bsState.clock].forEach(function(x){ if(x)clearInterval(x); });
     bsState.timer=bsState.tick=bsState.clock=null;
     try{ if(document.fullscreenElement) document.exitFullscreen(); }catch(e){}
@@ -2182,6 +2481,9 @@
         updates: bsState.updates, metrics: BS_METRICS.length,
         rows: document.querySelectorAll('#bsDetail tbody tr').length,
         planRooms: document.querySelectorAll('#bsMap .pl-room[data-bs-room]').length,
+        stockItems: document.querySelectorAll('#bsStock .st-mat, #bsStock .st-comp').length,
+        stockWarn: document.querySelectorAll('#bsStock .st-warn').length,
+        flows: document.querySelectorAll('#bsStock .st-flow').length,
         rankRows: document.querySelectorAll('#bsRank .rk-row').length
       }; }
     },
@@ -2294,6 +2596,7 @@
     }
     else if (k === 'o' || k === 'O') { e.preventDefault(); bsSetView('overview'); }
     else if (k === 'm' || k === 'M') { e.preventDefault(); bsSetView('map'); }
+    else if (k === 'i' || k === 'I') { e.preventDefault(); bsSetView('stock'); }
     else if (k === 'r' || k === 'R') { e.preventDefault(); bsSetView('rank'); }
     else if (k === 'd' || k === 'D') { e.preventDefault(); bsSetView('detail'); }
     else if (/^[1-8]$/.test(k)) {
@@ -3989,7 +4292,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.8.1]';
+    document.title = t('app_name') + ' [v2.8.2]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -4086,7 +4389,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.8.1<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.8.2<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -4737,7 +5040,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:13px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.8.1</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.8.2</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -8863,7 +9166,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.8.1 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.8.2 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -10196,7 +10499,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.8.1 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.8.2 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -11605,7 +11908,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.8.1\n' +
+      '\n  🔬 SparkMinds Lab v2.8.2\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -11668,7 +11971,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.10', 'Big Screen: More Data & Detail View', '11-29', 'data'],
           ['v2.7', 'Demo Mode Rebuilt on the Design System', '12-05', 'design'],
           ['v2.8', 'Big Screen: Floor Plan · Ranking · 14 Metrics', '12-05', 'data'],
-          ['v2.8.1', 'Big Screen Chrome Simplified', '12-06', 'design']
+          ['v2.8.1', 'Big Screen Chrome Simplified', '12-06', 'design'],
+          ['v2.8.2', 'Big Screen: Inventory View', '12-06', 'data']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -11698,7 +12002,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.10', '大屏數據擴充 · 詳細資料表', '11-29', 'data'],
           ['v2.7', '演示模式統一設計語言', '12-05', 'design'],
           ['v2.8', '大屏四視圖 · 樓層平面 / 排行對比 / 14 項指標', '12-05', 'data'],
-          ['v2.8.1', '大屏操作收斂：圖示 + 折疊選單', '12-06', 'design']
+          ['v2.8.1', '大屏操作收斂：圖示 + 折疊選單', '12-06', 'design'],
+          ['v2.8.2', '大屏新增庫存視圖（材料 / 元件 / 流水）', '12-06', 'data']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -11728,7 +12033,8 @@ tr:hover{background:#f5f5ff}
           ['v2.6.10', '大屏数据扩充 · 详细资料表', '11-29', 'data'],
           ['v2.7', '演示模式统一设计语言', '12-05', 'design'],
           ['v2.8', '大屏四视图 · 楼层平面 / 排行对比 / 14 项指标', '12-05', 'data'],
-          ['v2.8.1', '大屏操作收敛：图标 + 折叠菜单', '12-06', 'design']
+          ['v2.8.1', '大屏操作收敛：图标 + 折叠菜单', '12-06', 'design'],
+          ['v2.8.2', '大屏新增库存视图（材料 / 元件 / 流水）', '12-06', 'data']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
@@ -11854,7 +12160,7 @@ tr:hover{background:#f5f5ff}
 <!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
 <div id="bigScreen">
   <div class="bs-head">
-    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.8.1</span></div>
+    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.8.2</span></div>
     <div class="bs-sub">實驗室即時監控大屏</div>
     <div class="bs-date" id="bsDate"></div>
     <div class="bs-clock" id="bsClock">--:--:--</div>
@@ -11863,6 +12169,7 @@ tr:hover{background:#f5f5ff}
         <button class="bs-btn on" data-bs-act="view" data-bs-view="overview">🗂 概覽</button>
         <button class="bs-btn" data-bs-act="view" data-bs-view="map">🗺 樓層平面</button>
         <button class="bs-btn" data-bs-act="view" data-bs-view="rank">🏆 排行對比</button>
+        <button class="bs-btn" data-bs-act="view" data-bs-view="stock">📦 庫存</button>
         <button class="bs-btn" data-bs-act="view" data-bs-view="detail" id="bsViewBtn">📊 詳細數據</button>
       </div>
       <button class="bs-ibtn" data-bs-act="full" title="全螢幕" aria-label="全螢幕">
@@ -11895,6 +12202,7 @@ tr:hover{background:#f5f5ff}
     <div class="bs-detail" id="bsDetail"></div>
     <div class="bs-map" id="bsMap"></div>
     <div class="bs-rank" id="bsRank"></div>
+    <div class="bs-stock" id="bsStock"></div>
   </div>
   <div class="bs-foot">
     <span class="f-live"><i></i> 本機模擬 · 每 2.5 秒更新 · 不連線亦不寫入正式系統</span>
