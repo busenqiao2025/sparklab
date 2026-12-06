@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SparkMinds Lab [v2.9.2]</title>
+<title>SparkMinds Lab [v2.9.3]</title>
 <style>
   /* ============================================================
      v2.7 互動演示模式 · 視覺層
@@ -3900,7 +3900,7 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .trae-brand img{height:24px}
 .trae-brand-ver{font-family:var(--font);font-size:11px;font-weight:500;letter-spacing:.2px;
   border:none;background:var(--md-secondary-container);color:var(--md-on-secondary-container);
-  border-radius:var(--md-shape-sm);padding:3px 8px}
+  border-radius:var(--md-shape-full);padding:3px 10px}
 .trae-brand-ver:hover{color:var(--md-primary);background:var(--md-primary-container);border:none}
 .trae-cat{border-radius:var(--md-shape-full);padding:0 16px;height:36px;font-size:14px;font-weight:500;
   letter-spacing:0;color:var(--md-on-surface-variant);border:none;background:transparent;display:inline-flex;align-items:center}
@@ -3910,7 +3910,7 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .trae-icon-btn{min-width:40px;height:40px;padding:0 12px;border:none;border-radius:var(--md-shape-full);
   font-size:14px;font-weight:500;letter-spacing:0;justify-content:center;color:var(--md-on-surface-variant)}
 .trae-icon-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-#simBtn{border:1px solid var(--border);border-radius:var(--md-shape-sm);height:30px;min-width:0;
+#simBtn{border:1px solid var(--border);border-radius:var(--md-shape-full);height:30px;min-width:0;
   font-family:var(--font);font-size:12px;font-weight:500;letter-spacing:.1px;color:var(--fg-light);padding:0 10px}
 #simBtn:hover{border-color:var(--border-strong);color:var(--fg-dim)}
 #simBtn.sim-on{border-color:transparent;background:var(--warning-soft);color:var(--warning)}
@@ -4045,8 +4045,13 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .term-form{padding:16px;background:var(--md-surface-container);border:none;border-radius:var(--md-shape-md);gap:16px}
 .term-form label,.modal-field label{font-size:12px;font-weight:500;letter-spacing:.4px;text-transform:none;
   color:var(--md-on-surface-variant);margin-bottom:6px}
-.term-form input,.term-form select,.modal-field input,.modal-field select,.modal-field textarea,
+.term-form input,.term-form select,.modal-field input,.modal-field select,
 .login-field input,.profile-nick-input,.cam-modal-row input{
+  min-height:44px;border:1px solid var(--border-strong);border-radius:var(--md-shape-full);
+  background:transparent;color:var(--fg);font-size:14px;padding:10px 18px;letter-spacing:0;
+}
+/* 多行文本域不做胶囊：高度随行数变化，半圆端头会压掉可编辑区 */
+.modal-field textarea{
   min-height:44px;border:1px solid var(--border-strong);border-radius:var(--md-shape-md);
   background:transparent;color:var(--fg);font-size:14px;padding:10px 14px;letter-spacing:0;
 }
@@ -4057,9 +4062,14 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .term-form input::placeholder,.modal-field textarea::placeholder,.login-field input::placeholder{color:var(--muted)}
 .login-field label{font-size:12px;font-weight:500;letter-spacing:.4px;color:var(--md-on-surface-variant);margin-bottom:6px}
 .login-field{margin-bottom:16px}
-.forum-search{height:48px;border-radius:var(--md-shape-md);border:1px solid var(--border-strong);background:transparent;padding:0 14px}
+.forum-search{height:48px;border-radius:var(--md-shape-full);border:1px solid var(--border-strong);background:transparent;padding:0 18px}
 .forum-search:focus-within{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .forum-search input{font-size:14px}
+/* 这些输入框的圆角写在 HTML 的 style 属性里（var(--radius-sm)=7px），
+   优先级高于任何选择器，只能用 !important 覆盖 */
+#postTitle,#postCategory,#addFriendInput,#msgSearchInput,#chatInput,
+#groupChatInput,#groupNameInput{border-radius:var(--md-shape-full)!important;padding-left:18px!important}
+#postContent{border-radius:var(--md-shape-md)!important}
 .wp-slider{height:4px;border-radius:2px;background:var(--md-surface-highest)}
 .wp-slider::-webkit-slider-thumb{width:18px;height:18px;background:var(--accent);box-shadow:0 0 0 0 transparent;transition:box-shadow .15s}
 .wp-slider::-webkit-slider-thumb:hover{transform:none;box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 12%,transparent)}
@@ -4130,12 +4140,12 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 /* ---------- 11. Chip / Badge / Avatar ---------- */
 .forum-chip,.rt-chip,.profile-role-tag,.req-status,.forum-op-badge,.forum-count-pill,
 .cat-count,.group-online-count,.forum-hot,.light-tag{
-  border-radius:var(--md-shape-sm);font-weight:500;letter-spacing:.1px;
+  border-radius:var(--md-shape-full);font-weight:500;letter-spacing:.1px;
 }
 .forum-chip{border:1px solid transparent;font-size:11px;padding:3px 10px}
 .forum-chip.general{background:var(--md-secondary-container);color:var(--md-on-secondary-container)}
 .forum-hot{background:var(--danger-soft);color:var(--danger);border:1px solid transparent}
-.forum-like{height:30px;border-radius:var(--md-shape-sm);border:1px solid var(--border);background:transparent;
+.forum-like{height:30px;border-radius:var(--md-shape-full);border:1px solid var(--border);background:transparent;
   padding:0 10px;font-size:12px;font-weight:500;color:var(--md-on-surface-variant)}
 .forum-like.on{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
 .forum-card{border-radius:var(--md-shape-md);padding:16px}
@@ -4146,7 +4156,7 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .forum-body{font-size:14px;line-height:1.7}
 .forum-author-row{border-radius:var(--md-shape-md);border:none;background:var(--md-surface-container)}
 .forum-empty{border:1px solid var(--border);border-radius:var(--md-shape-md);background:var(--bg2)}
-.forum-fmt-btn{height:28px;border-radius:var(--md-shape-sm);border:1px solid var(--border);background:transparent;
+.forum-fmt-btn{height:28px;border-radius:var(--md-shape-full);border:1px solid var(--border);background:transparent;
   padding:0 9px;font-size:12px;font-weight:500}
 .profile-role-tag,.req-status{padding:3px 10px;border:none}
 
@@ -4202,7 +4212,7 @@ button,a,[role="button"]{-webkit-tap-highlight-color:transparent}
 .profile-section{padding:20px}
 .profile-section-head h3{font-size:16px;font-weight:500;letter-spacing:0}
 .profile-security{border:none;background:var(--info-soft);border-radius:var(--md-shape-md);border-left:3px solid var(--info)}
-.profile-idmeta .uid{border-radius:var(--md-shape-sm);font-family:var(--font);font-weight:500;padding:3px 10px}
+.profile-idmeta .uid{border-radius:var(--md-shape-full);font-family:var(--font);font-weight:500;padding:3px 10px}
 .profile-meter{height:6px;border:none}
 .profile-meter > i{border-radius:var(--md-shape-full);background:var(--accent)}
 
@@ -5027,7 +5037,7 @@ function applyI18n() {
     const loginLbl = document.getElementById('loginLangLabel');
     if (loginLbl) loginLbl.textContent = ({'zh-CN':'简中','zh-TW':'繁中','en':'EN'})[currentLang];
     // Update document title
-    document.title = t('app_name') + ' [v2.9.2]';
+    document.title = t('app_name') + ' [v2.9.3]';
     // Re-render sidebar for language update (if in main app)
     if (typeof window.__renderSidebar === 'function') window.__renderSidebar();
     if (typeof window.__renderMobileTabBar === 'function') window.__renderMobileTabBar(); // v2.6.6 底部导航跟随语言重绘
@@ -5124,7 +5134,7 @@ function applyI18n() {
     <div class="trae-topbar-left">
       <!-- v2.5.1 侧边栏折叠 -->
       <button class="trae-icon-btn" id="sidebarToggleBtn" data-i18n-title="sidebar_collapse" title="收起 / 展开侧边栏" style="padding:4px 8px;flex-shrink:0">☰</button>
-      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.9.2<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
+      <span class="trae-brand"><img src="sparkminds-logo.png" alt="SparkMinds Lab" style="width:auto;height:24px;flex-shrink:0"><span class="trae-brand-ver" id="brandVersion" title="查看更新日志" data-i18n-title="changelog_view">v2.9.3<span class="cl-new-dot" id="changelogNewDot" style="display:none"></span></span></span>
       <button class="trae-cat active" data-cat="lab" data-i18n="nav_lab">实验室监控</button>
       <button class="trae-cat" data-cat="inventory" data-i18n="nav_inventory">库存管理</button>
       <button class="trae-cat" data-cat="user" data-i18n="nav_user_center">用户中心</button>
@@ -5775,7 +5785,7 @@ function applyI18n() {
     <div class="term-box" data-i18n-title="settings_about">
       <div style="font-size:14px;font-weight:600;margin-bottom:12px" data-i18n="settings_about">关于</div>
       <div style="font-size:12px;color:var(--fg-light);line-height:1.8">
-        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.9.2</span></div>
+        <div>SparkMinds Lab <span style="color:var(--accent);font-weight:600">v2.9.3</span></div>
         <div data-i18n="settings_about_desc">实验室物联网监控平台</div>
         <div style="margin-top:8px;color:var(--muted)">© 2026 SparkMinds Lab</div>
       </div>
@@ -9901,7 +9911,7 @@ tr:hover{background:#f5f5ff}
       html += '</tbody></table>';
     }
 
-    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.9.2 · Generated by TRAE</div></body></html>`;
+    html += `<div style="text-align:center;color:#ccc;font-size:11px;margin-top:30px">SparkMinds Lab v2.9.3 · Generated by TRAE</div></body></html>`;
 
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -11237,7 +11247,7 @@ tr:hover{background:#f5f5ff}
         <div class="cl-head">
           <div>
             <h3>📜 <span>${v25Esc(t('changelog_title'))}</span></h3>
-            <div class="cl-sub">SparkMinds Lab v2.9.2 · ${list.length}</div>
+            <div class="cl-sub">SparkMinds Lab v2.9.3 · ${list.length}</div>
           </div>
           <button class="cl-close" title="Close">✕</button>
         </div>
@@ -12646,7 +12656,7 @@ tr:hover{background:#f5f5ff}
       '      /  |  \\\n' +
       '     /   |   \\\n' +
       '    ✦    ✦    ✦\n' +
-      '\n  🔬 SparkMinds Lab v2.9.2\n' +
+      '\n  🔬 SparkMinds Lab v2.9.3\n' +
       '  💡 你找到了开发者留下的秘密\n' +
       '  🥚 试试: ↑↑↓↓←→←→BA / 点击Logo 7次 / 输入 spark / 双击版本号\n' +
       '\n'
@@ -12713,7 +12723,8 @@ tr:hover{background:#f5f5ff}
           ['v2.8.2', 'Big Screen: Inventory View', '12-06', 'data'],
           ['v2.9', 'Whole Site Rebuilt on Material Design 3', '12-06', 'design'],
           ['v2.9.1', 'Input fields: 8px corner radius', '12-06', 'design'],
-          ['v2.9.2', 'Input fields: 12px corner radius', '12-06', 'design']
+          ['v2.9.2', 'Input fields: 12px corner radius', '12-06', 'design'],
+          ['v2.9.3', 'All bar-shaped controls now pill-ended', '12-06', 'design']
         ]
       } : lang === 'zh-TW' ? {
         title: '關於 SparkMinds Lab',
@@ -12747,7 +12758,8 @@ tr:hover{background:#f5f5ff}
           ['v2.8.2', '大屏新增庫存視圖（材料 / 元件 / 流水）', '12-06', 'data'],
           ['v2.9', '全站改用 Material Design 3 設計語言', '12-06', 'design'],
           ['v2.9.1', '輸入框圓角改為 8px', '12-06', 'design'],
-          ['v2.9.2', '輸入框圓角改為 12px', '12-06', 'design']
+          ['v2.9.2', '輸入框圓角改為 12px', '12-06', 'design'],
+          ['v2.9.3', '所有條狀控件端頭統一為膠囊形', '12-06', 'design']
         ]
       } : {
         title: '关于 SparkMinds Lab',
@@ -12781,7 +12793,8 @@ tr:hover{background:#f5f5ff}
           ['v2.8.2', '大屏新增库存视图（材料 / 元件 / 流水）', '12-06', 'data'],
           ['v2.9', '全站改用 Material Design 3 设计语言', '12-06', 'design'],
           ['v2.9.1', '输入框圆角改为 8px', '12-06', 'design'],
-          ['v2.9.2', '输入框圆角改为 12px', '12-06', 'design']
+          ['v2.9.2', '输入框圆角改为 12px', '12-06', 'design'],
+          ['v2.9.3', '所有条状控件端头统一为胶囊形', '12-06', 'design']
         ]
       };
       const badges = { 'origin': '🌱', 'cloud': '☁️', 'design': '🎨', 'glass': '🪟', 'shield': '🛡️', 'chat': '💬', 'spark': '✨', 'command': '⌘', 'mobile': '📱' };
@@ -12907,7 +12920,7 @@ tr:hover{background:#f5f5ff}
 <!-- ========== v2.6.9 一頁式展示大屏（僅演示模式 + big-on 時顯示） ========== -->
 <div id="bigScreen">
   <div class="bs-head">
-    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.9.2</span></div>
+    <div class="bs-logo"><i>🔬</i> SparkMinds Lab<span class="bs-ver" id="bsVer">v2.9.3</span></div>
     <div class="bs-sub">實驗室即時監控大屏</div>
     <div class="bs-date" id="bsDate"></div>
     <div class="bs-clock" id="bsClock">--:--:--</div>
